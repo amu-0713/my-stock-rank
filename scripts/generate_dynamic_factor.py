@@ -20,11 +20,11 @@ def run_full_backtest():
     # =============================================================================
     # 一、資料抓取與基礎指標計算
     # =============================================================================
-    price = data.get('price:收盤價').loc['2006':'2026']
-    open_p = data.get('price:開盤價').loc['2006':'2026']
-    pe = data.get('price_earning_ratio:本益比').loc['2006':'2026']
-    rev_m = data.get('monthly_revenue:當月營收').loc['2006':'2026']
-    vol = data.get('price:成交金額').loc['2006':'2026']
+    price = data.get('price:收盤價').loc['2006':]
+    open_p = data.get('price:開盤價').loc['2006':]
+    pe = data.get('price_earning_ratio:本益比').loc['2006':]
+    rev_m = data.get('monthly_revenue:當月營收').loc['2006':]
+    vol = data.get('price:成交金額').loc['2006':]
     mkt_p = price['0050']
     for df in [price, open_p, pe, rev_m, vol]:
         df.columns = df.columns.astype(str)
@@ -122,7 +122,7 @@ def run_full_backtest():
     # 六、執行回測
     # =============================================================================
     report = sim(
-        position_final.loc['2010':'2026'],
+        position_final.loc['2010':],
         resample='QE',
         trade_at_price='open',
         fee_ratio=0.001425,
@@ -169,7 +169,7 @@ elif 7 <= curr_month < 10:
 elif curr_month >= 10:
     rebalance_date_str = f"{curr_year}-09-30"
 else:
-    rebalance_date_str = f"{curr_year}-12-31"
+    rebalance_date_str = f"{curr_year - 1}-12-31"
 real_rebalance_dt = score.index[score.index >= pd.to_datetime(rebalance_date_str)].min()
 
 # 1. 取得完整交易日曆

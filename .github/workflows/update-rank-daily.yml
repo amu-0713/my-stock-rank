@@ -2,11 +2,15 @@ name: 每日自動更新排名與圖表
 
 on:
   schedule:
-    - cron: '0 5 * * 1-5'
+    - cron: '17 10 * * 1-5'   # 台灣平日 18:17（備援，GitHub 可能延遲數小時）
   workflow_dispatch:      # 允許手動執行
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-rank
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -32,19 +36,18 @@ jobs:
         env:
           FINLAB_TOKEN: ${{ secrets.FINLAB_TOKEN }}
         run: python scripts/generate_dynamic_factor.py
-        continue-on-error: true
       
       - name: 2.執行排名更新 (high_div_low)
+        if: ${{ !cancelled() }}   # 策略 1 失敗時仍執行
         env:
            FINLAB_TOKEN: ${{ secrets.FINLAB_TOKEN }}
         run: python scripts/generate_high_div_low_vol.py
-        continue-on-error: true
 
       - name: 3.計算合併持有模擬 (combo)
         run: python scripts/generate_combo.py
-        continue-on-error: true
 
       - name: Commit & Push 更新
+        if: ${{ !cancelled() }}   # 部分失敗時，仍推送成功產生的資料
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "github_actions"
