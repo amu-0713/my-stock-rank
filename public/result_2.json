@@ -1,6 +1,6 @@
 {
   "latest_date": "2026-12-02",
-  "updated_at": "2026-12-02 18:36",
+  "updated_at": "2026-12-03 12:33",
   "compare_date": "2026-11-25",
   "rebalance_base_date": "2026-11-02",
   "next_rebalance_date": "2027-02-01",
@@ -9,9 +9,9 @@
     "total_return_all": 4289.69,
     "annual_return_all": 25.18,
     "total_return_ytd": 6.83,
-    "total_return_1y": 11.3,
+    "total_return_1y": 11.07,
     "total_return_3y": 54.54,
-    "total_return_5y": 254.92,
+    "total_return_5y": 249.41,
     "max_drawdown": -19.51,
     "volatility_all": 11.22,
     "sharpe_ratio": 1.94,
@@ -8414,6 +8414,7 @@
       "passed_filter": false,
       "failed_conditions": [
         "殖利率過高",
+        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
@@ -13315,6 +13316,7 @@
       "passed_filter": false,
       "failed_conditions": [
         "殖利率過高",
+        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
@@ -17675,7 +17677,6 @@
       "selected": false,
       "passed_filter": false,
       "failed_conditions": [
-        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
@@ -25587,7 +25588,6 @@
       "passed_filter": false,
       "failed_conditions": [
         "殖利率過低",
-        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
@@ -44978,6 +44978,7 @@
       "selected": false,
       "passed_filter": false,
       "failed_conditions": [
+        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
@@ -55702,7 +55703,6 @@
       "passed_filter": false,
       "failed_conditions": [
         "殖利率過低",
-        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
@@ -92256,7 +92256,6 @@
       "passed_filter": false,
       "failed_conditions": [
         "殖利率過低",
-        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
