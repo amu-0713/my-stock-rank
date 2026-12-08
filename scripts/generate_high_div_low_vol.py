@@ -798,15 +798,20 @@ overview = {
 
 def get_pts(series, benchmark_series, start_dt, period=None):
     start_dt = pd.to_datetime(start_dt).tz_localize(None) if not isinstance(start_dt, str) else pd.to_datetime(start_dt)
-    mask = series.index >= start_dt
-    target = series[mask]
-    target_bench = benchmark_series.reindex(target.index).ffill()
-    if len(target) == 0: 
+    # 基準取「起算日之前最後一個交易日」的收盤，起算日當天的漲跌才會被算進去
+    # （與 calc_yearly_returns 以前一年最後一天為基準、券商 App 的 YTD 定義一致）
+    target = series[series.index >= start_dt]
+    if len(target) == 0:
         return []
+    prev = series[series.index < start_dt]
+    if len(prev) > 0:
+        target = pd.concat([prev.iloc[[-1]], target])
+    target_bench = benchmark_series.reindex(target.index).ffill()
+    base = target.iloc[0]
+    base_bench = target_bench.iloc[0]
     if period in ['5年', '全部']:
         target = target.resample('W-FRI').last().dropna()
         target_bench = target_bench.resample('W-FRI').last().dropna()
-    base, base_bench = target.iloc[0], target_bench.iloc[0]
     norm = ((target / base) - 1) * 100
     norm_bench = ((target_bench / base_bench) - 1) * 100
     return [
