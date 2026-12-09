@@ -1,6 +1,6 @@
 {
   "latest_date": "2026-12-08",
-  "updated_at": "2026-12-09 05:58",
+  "updated_at": "2026-12-09 11:08",
   "compare_date": "2026-12-01",
   "rebalance_base_date": "2026-10-01",
   "next_rebalance_date": "2027-01-04",
@@ -11,9 +11,9 @@
     "total_return_all": 54843.19,
     "annual_return_all": 45.94,
     "total_return_ytd": 86.82,
-    "total_return_1y": 100.84,
+    "total_return_1y": 97.91,
     "total_return_3y": 170.84,
-    "total_return_5y": 442.9,
+    "total_return_5y": 449.13,
     "max_drawdown": -29.75,
     "volatility_all": 24.18,
     "sharpe_ratio": 1.65,
@@ -6180,59 +6180,16 @@
       "prev_rank": 1,
       "rank_change": 0,
       "change_type": "flat",
-      "stock_id": "2597",
-      "name": "潤弘",
-      "full_name": "潤弘精密工程事業股份有限公司",
-      "market": "上市",
-      "score": 0.842966,
-      "display_score": 94.3,
-      "close": 199.5,
-      "rs_pct": 95.9,
-      "peg_pct": 68.1,
-      "dd_pct": 87.8,
-      "corr_pct": null,
-      "selected": false,
-      "passed_filter": true,
-      "failed_conditions": [],
-      "history": [
-        {
-          "date": "2026-12-02",
-          "score": 93.8
-        },
-        {
-          "date": "2026-12-03",
-          "score": 93.8
-        },
-        {
-          "date": "2026-12-04",
-          "score": 94.9
-        },
-        {
-          "date": "2026-12-07",
-          "score": 94.2
-        },
-        {
-          "date": "2026-12-08",
-          "score": 94.3
-        }
-      ],
-      "filter_days": 8
-    },
-    {
-      "base_rank": 2,
-      "prev_rank": 2,
-      "rank_change": 0,
-      "change_type": "flat",
       "stock_id": "6782",
       "name": "視陽",
       "full_name": "視陽光學股份有限公司",
       "market": "上市",
-      "score": 0.829037,
-      "display_score": 92.9,
+      "score": 0.788235,
+      "display_score": 88.8,
       "close": 327.0,
-      "rs_pct": 98.6,
-      "peg_pct": 80.4,
-      "dd_pct": 73.0,
+      "rs_pct": 70.6,
+      "peg_pct": 82.4,
+      "dd_pct": 82.4,
       "corr_pct": null,
       "selected": false,
       "passed_filter": true,
@@ -6240,158 +6197,29 @@
       "history": [
         {
           "date": "2026-12-02",
-          "score": 92.7
+          "score": 88.0
         },
         {
           "date": "2026-12-03",
-          "score": 92.8
+          "score": 88.4
         },
         {
           "date": "2026-12-04",
-          "score": 91.9
+          "score": 83.7
         },
         {
           "date": "2026-12-07",
-          "score": 93.0
+          "score": 88.3
         },
         {
           "date": "2026-12-08",
-          "score": 92.9
+          "score": 88.8
         }
       ],
       "filter_days": 62
     },
     {
-      "base_rank": 3,
-      "prev_rank": 4,
-      "rank_change": 1,
-      "change_type": "up",
-      "stock_id": "4105",
-      "name": "東洋",
-      "full_name": "台灣東洋藥品工業股份有限公司",
-      "market": "上櫃",
-      "score": 0.819854,
-      "display_score": 92.0,
-      "close": 79.9,
-      "rs_pct": 89.1,
-      "peg_pct": 77.5,
-      "dd_pct": 80.0,
-      "corr_pct": null,
-      "selected": false,
-      "passed_filter": true,
-      "failed_conditions": [],
-      "history": [
-        {
-          "date": "2026-12-02",
-          "score": 93.0
-        },
-        {
-          "date": "2026-12-03",
-          "score": 92.9
-        },
-        {
-          "date": "2026-12-04",
-          "score": 92.4
-        },
-        {
-          "date": "2026-12-07",
-          "score": 92.5
-        },
-        {
-          "date": "2026-12-08",
-          "score": 92.0
-        }
-      ],
-      "filter_days": 21
-    },
-    {
-      "base_rank": 4,
-      "prev_rank": 5,
-      "rank_change": 1,
-      "change_type": "up",
-      "stock_id": "8415",
-      "name": "大國鋼",
-      "full_name": "大成國際鋼鐵股份有限公司",
-      "market": "上櫃",
-      "score": 0.793888,
-      "display_score": 89.4,
-      "close": 50.6,
-      "rs_pct": 97.8,
-      "peg_pct": 83.4,
-      "dd_pct": 62.6,
-      "corr_pct": null,
-      "selected": false,
-      "passed_filter": true,
-      "failed_conditions": [],
-      "history": [
-        {
-          "date": "2026-12-02",
-          "score": 92.0
-        },
-        {
-          "date": "2026-12-03",
-          "score": 92.0
-        },
-        {
-          "date": "2026-12-04",
-          "score": 91.0
-        },
-        {
-          "date": "2026-12-07",
-          "score": 89.4
-        },
-        {
-          "date": "2026-12-08",
-          "score": 89.4
-        }
-      ],
-      "filter_days": 12
-    },
-    {
-      "base_rank": 5,
-      "prev_rank": 3,
-      "rank_change": -2,
-      "change_type": "down",
-      "stock_id": "8432",
-      "name": "東生華",
-      "full_name": "東生華製藥股份有限公司",
-      "market": "上櫃",
-      "score": 0.758218,
-      "display_score": 85.8,
-      "close": 60.8,
-      "rs_pct": 96.3,
-      "peg_pct": 67.1,
-      "dd_pct": 67.0,
-      "corr_pct": null,
-      "selected": false,
-      "passed_filter": true,
-      "failed_conditions": [],
-      "history": [
-        {
-          "date": "2026-12-02",
-          "score": 93.5
-        },
-        {
-          "date": "2026-12-03",
-          "score": 92.9
-        },
-        {
-          "date": "2026-12-04",
-          "score": 92.6
-        },
-        {
-          "date": "2026-12-07",
-          "score": 85.7
-        },
-        {
-          "date": "2026-12-08",
-          "score": 85.8
-        }
-      ],
-      "filter_days": 31
-    },
-    {
-      "base_rank": 6,
+      "base_rank": 2,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -6399,11 +6227,355 @@
       "name": "零壹",
       "full_name": "零壹科技股份有限公司",
       "market": "上市",
-      "score": 0.740387,
-      "display_score": 84.0,
+      "score": 0.735294,
+      "display_score": 83.5,
       "close": 151.5,
-      "rs_pct": 98.2,
-      "peg_pct": 85.8,
+      "rs_pct": 58.8,
+      "peg_pct": 100.0,
+      "dd_pct": 64.7,
+      "corr_pct": null,
+      "selected": false,
+      "passed_filter": true,
+      "failed_conditions": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "score": 42.9
+        },
+        {
+          "date": "2026-12-03",
+          "score": 74.2
+        },
+        {
+          "date": "2026-12-04",
+          "score": 80.5
+        },
+        {
+          "date": "2026-12-07",
+          "score": 85.0
+        },
+        {
+          "date": "2026-12-08",
+          "score": 83.5
+        }
+      ],
+      "filter_days": 4
+    },
+    {
+      "base_rank": 3,
+      "prev_rank": 3,
+      "rank_change": 0,
+      "change_type": "flat",
+      "stock_id": "8415",
+      "name": "大國鋼",
+      "full_name": "大成國際鋼鐵股份有限公司",
+      "market": "上櫃",
+      "score": 0.723529,
+      "display_score": 82.4,
+      "close": 50.6,
+      "rs_pct": 52.9,
+      "peg_pct": 94.1,
+      "dd_pct": 70.6,
+      "corr_pct": null,
+      "selected": false,
+      "passed_filter": true,
+      "failed_conditions": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "score": 86.0
+        },
+        {
+          "date": "2026-12-03",
+          "score": 81.6
+        },
+        {
+          "date": "2026-12-04",
+          "score": 80.0
+        },
+        {
+          "date": "2026-12-07",
+          "score": 82.2
+        },
+        {
+          "date": "2026-12-08",
+          "score": 82.4
+        }
+      ],
+      "filter_days": 12
+    },
+    {
+      "base_rank": 4,
+      "prev_rank": 7,
+      "rank_change": 3,
+      "change_type": "up",
+      "stock_id": "2597",
+      "name": "潤弘",
+      "full_name": "潤弘精密工程事業股份有限公司",
+      "market": "上市",
+      "score": 0.647059,
+      "display_score": 74.7,
+      "close": 199.5,
+      "rs_pct": 35.3,
+      "peg_pct": 47.1,
+      "dd_pct": 100.0,
+      "corr_pct": null,
+      "selected": false,
+      "passed_filter": true,
+      "failed_conditions": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "score": 73.5
+        },
+        {
+          "date": "2026-12-03",
+          "score": 70.5
+        },
+        {
+          "date": "2026-12-04",
+          "score": 70.5
+        },
+        {
+          "date": "2026-12-07",
+          "score": 71.7
+        },
+        {
+          "date": "2026-12-08",
+          "score": 74.7
+        }
+      ],
+      "filter_days": 8
+    },
+    {
+      "base_rank": 5,
+      "prev_rank": 12,
+      "rank_change": 7,
+      "change_type": "up",
+      "stock_id": "6221",
+      "name": "晉泰",
+      "full_name": "晉泰科技股份有限公司",
+      "market": "上櫃",
+      "score": 0.617647,
+      "display_score": 71.8,
+      "close": 37.65,
+      "rs_pct": 88.2,
+      "peg_pct": 70.6,
+      "dd_pct": 35.3,
+      "corr_pct": null,
+      "selected": false,
+      "passed_filter": true,
+      "failed_conditions": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "score": 66.0
+        },
+        {
+          "date": "2026-12-03",
+          "score": 64.7
+        },
+        {
+          "date": "2026-12-04",
+          "score": 62.6
+        },
+        {
+          "date": "2026-12-07",
+          "score": 70.0
+        },
+        {
+          "date": "2026-12-08",
+          "score": 71.8
+        }
+      ],
+      "filter_days": 39
+    },
+    {
+      "base_rank": 6,
+      "prev_rank": 6,
+      "rank_change": 0,
+      "change_type": "flat",
+      "stock_id": "2480",
+      "name": "敦陽科",
+      "full_name": "敦陽科技股份有限公司",
+      "market": "上市",
+      "score": 0.605882,
+      "display_score": 70.6,
+      "close": 188.5,
+      "rs_pct": 47.1,
+      "peg_pct": 76.5,
+      "dd_pct": 58.8,
+      "corr_pct": null,
+      "selected": false,
+      "passed_filter": true,
+      "failed_conditions": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "score": 69.0
+        },
+        {
+          "date": "2026-12-03",
+          "score": 66.8
+        },
+        {
+          "date": "2026-12-04",
+          "score": 74.7
+        },
+        {
+          "date": "2026-12-07",
+          "score": 71.1
+        },
+        {
+          "date": "2026-12-08",
+          "score": 70.6
+        }
+      ],
+      "filter_days": 21
+    },
+    {
+      "base_rank": 7,
+      "prev_rank": 4,
+      "rank_change": -3,
+      "change_type": "down",
+      "stock_id": "1416",
+      "name": "廣豐",
+      "full_name": "廣豐實業股份有限公司",
+      "market": "上市",
+      "score": 0.570588,
+      "display_score": 67.1,
+      "close": 17.2,
+      "rs_pct": 76.5,
+      "peg_pct": 58.8,
+      "dd_pct": 41.2,
+      "corr_pct": null,
+      "selected": false,
+      "passed_filter": true,
+      "failed_conditions": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "score": 72.5
+        },
+        {
+          "date": "2026-12-03",
+          "score": 65.3
+        },
+        {
+          "date": "2026-12-04",
+          "score": 63.2
+        },
+        {
+          "date": "2026-12-07",
+          "score": 65.6
+        },
+        {
+          "date": "2026-12-08",
+          "score": 67.1
+        }
+      ],
+      "filter_days": 22
+    },
+    {
+      "base_rank": 8,
+      "prev_rank": 5,
+      "rank_change": -3,
+      "change_type": "down",
+      "stock_id": "8432",
+      "name": "東生華",
+      "full_name": "東生華製藥股份有限公司",
+      "market": "上櫃",
+      "score": 0.552941,
+      "display_score": 65.3,
+      "close": 60.8,
+      "rs_pct": 41.2,
+      "peg_pct": 41.2,
+      "dd_pct": 76.5,
+      "corr_pct": null,
+      "selected": false,
+      "passed_filter": true,
+      "failed_conditions": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "score": 74.0
+        },
+        {
+          "date": "2026-12-03",
+          "score": 73.2
+        },
+        {
+          "date": "2026-12-04",
+          "score": 68.4
+        },
+        {
+          "date": "2026-12-07",
+          "score": 62.8
+        },
+        {
+          "date": "2026-12-08",
+          "score": 65.3
+        }
+      ],
+      "filter_days": 31
+    },
+    {
+      "base_rank": 9,
+      "prev_rank": 9,
+      "rank_change": 0,
+      "change_type": "flat",
+      "stock_id": "4105",
+      "name": "東洋",
+      "full_name": "台灣東洋藥品工業股份有限公司",
+      "market": "上櫃",
+      "score": 0.552941,
+      "display_score": 65.3,
+      "close": 79.9,
+      "rs_pct": 5.9,
+      "peg_pct": 52.9,
+      "dd_pct": 94.1,
+      "corr_pct": null,
+      "selected": false,
+      "passed_filter": true,
+      "failed_conditions": [],
+      "history": [
+        {
+          "date": "2026-12-02",
+          "score": 70.0
+        },
+        {
+          "date": "2026-12-03",
+          "score": 69.5
+        },
+        {
+          "date": "2026-12-04",
+          "score": 71.1
+        },
+        {
+          "date": "2026-12-07",
+          "score": 66.1
+        },
+        {
+          "date": "2026-12-08",
+          "score": 65.3
+        }
+      ],
+      "filter_days": 21
+    },
+    {
+      "base_rank": 10,
+      "prev_rank": 2,
+      "rank_change": -8,
+      "change_type": "down",
+      "stock_id": "8213",
+      "name": "志超",
+      "full_name": "志超科技股份有限公司",
+      "market": "上市",
+      "score": 0.541176,
+      "display_score": 64.1,
+      "close": 37.8,
+      "rs_pct": 29.4,
+      "peg_pct": 88.2,
       "dd_pct": 47.1,
       "corr_pct": null,
       "selected": false,
@@ -6412,171 +6584,42 @@
       "history": [
         {
           "date": "2026-12-02",
-          "score": 84.5
+          "score": 75.0
         },
         {
           "date": "2026-12-03",
-          "score": 84.3
+          "score": 69.5
         },
         {
           "date": "2026-12-04",
-          "score": 83.6
+          "score": 66.3
         },
         {
           "date": "2026-12-07",
-          "score": 83.8
+          "score": 66.1
         },
         {
           "date": "2026-12-08",
-          "score": 84.0
-        }
-      ],
-      "filter_days": 4
-    },
-    {
-      "base_rank": 7,
-      "prev_rank": 7,
-      "rank_change": 0,
-      "change_type": "flat",
-      "stock_id": "6170",
-      "name": "統振",
-      "full_name": "統振股份有限公司",
-      "market": "上櫃",
-      "score": 0.738555,
-      "display_score": 83.9,
-      "close": 49.3,
-      "rs_pct": 91.1,
-      "peg_pct": 52.8,
-      "dd_pct": 76.8,
-      "corr_pct": null,
-      "selected": false,
-      "passed_filter": true,
-      "failed_conditions": [],
-      "history": [
-        {
-          "date": "2026-12-02",
-          "score": 83.9
-        },
-        {
-          "date": "2026-12-03",
-          "score": 84.2
-        },
-        {
-          "date": "2026-12-04",
-          "score": 83.4
-        },
-        {
-          "date": "2026-12-07",
-          "score": 83.9
-        },
-        {
-          "date": "2026-12-08",
-          "score": 83.9
-        }
-      ],
-      "filter_days": 7
-    },
-    {
-      "base_rank": 8,
-      "prev_rank": 6,
-      "rank_change": -2,
-      "change_type": "down",
-      "stock_id": "2480",
-      "name": "敦陽科",
-      "full_name": "敦陽科技股份有限公司",
-      "market": "上市",
-      "score": 0.687767,
-      "display_score": 78.8,
-      "close": 188.5,
-      "rs_pct": 96.8,
-      "peg_pct": 80.4,
-      "dd_pct": 39.1,
-      "corr_pct": null,
-      "selected": false,
-      "passed_filter": true,
-      "failed_conditions": [],
-      "history": [
-        {
-          "date": "2026-12-02",
-          "score": 86.7
-        },
-        {
-          "date": "2026-12-03",
-          "score": 87.3
-        },
-        {
-          "date": "2026-12-04",
-          "score": 86.5
-        },
-        {
-          "date": "2026-12-07",
-          "score": 78.5
-        },
-        {
-          "date": "2026-12-08",
-          "score": 78.8
-        }
-      ],
-      "filter_days": 21
-    },
-    {
-      "base_rank": 9,
-      "prev_rank": 10,
-      "rank_change": 1,
-      "change_type": "up",
-      "stock_id": "8213",
-      "name": "志超",
-      "full_name": "志超科技股份有限公司",
-      "market": "上市",
-      "score": 0.619052,
-      "display_score": 71.9,
-      "close": 37.8,
-      "rs_pct": 95.2,
-      "peg_pct": 82.1,
-      "dd_pct": 21.7,
-      "corr_pct": null,
-      "selected": false,
-      "passed_filter": true,
-      "failed_conditions": [],
-      "history": [
-        {
-          "date": "2026-12-02",
-          "score": 73.7
-        },
-        {
-          "date": "2026-12-03",
-          "score": 73.3
-        },
-        {
-          "date": "2026-12-04",
-          "score": 73.1
-        },
-        {
-          "date": "2026-12-07",
-          "score": 72.3
-        },
-        {
-          "date": "2026-12-08",
-          "score": 71.9
+          "score": 64.1
         }
       ],
       "filter_days": 23
     },
     {
-      "base_rank": 10,
-      "prev_rank": 9,
+      "base_rank": 11,
+      "prev_rank": 10,
       "rank_change": -1,
       "change_type": "down",
-      "stock_id": "6743",
-      "name": "安普新",
-      "full_name": "安普新股份有限公司",
-      "market": "上市",
-      "score": 0.601712,
-      "display_score": 70.2,
-      "close": 29.45,
-      "rs_pct": 90.5,
-      "peg_pct": 77.7,
-      "dd_pct": 24.2,
+      "stock_id": "8099",
+      "name": "大世科",
+      "full_name": "大同世界科技股份有限公司",
+      "market": "上櫃",
+      "score": 0.470588,
+      "display_score": 57.1,
+      "close": 200.5,
+      "rs_pct": 100.0,
+      "peg_pct": 17.6,
+      "dd_pct": 29.4,
       "corr_pct": null,
       "selected": false,
       "passed_filter": true,
@@ -6584,85 +6627,42 @@
       "history": [
         {
           "date": "2026-12-02",
-          "score": 76.7
+          "score": 63.0
         },
         {
           "date": "2026-12-03",
-          "score": 76.5
+          "score": 56.3
         },
         {
           "date": "2026-12-04",
-          "score": 75.8
+          "score": 57.4
         },
         {
           "date": "2026-12-07",
-          "score": 71.4
+          "score": 54.4
         },
         {
           "date": "2026-12-08",
-          "score": 70.2
+          "score": 57.1
         }
       ],
-      "filter_days": 6
-    },
-    {
-      "base_rank": 11,
-      "prev_rank": 11,
-      "rank_change": 0,
-      "change_type": "flat",
-      "stock_id": "1416",
-      "name": "廣豐",
-      "full_name": "廣豐實業股份有限公司",
-      "market": "上市",
-      "score": 0.593278,
-      "display_score": 69.3,
-      "close": 17.2,
-      "rs_pct": 98.8,
-      "peg_pct": 77.7,
-      "dd_pct": 16.0,
-      "corr_pct": null,
-      "selected": false,
-      "passed_filter": true,
-      "failed_conditions": [],
-      "history": [
-        {
-          "date": "2026-12-02",
-          "score": 70.3
-        },
-        {
-          "date": "2026-12-03",
-          "score": 69.4
-        },
-        {
-          "date": "2026-12-04",
-          "score": 68.4
-        },
-        {
-          "date": "2026-12-07",
-          "score": 69.4
-        },
-        {
-          "date": "2026-12-08",
-          "score": 69.3
-        }
-      ],
-      "filter_days": 22
+      "filter_days": 31
     },
     {
       "base_rank": 12,
       "prev_rank": 13,
       "rank_change": 1,
       "change_type": "up",
-      "stock_id": "6221",
-      "name": "晉泰",
-      "full_name": "晉泰科技股份有限公司",
-      "market": "上櫃",
-      "score": 0.590077,
-      "display_score": 69.0,
-      "close": 37.65,
-      "rs_pct": 99.4,
-      "peg_pct": 78.1,
-      "dd_pct": 14.4,
+      "stock_id": "6743",
+      "name": "安普新",
+      "full_name": "安普新股份有限公司",
+      "market": "上市",
+      "score": 0.458824,
+      "display_score": 55.9,
+      "close": 29.45,
+      "rs_pct": 17.6,
+      "peg_pct": 64.7,
+      "dd_pct": 52.9,
       "corr_pct": null,
       "selected": false,
       "passed_filter": true,
@@ -6670,42 +6670,42 @@
       "history": [
         {
           "date": "2026-12-02",
-          "score": 67.1
+          "score": 61.0
         },
         {
           "date": "2026-12-03",
-          "score": 69.0
+          "score": 62.6
         },
         {
           "date": "2026-12-04",
-          "score": 68.1
+          "score": 59.5
         },
         {
           "date": "2026-12-07",
-          "score": 68.9
+          "score": 56.7
         },
         {
           "date": "2026-12-08",
-          "score": 69.0
+          "score": 55.9
         }
       ],
-      "filter_days": 39
+      "filter_days": 6
     },
     {
       "base_rank": 13,
-      "prev_rank": 15,
-      "rank_change": 2,
+      "prev_rank": 17,
+      "rank_change": 4,
       "change_type": "up",
-      "stock_id": "8099",
-      "name": "大世科",
-      "full_name": "大同世界科技股份有限公司",
+      "stock_id": "6170",
+      "name": "統振",
+      "full_name": "統振股份有限公司",
       "market": "上櫃",
-      "score": 0.545476,
-      "display_score": 64.5,
-      "close": 200.5,
-      "rs_pct": 99.9,
-      "peg_pct": 64.1,
-      "dd_pct": 13.4,
+      "score": 0.441176,
+      "display_score": 54.1,
+      "close": 49.3,
+      "rs_pct": 23.5,
+      "peg_pct": 5.9,
+      "dd_pct": 88.2,
       "corr_pct": null,
       "selected": false,
       "passed_filter": true,
@@ -6713,42 +6713,42 @@
       "history": [
         {
           "date": "2026-12-02",
-          "score": 65.6
+          "score": 48.0
         },
         {
           "date": "2026-12-03",
-          "score": 64.9
+          "score": 46.3
         },
         {
           "date": "2026-12-04",
-          "score": 64.4
+          "score": 47.9
         },
         {
           "date": "2026-12-07",
-          "score": 64.2
+          "score": 52.2
         },
         {
           "date": "2026-12-08",
-          "score": 64.5
+          "score": 54.1
         }
       ],
-      "filter_days": 31
+      "filter_days": 7
     },
     {
       "base_rank": 14,
-      "prev_rank": 16,
-      "rank_change": 2,
-      "change_type": "up",
-      "stock_id": "2355",
-      "name": "敬鵬",
-      "full_name": "敬鵬工業股份有限公司",
-      "market": "上市",
-      "score": 0.536825,
-      "display_score": 63.7,
-      "close": 67.6,
-      "rs_pct": 98.8,
-      "peg_pct": 63.3,
-      "dd_pct": 12.6,
+      "prev_rank": 11,
+      "rank_change": -3,
+      "change_type": "down",
+      "stock_id": "6140",
+      "name": "訊達電腦",
+      "full_name": "訊達電腦股份有限公司",
+      "market": "上櫃",
+      "score": 0.435294,
+      "display_score": 53.5,
+      "close": 41.5,
+      "rs_pct": 94.1,
+      "peg_pct": 35.3,
+      "dd_pct": 11.8,
       "corr_pct": null,
       "selected": false,
       "passed_filter": true,
@@ -6756,42 +6756,42 @@
       "history": [
         {
           "date": "2026-12-02",
-          "score": 66.4
+          "score": 65.5
         },
         {
           "date": "2026-12-03",
-          "score": 65.2
+          "score": 58.9
         },
         {
           "date": "2026-12-04",
-          "score": 64.6
+          "score": 56.8
         },
         {
           "date": "2026-12-07",
-          "score": 63.6
+          "score": 56.1
         },
         {
           "date": "2026-12-08",
-          "score": 63.7
+          "score": 53.5
         }
       ],
-      "filter_days": 10
+      "filter_days": 17
     },
     {
       "base_rank": 15,
       "prev_rank": 14,
       "rank_change": -1,
       "change_type": "down",
-      "stock_id": "6140",
-      "name": "訊達電腦",
-      "full_name": "訊達電腦股份有限公司",
-      "market": "上櫃",
-      "score": 0.53645,
-      "display_score": 63.6,
-      "close": 41.5,
-      "rs_pct": 99.7,
-      "peg_pct": 67.0,
-      "dd_pct": 9.1,
+      "stock_id": "2355",
+      "name": "敬鵬",
+      "full_name": "敬鵬工業股份有限公司",
+      "market": "上市",
+      "score": 0.376471,
+      "display_score": 47.6,
+      "close": 67.6,
+      "rs_pct": 82.4,
+      "peg_pct": 11.8,
+      "dd_pct": 23.5,
       "corr_pct": null,
       "selected": false,
       "passed_filter": true,
@@ -6799,42 +6799,42 @@
       "history": [
         {
           "date": "2026-12-02",
-          "score": 66.2
+          "score": 58.0
         },
         {
           "date": "2026-12-03",
-          "score": 65.6
+          "score": 54.7
         },
         {
           "date": "2026-12-04",
-          "score": 63.7
+          "score": 52.6
         },
         {
           "date": "2026-12-07",
-          "score": 64.1
+          "score": 48.9
         },
         {
           "date": "2026-12-08",
-          "score": 63.6
+          "score": 47.6
         }
       ],
-      "filter_days": 17
+      "filter_days": 10
     },
     {
       "base_rank": 16,
-      "prev_rank": 17,
-      "rank_change": 1,
-      "change_type": "up",
+      "prev_rank": 16,
+      "rank_change": 0,
+      "change_type": "flat",
       "stock_id": "6150",
       "name": "撼訊",
       "full_name": "撼訊科技股份有限公司",
       "market": "上櫃",
-      "score": 0.531994,
-      "display_score": 63.2,
+      "score": 0.335294,
+      "display_score": 43.5,
       "close": 83.7,
-      "rs_pct": 98.3,
-      "peg_pct": 65.1,
-      "dd_pct": 10.5,
+      "rs_pct": 64.7,
+      "peg_pct": 23.5,
+      "dd_pct": 17.6,
       "corr_pct": null,
       "selected": false,
       "passed_filter": true,
@@ -6842,23 +6842,23 @@
       "history": [
         {
           "date": "2026-12-02",
-          "score": 63.9
+          "score": 53.0
         },
         {
           "date": "2026-12-03",
-          "score": 63.3
+          "score": 44.2
         },
         {
           "date": "2026-12-04",
-          "score": 65.9
+          "score": 54.7
         },
         {
           "date": "2026-12-07",
-          "score": 63.4
+          "score": 43.3
         },
         {
           "date": "2026-12-08",
-          "score": 63.2
+          "score": 43.5
         }
       ],
       "filter_days": 21
@@ -6872,12 +6872,12 @@
       "name": "台玻",
       "full_name": "台灣玻璃工業股份有限公司",
       "market": "上市",
-      "score": 0.480904,
-      "display_score": 58.1,
+      "score": 0.147059,
+      "display_score": 24.7,
       "close": 58.4,
-      "rs_pct": 90.2,
-      "peg_pct": 65.8,
-      "dd_pct": 3.2,
+      "rs_pct": 11.8,
+      "peg_pct": 29.4,
+      "dd_pct": 5.9,
       "corr_pct": null,
       "selected": false,
       "passed_filter": true,
@@ -6885,23 +6885,23 @@
       "history": [
         {
           "date": "2026-12-02",
-          "score": 59.0
+          "score": 31.5
         },
         {
           "date": "2026-12-03",
-          "score": 59.5
+          "score": 31.1
         },
         {
           "date": "2026-12-04",
-          "score": 59.1
+          "score": 27.9
         },
         {
           "date": "2026-12-07",
-          "score": 58.3
+          "score": 25.6
         },
         {
           "date": "2026-12-08",
-          "score": 58.1
+          "score": 24.7
         }
       ],
       "filter_days": 16
