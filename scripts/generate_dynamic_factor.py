@@ -497,19 +497,32 @@ since_rebalance_summary = {
     "return_pct": round(float(np.mean(_since_rebalance_returns)), 2) if _since_rebalance_returns else None,
 }
 
+# ====================== 條件篩選榜專用分數：只在通過濾網的股票之間排名 ======================
+# 跟 run_full_backtest() 的 score 同一套算法，網站標示的入選名單才會等於回測實際買的股票。
+# 市場總排名、目前持股排名仍用全市場百分位。
+def in_filter_table(dt, w):
+    passed = final_cond.loc[dt]
+    ids = passed[passed].index
+    factors = {"rs": rs_fixed, "peg": 1 / peg, "corr": -corr_mkt, "dd": -dd}
+    table = pd.DataFrame({f"{k}_pct": v.loc[dt].reindex(ids).rank(pct=True) for k, v in factors.items()}, index=ids)
+    table["score"] = sum(table[f"{k}_pct"].fillna(0) * w.get(k, 0) for k in factors)
+    return table
+
+def in_filter_history(w):
+    rows = {dt: in_filter_table(dt, w)["score"] for dt in recent_dates}
+    return pd.DataFrame(rows).T.reindex(index=recent_dates, columns=score_raw_today.index)
+
+def in_filter_prev_rank_map(w):
+    return build_rank_map(in_filter_table(compare_dt, w)) if compare_dt is not None else {}
+
 # ====================== 條件篩選排名（result.json）======================
 filtered_ids = final_cond.loc[latest_dt][final_cond.loc[latest_dt]].index
-df_f = pd.DataFrame({
-    "score": score_raw_today.reindex(filtered_ids),
-    "close": price.loc[latest_dt].reindex(filtered_ids),
-    "rs_pct": r_rs_today.reindex(filtered_ids),
-    "peg_pct": r_peg_today.reindex(filtered_ids),
-    "dd_pct": r_dd_today.reindex(filtered_ids),
-    "passed_filter": True
-})
+df_f = in_filter_table(latest_dt, w_bull).drop(columns="corr_pct")
+df_f["close"] = price.loc[latest_dt].reindex(df_f.index)
 df_f = df_f.sort_values("score", ascending=False).copy()
 df_f["base_rank"] = range(1, len(df_f) + 1)
-filtered_rank = [build_stock_item(sid, row, row["base_rank"], prev_filtered_rank_map, False, True) for sid, row in df_f.iterrows()]
+prev_map_f = in_filter_prev_rank_map(w_bull)
+filtered_rank = [build_stock_item(sid, row, row["base_rank"], prev_map_f, False, True) for sid, row in df_f.iterrows()]
 
 # ====================== 全市場排名（result.json）======================
 df_m = pd.DataFrame({
@@ -542,7 +555,7 @@ def add_history_to_items(items, adjusted_df=None):
     return items
 
 current_holdings_rank = add_history_to_items(current_holdings_rank)
-filtered_rank = add_history_to_items(filtered_rank)
+filtered_rank = add_history_to_items(filtered_rank, in_filter_history(w_bull))
 market_rank = add_history_to_items(market_rank)
 
 # ====================== 🛠️ 嚴謹版 filter_days 處理機制（假日與同天更新保護） ======================
@@ -909,17 +922,12 @@ df_h_bear = df_h_bear.sort_values("score", ascending=False).copy()
 df_h_bear["base_rank"] = range(1, len(df_h_bear) + 1)
 current_holdings_rank_bear = [build_stock_item(sid, row, row["base_rank"], prev_current_holdings_rank_map, True, row["passed_filter"]) for sid, row in df_h_bear.iterrows()]
 
-df_f_bear = pd.DataFrame({
-    "score": score_raw_today_bear.reindex(filtered_ids),
-    "close": price.loc[latest_dt].reindex(filtered_ids),
-    "rs_pct": r_rs_today.reindex(filtered_ids),
-    "dd_pct": r_dd_today.reindex(filtered_ids),
-    "corr_pct": r_corr_today.reindex(filtered_ids),
-    "passed_filter": True
-})
+df_f_bear = in_filter_table(latest_dt, w_bear).drop(columns="peg_pct")
+df_f_bear["close"] = price.loc[latest_dt].reindex(df_f_bear.index)
 df_f_bear = df_f_bear.sort_values("score", ascending=False).copy()
 df_f_bear["base_rank"] = range(1, len(df_f_bear) + 1)
-filtered_rank_bear = [build_stock_item(sid, row, row["base_rank"], prev_filtered_rank_map, False, True) for sid, row in df_f_bear.iterrows()]
+prev_map_f_bear = in_filter_prev_rank_map(w_bear)
+filtered_rank_bear = [build_stock_item(sid, row, row["base_rank"], prev_map_f_bear, False, True) for sid, row in df_f_bear.iterrows()]
 
 df_m_bear = pd.DataFrame({
     "score": score_raw_today_bear,
@@ -935,7 +943,7 @@ df_m_bear["base_rank"] = range(1, len(df_m_bear) + 1)
 market_rank_bear = [item for item in [build_stock_item(sid, row, row["base_rank"], prev_market_rank_map, False, bool(row["passed_filter"])) for sid, row in df_m_bear.iterrows()] if item is not None]
 
 current_holdings_rank_bear = add_history_to_items(current_holdings_rank_bear, recent_adjusted_bear)
-filtered_rank_bear = add_history_to_items(filtered_rank_bear, recent_adjusted_bear)
+filtered_rank_bear = add_history_to_items(filtered_rank_bear, in_filter_history(w_bear))
 market_rank_bear = add_history_to_items(market_rank_bear, recent_adjusted_bear)
 
 # ================= 🛠️ 【核心修改點二】將牛市算好的正確天數精準同步給熊市篩選榜 =================
