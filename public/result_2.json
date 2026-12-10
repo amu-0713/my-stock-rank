@@ -1,6 +1,6 @@
 {
   "latest_date": "2026-12-09",
-  "updated_at": "2026-12-09 18:17",
+  "updated_at": "2026-12-10 08:58",
   "compare_date": "2026-12-02",
   "rebalance_base_date": "2026-11-02",
   "next_rebalance_date": "2027-02-01",
@@ -9,9 +9,9 @@
     "total_return_all": 4315.98,
     "annual_return_all": 25.19,
     "total_return_ytd": 7.68,
-    "total_return_1y": 10.57,
+    "total_return_1y": 11.19,
     "total_return_3y": 53.78,
-    "total_return_5y": 247.79,
+    "total_return_5y": 247.67,
     "max_drawdown": -19.51,
     "volatility_all": 11.22,
     "sharpe_ratio": 1.94,
@@ -6299,50 +6299,8 @@
     },
     {
       "base_rank": 8,
-      "prev_rank": null,
-      "rank_change": null,
-      "change_type": "new",
-      "stock_id": "1558",
-      "name": "伸興",
-      "full_name": "伸興工業股份有限公司",
-      "industry": "電機機械",
-      "market": "上市",
-      "score": 0.777495,
-      "display_score": 87.7,
-      "close": 102.5,
-      "dy_pct": 72.9,
-      "std_pct": 80.1,
-      "selected": false,
-      "passed_filter": true,
-      "failed_conditions": [],
-      "history": [
-        {
-          "date": "2026-12-03",
-          "score": 87.8
-        },
-        {
-          "date": "2026-12-04",
-          "score": 87.9
-        },
-        {
-          "date": "2026-12-07",
-          "score": 87.7
-        },
-        {
-          "date": "2026-12-08",
-          "score": 87.6
-        },
-        {
-          "date": "2026-12-09",
-          "score": 87.7
-        }
-      ],
-      "filter_days": 1
-    },
-    {
-      "base_rank": 9,
       "prev_rank": 7,
-      "rank_change": -2,
+      "rank_change": -1,
       "change_type": "down",
       "stock_id": "5880",
       "name": "合庫金",
@@ -6382,9 +6340,9 @@
       "filter_days": 80
     },
     {
-      "base_rank": 10,
+      "base_rank": 9,
       "prev_rank": 8,
-      "rank_change": -2,
+      "rank_change": -1,
       "change_type": "down",
       "stock_id": "1216",
       "name": "統一",
@@ -6424,9 +6382,9 @@
       "filter_days": 43
     },
     {
-      "base_rank": 11,
+      "base_rank": 10,
       "prev_rank": 9,
-      "rank_change": -2,
+      "rank_change": -1,
       "change_type": "down",
       "stock_id": "8432",
       "name": "東生華",
@@ -6466,7 +6424,7 @@
       "filter_days": 1
     },
     {
-      "base_rank": 12,
+      "base_rank": 11,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -6508,9 +6466,9 @@
       "filter_days": 2
     },
     {
-      "base_rank": 13,
+      "base_rank": 12,
       "prev_rank": 10,
-      "rank_change": -3,
+      "rank_change": -2,
       "change_type": "down",
       "stock_id": "2801",
       "name": "彰銀",
@@ -6550,9 +6508,9 @@
       "filter_days": 130
     },
     {
-      "base_rank": 14,
+      "base_rank": 13,
       "prev_rank": 11,
-      "rank_change": -3,
+      "rank_change": -2,
       "change_type": "down",
       "stock_id": "8462",
       "name": "柏文",
@@ -6592,9 +6550,9 @@
       "filter_days": 10
     },
     {
-      "base_rank": 15,
+      "base_rank": 14,
       "prev_rank": 12,
-      "rank_change": -3,
+      "rank_change": -2,
       "change_type": "down",
       "stock_id": "2535",
       "name": "達欣工",
@@ -6634,10 +6592,10 @@
       "filter_days": 35
     },
     {
-      "base_rank": 16,
+      "base_rank": 15,
       "prev_rank": 15,
-      "rank_change": -1,
-      "change_type": "down",
+      "rank_change": 0,
+      "change_type": "flat",
       "stock_id": "2850",
       "name": "新產",
       "full_name": "新光產物保險股份有限公司",
@@ -6676,7 +6634,7 @@
       "filter_days": 105
     },
     {
-      "base_rank": 17,
+      "base_rank": 16,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -6718,9 +6676,9 @@
       "filter_days": 5
     },
     {
-      "base_rank": 18,
+      "base_rank": 17,
       "prev_rank": 16,
-      "rank_change": -2,
+      "rank_change": -1,
       "change_type": "down",
       "stock_id": "6670",
       "name": "復盛應用",
@@ -6760,7 +6718,7 @@
       "filter_days": 10
     },
     {
-      "base_rank": 19,
+      "base_rank": 18,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -6802,9 +6760,9 @@
       "filter_days": 2
     },
     {
-      "base_rank": 20,
+      "base_rank": 19,
       "prev_rank": 18,
-      "rank_change": -2,
+      "rank_change": -1,
       "change_type": "down",
       "stock_id": "2597",
       "name": "潤弘",
@@ -6844,9 +6802,9 @@
       "filter_days": 20
     },
     {
-      "base_rank": 21,
+      "base_rank": 20,
       "prev_rank": 19,
-      "rank_change": -2,
+      "rank_change": -1,
       "change_type": "down",
       "stock_id": "2006",
       "name": "東和鋼鐵",
@@ -6886,9 +6844,9 @@
       "filter_days": 104
     },
     {
-      "base_rank": 22,
+      "base_rank": 21,
       "prev_rank": 20,
-      "rank_change": -2,
+      "rank_change": -1,
       "change_type": "down",
       "stock_id": "3293",
       "name": "鈊象",
@@ -6928,7 +6886,7 @@
       "filter_days": 23
     },
     {
-      "base_rank": 23,
+      "base_rank": 22,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -6970,9 +6928,9 @@
       "filter_days": 5
     },
     {
-      "base_rank": 24,
+      "base_rank": 23,
       "prev_rank": 17,
-      "rank_change": -7,
+      "rank_change": -6,
       "change_type": "down",
       "stock_id": "3570",
       "name": "大塚",
@@ -7012,9 +6970,9 @@
       "filter_days": 7
     },
     {
-      "base_rank": 25,
+      "base_rank": 24,
       "prev_rank": 14,
-      "rank_change": -11,
+      "rank_change": -10,
       "change_type": "down",
       "stock_id": "1477",
       "name": "聚陽",
@@ -7054,9 +7012,9 @@
       "filter_days": 7
     },
     {
-      "base_rank": 26,
+      "base_rank": 25,
       "prev_rank": 23,
-      "rank_change": -3,
+      "rank_change": -2,
       "change_type": "down",
       "stock_id": "2816",
       "name": "旺旺保",
@@ -7096,9 +7054,9 @@
       "filter_days": 1
     },
     {
-      "base_rank": 27,
+      "base_rank": 26,
       "prev_rank": 24,
-      "rank_change": -3,
+      "rank_change": -2,
       "change_type": "down",
       "stock_id": "2034",
       "name": "允強",
@@ -7138,9 +7096,9 @@
       "filter_days": 8
     },
     {
-      "base_rank": 28,
+      "base_rank": 27,
       "prev_rank": 22,
-      "rank_change": -6,
+      "rank_change": -5,
       "change_type": "down",
       "stock_id": "5209",
       "name": "新鼎",
@@ -7180,9 +7138,9 @@
       "filter_days": 22
     },
     {
-      "base_rank": 29,
+      "base_rank": 28,
       "prev_rank": 25,
-      "rank_change": -4,
+      "rank_change": -3,
       "change_type": "down",
       "stock_id": "6122",
       "name": "擎邦",
@@ -7222,10 +7180,10 @@
       "filter_days": 2
     },
     {
-      "base_rank": 30,
+      "base_rank": 29,
       "prev_rank": 29,
-      "rank_change": -1,
-      "change_type": "down",
+      "rank_change": 0,
+      "change_type": "flat",
       "stock_id": "2618",
       "name": "長榮航",
       "full_name": "長榮航空股份有限公司",
@@ -7264,9 +7222,9 @@
       "filter_days": 123
     },
     {
-      "base_rank": 31,
+      "base_rank": 30,
       "prev_rank": 27,
-      "rank_change": -4,
+      "rank_change": -3,
       "change_type": "down",
       "stock_id": "6146",
       "name": "耕興",
@@ -7306,9 +7264,9 @@
       "filter_days": 10
     },
     {
-      "base_rank": 32,
+      "base_rank": 31,
       "prev_rank": 26,
-      "rank_change": -6,
+      "rank_change": -5,
       "change_type": "down",
       "stock_id": "2603",
       "name": "長榮",
@@ -7348,10 +7306,10 @@
       "filter_days": 41
     },
     {
-      "base_rank": 33,
+      "base_rank": 32,
       "prev_rank": 33,
-      "rank_change": 0,
-      "change_type": "flat",
+      "rank_change": 1,
+      "change_type": "up",
       "stock_id": "2851",
       "name": "中再保",
       "full_name": "中央再保險股份有限公司",
@@ -7390,9 +7348,9 @@
       "filter_days": 109
     },
     {
-      "base_rank": 34,
+      "base_rank": 33,
       "prev_rank": 31,
-      "rank_change": -3,
+      "rank_change": -2,
       "change_type": "down",
       "stock_id": "2453",
       "name": "凌群",
@@ -7432,9 +7390,9 @@
       "filter_days": 12
     },
     {
-      "base_rank": 35,
+      "base_rank": 34,
       "prev_rank": 28,
-      "rank_change": -7,
+      "rank_change": -6,
       "change_type": "down",
       "stock_id": "2480",
       "name": "敦陽科",
@@ -7474,9 +7432,9 @@
       "filter_days": 64
     },
     {
-      "base_rank": 36,
+      "base_rank": 35,
       "prev_rank": 32,
-      "rank_change": -4,
+      "rank_change": -3,
       "change_type": "down",
       "stock_id": "1476",
       "name": "儒鴻",
@@ -7516,10 +7474,10 @@
       "filter_days": 20
     },
     {
-      "base_rank": 37,
+      "base_rank": 36,
       "prev_rank": 36,
-      "rank_change": -1,
-      "change_type": "down",
+      "rank_change": 0,
+      "change_type": "flat",
       "stock_id": "2069",
       "name": "運錩",
       "full_name": "運錩鋼鐵股份有限公司",
@@ -7558,9 +7516,9 @@
       "filter_days": 2
     },
     {
-      "base_rank": 38,
+      "base_rank": 37,
       "prev_rank": 42,
-      "rank_change": 4,
+      "rank_change": 5,
       "change_type": "up",
       "stock_id": "2606",
       "name": "裕民",
@@ -7600,7 +7558,7 @@
       "filter_days": 12
     },
     {
-      "base_rank": 39,
+      "base_rank": 38,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -7642,7 +7600,7 @@
       "filter_days": 4
     },
     {
-      "base_rank": 40,
+      "base_rank": 39,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -7684,10 +7642,10 @@
       "filter_days": 2
     },
     {
-      "base_rank": 41,
+      "base_rank": 40,
       "prev_rank": 40,
-      "rank_change": -1,
-      "change_type": "down",
+      "rank_change": 0,
+      "change_type": "flat",
       "stock_id": "2637",
       "name": "慧洋-KY",
       "full_name": "慧洋海運股份有限公司",
@@ -7726,7 +7684,7 @@
       "filter_days": 160
     },
     {
-      "base_rank": 42,
+      "base_rank": 41,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -7768,10 +7726,10 @@
       "filter_days": 4
     },
     {
-      "base_rank": 43,
+      "base_rank": 42,
       "prev_rank": 43,
-      "rank_change": 0,
-      "change_type": "flat",
+      "rank_change": 1,
+      "change_type": "up",
       "stock_id": "2357",
       "name": "華碩",
       "full_name": "華碩電腦股份有限公司",
@@ -7810,9 +7768,9 @@
       "filter_days": 103
     },
     {
-      "base_rank": 44,
+      "base_rank": 43,
       "prev_rank": 47,
-      "rank_change": 3,
+      "rank_change": 4,
       "change_type": "up",
       "stock_id": "6667",
       "name": "信紘科",
@@ -7852,9 +7810,9 @@
       "filter_days": 8
     },
     {
-      "base_rank": 45,
+      "base_rank": 44,
       "prev_rank": 48,
-      "rank_change": 3,
+      "rank_change": 4,
       "change_type": "up",
       "stock_id": "4961",
       "name": "天鈺",
@@ -7894,9 +7852,9 @@
       "filter_days": 85
     },
     {
-      "base_rank": 46,
+      "base_rank": 45,
       "prev_rank": 41,
-      "rank_change": -5,
+      "rank_change": -4,
       "change_type": "down",
       "stock_id": "2471",
       "name": "資通",
@@ -7936,9 +7894,9 @@
       "filter_days": 26
     },
     {
-      "base_rank": 47,
+      "base_rank": 46,
       "prev_rank": 38,
-      "rank_change": -9,
+      "rank_change": -8,
       "change_type": "down",
       "stock_id": "5490",
       "name": "同亨",
@@ -7978,9 +7936,9 @@
       "filter_days": 7
     },
     {
-      "base_rank": 48,
+      "base_rank": 47,
       "prev_rank": 49,
-      "rank_change": 1,
+      "rank_change": 2,
       "change_type": "up",
       "stock_id": "2855",
       "name": "統一證",
@@ -8020,9 +7978,9 @@
       "filter_days": 155
     },
     {
-      "base_rank": 49,
+      "base_rank": 48,
       "prev_rank": 45,
-      "rank_change": -4,
+      "rank_change": -3,
       "change_type": "down",
       "stock_id": "3029",
       "name": "零壹",
@@ -8062,9 +8020,9 @@
       "filter_days": 2
     },
     {
-      "base_rank": 50,
+      "base_rank": 49,
       "prev_rank": 46,
-      "rank_change": -4,
+      "rank_change": -3,
       "change_type": "down",
       "stock_id": "6811",
       "name": "宏碁資訊",
@@ -8104,7 +8062,7 @@
       "filter_days": 8
     },
     {
-      "base_rank": 51,
+      "base_rank": 50,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -8146,10 +8104,10 @@
       "filter_days": 2
     },
     {
-      "base_rank": 52,
+      "base_rank": 51,
       "prev_rank": 52,
-      "rank_change": 0,
-      "change_type": "flat",
+      "rank_change": 1,
+      "change_type": "up",
       "stock_id": "5465",
       "name": "富驊",
       "full_name": "富驊企業股份有限公司",
@@ -8188,7 +8146,7 @@
       "filter_days": 2
     },
     {
-      "base_rank": 53,
+      "base_rank": 52,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -8230,9 +8188,9 @@
       "filter_days": 5
     },
     {
-      "base_rank": 54,
+      "base_rank": 53,
       "prev_rank": 55,
-      "rank_change": 1,
+      "rank_change": 2,
       "change_type": "up",
       "stock_id": "1409",
       "name": "新纖",
@@ -8272,9 +8230,9 @@
       "filter_days": 10
     },
     {
-      "base_rank": 55,
+      "base_rank": 54,
       "prev_rank": 56,
-      "rank_change": 1,
+      "rank_change": 2,
       "change_type": "up",
       "stock_id": "8383",
       "name": "千附",
@@ -8314,7 +8272,7 @@
       "filter_days": 2
     },
     {
-      "base_rank": 56,
+      "base_rank": 55,
       "prev_rank": null,
       "rank_change": null,
       "change_type": "new",
@@ -10813,6 +10771,7 @@
       "selected": false,
       "passed_filter": false,
       "failed_conditions": [
+        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
@@ -20312,8 +20271,10 @@
       "dy_pct": 72.9,
       "std_pct": 80.1,
       "selected": false,
-      "passed_filter": true,
-      "failed_conditions": [],
+      "passed_filter": false,
+      "failed_conditions": [
+        "流通性不足"
+      ],
       "history": [
         {
           "date": "2026-12-03",
@@ -32632,7 +32593,6 @@
       "passed_filter": false,
       "failed_conditions": [
         "殖利率過高",
-        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
@@ -36901,7 +36861,6 @@
       "passed_filter": false,
       "failed_conditions": [
         "殖利率過低",
-        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
@@ -42005,7 +41964,6 @@
       "passed_filter": false,
       "failed_conditions": [
         "殖利率過低",
-        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
@@ -42801,6 +42759,7 @@
       "selected": false,
       "passed_filter": false,
       "failed_conditions": [
+        "流通性不足",
         "股價未站上年線"
       ],
       "history": [
