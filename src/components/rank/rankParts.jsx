@@ -123,7 +123,7 @@ export function SelectionLegend({ rank, className = '' }) {
   return (
     <div className={`flex items-center gap-2 text-[13px] text-ink-2 ${className}`}>
       <span className={`h-3.5 w-3.5 shrink-0 border border-line ${rank.isBearSelection ? 'bg-[#fdeff0]' : 'bg-[#e8f5f0]'}`} />
-      淺色底＝前 {rank.selectionTopN} 檔（換倉會入選）
+      {rank.isHighDividend ? `淺色底＝換倉會入選的 ${rank.selectionTopN} 檔（含續抱）` : `淺色底＝前 ${rank.selectionTopN} 檔（換倉會入選）`}
     </div>
   )
 }
@@ -162,7 +162,7 @@ export function RankTable({ rank, scrollRef, loading, error }) {
 
   return (
     <div ref={scrollRef} className="min-h-[320px] flex-1 overflow-auto overscroll-contain" tabIndex={0} role="region" aria-label={TEXT.rank}>
-      <div role="table" className="min-w-[840px] text-sm text-ink">
+      <div role="table" className={`${rank.isHighDividend ? 'min-w-[1040px]' : 'min-w-[840px]'} text-sm text-ink`}>
         <div role="row" style={grid} className={`${rowClass} sticky top-0 z-20 h-11 border-b border-line bg-white text-[13px] text-ink-2`}>
           <div role="columnheader" className="sticky left-0 z-10 flex h-full items-center bg-white pl-4 md:pl-5">{TEXT.rank}</div>
           <div role="columnheader" className="sticky left-[60px] z-10 flex h-full items-center bg-white">{TEXT.stock}</div>

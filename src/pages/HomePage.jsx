@@ -88,6 +88,8 @@ function StrategyInfoModals({ infoModalId, setInfoModalId }) {
                   <div className="space-y-2.5 text-[15px]">
                     <div>• DY 高殖利率</div>
                     <div>• STD 低波動率</div>
+                    <div>• DD 低下行風險</div>
+                    <div>• MOM 動能</div>
                   </div>
                 </div>
               </div>

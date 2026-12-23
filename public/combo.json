@@ -9,81 +9,81 @@
       "label": "動態30% / 高息70%",
       "w_dynamic": 0.3,
       "w_highdiv": 0.7,
-      "total_return": 10516.12,
-      "annual_return": 32.16,
-      "max_drawdown": -22.03,
-      "volatility": 13.75,
-      "sharpe_ratio": 2.01,
-      "sortino_ratio": 2.44,
-      "calmar_ratio": 1.46,
+      "total_return": 13231.37,
+      "annual_return": 33.97,
+      "max_drawdown": -22.19,
+      "volatility": 14.04,
+      "sharpe_ratio": 2.07,
+      "sortino_ratio": 2.52,
+      "calmar_ratio": 1.53,
       "yearly_returns": [
         {
           "year": 2010,
-          "return": 51.81
+          "return": 54.54
         },
         {
           "year": 2011,
-          "return": 6.71
+          "return": 14.91
         },
         {
           "year": 2012,
-          "return": 29.81
+          "return": 30.25
         },
         {
           "year": 2013,
-          "return": 46.42
+          "return": 50.33
         },
         {
           "year": 2014,
-          "return": 19.45
+          "return": 19.54
         },
         {
           "year": 2015,
-          "return": 31.24
+          "return": 30.44
         },
         {
           "year": 2016,
-          "return": 31.06
+          "return": 29.61
         },
         {
           "year": 2017,
-          "return": 45.63
+          "return": 53.56
         },
         {
           "year": 2018,
-          "return": 4.36
+          "return": 4.59
         },
         {
           "year": 2019,
-          "return": 27.38
+          "return": 29.44
         },
         {
           "year": 2020,
-          "return": 51.55
+          "return": 50.32
         },
         {
           "year": 2021,
-          "return": 43.25
+          "return": 39.73
         },
         {
           "year": 2022,
-          "return": 16.88
+          "return": 15.85
         },
         {
           "year": 2023,
-          "return": 76.97
+          "return": 64.14
         },
         {
           "year": 2024,
-          "return": 33.98
+          "return": 38.6
         },
         {
           "year": 2025,
-          "return": 10.49
+          "return": 17.71
         },
         {
           "year": 2026,
-          "return": 30.4
+          "return": 40.05
         }
       ]
     },
@@ -91,81 +91,81 @@
       "label": "動態50% / 高息50%",
       "w_dynamic": 0.5,
       "w_highdiv": 0.5,
-      "total_return": 17826.89,
-      "annual_return": 36.36,
-      "max_drawdown": -23.69,
-      "volatility": 16.49,
-      "sharpe_ratio": 1.89,
-      "sortino_ratio": 2.37,
-      "calmar_ratio": 1.53,
+      "total_return": 20947.28,
+      "annual_return": 37.68,
+      "max_drawdown": -23.8,
+      "volatility": 16.57,
+      "sharpe_ratio": 1.95,
+      "sortino_ratio": 2.43,
+      "calmar_ratio": 1.58,
       "yearly_returns": [
         {
           "year": 2010,
-          "return": 54.05
+          "return": 56.0
         },
         {
           "year": 2011,
-          "return": 2.48
+          "return": 8.34
         },
         {
           "year": 2012,
-          "return": 30.54
+          "return": 30.85
         },
         {
           "year": 2013,
-          "return": 55.54
+          "return": 58.33
         },
         {
           "year": 2014,
-          "return": 25.49
+          "return": 25.56
         },
         {
           "year": 2015,
-          "return": 46.09
+          "return": 45.51
         },
         {
           "year": 2016,
-          "return": 32.6
+          "return": 31.56
         },
         {
           "year": 2017,
-          "return": 52.78
+          "return": 58.45
         },
         {
           "year": 2018,
-          "return": 0.93
+          "return": 1.09
         },
         {
           "year": 2019,
-          "return": 29.87
+          "return": 31.35
         },
         {
           "year": 2020,
-          "return": 73.0
+          "return": 72.12
         },
         {
           "year": 2021,
-          "return": 51.6
+          "return": 49.09
         },
         {
           "year": 2022,
-          "return": 13.71
+          "return": 12.98
         },
         {
           "year": 2023,
-          "return": 76.69
+          "return": 67.52
         },
         {
           "year": 2024,
-          "return": 33.89
+          "return": 37.19
         },
         {
           "year": 2025,
-          "return": 12.01
+          "return": 17.17
         },
         {
           "year": 2026,
-          "return": 45.38
+          "return": 52.27
         }
       ]
     },
@@ -173,81 +173,81 @@
       "label": "動態70% / 高息30%",
       "w_dynamic": 0.7,
       "w_highdiv": 0.3,
-      "total_return": 28634.69,
-      "annual_return": 40.26,
-      "max_drawdown": -25.39,
-      "volatility": 19.5,
-      "sharpe_ratio": 1.78,
-      "sortino_ratio": 2.28,
-      "calmar_ratio": 1.59,
+      "total_return": 31514.73,
+      "annual_return": 41.06,
+      "max_drawdown": -25.56,
+      "volatility": 19.48,
+      "sharpe_ratio": 1.81,
+      "sortino_ratio": 2.31,
+      "calmar_ratio": 1.61,
       "yearly_returns": [
         {
           "year": 2010,
-          "return": 56.28
+          "return": 57.45
         },
         {
           "year": 2011,
-          "return": -1.75
+          "return": 1.76
         },
         {
           "year": 2012,
-          "return": 31.27
+          "return": 31.45
         },
         {
           "year": 2013,
-          "return": 64.66
+          "return": 66.34
         },
         {
           "year": 2014,
-          "return": 31.54
+          "return": 31.57
         },
         {
           "year": 2015,
-          "return": 60.94
+          "return": 60.59
         },
         {
           "year": 2016,
-          "return": 34.14
+          "return": 33.52
         },
         {
           "year": 2017,
-          "return": 59.94
+          "return": 63.34
         },
         {
           "year": 2018,
-          "return": -2.51
+          "return": -2.41
         },
         {
           "year": 2019,
-          "return": 32.36
+          "return": 33.25
         },
         {
           "year": 2020,
-          "return": 94.45
+          "return": 93.93
         },
         {
           "year": 2021,
-          "return": 59.96
+          "return": 58.45
         },
         {
           "year": 2022,
-          "return": 10.55
+          "return": 10.1
         },
         {
           "year": 2023,
-          "return": 76.4
+          "return": 70.9
         },
         {
           "year": 2024,
-          "return": 33.79
+          "return": 35.78
         },
         {
           "year": 2025,
-          "return": 13.54
+          "return": 16.63
         },
         {
           "year": 2026,
-          "return": 60.35
+          "return": 64.49
         }
       ]
     }

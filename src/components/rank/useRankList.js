@@ -73,52 +73,22 @@ export const tooltipTexts = {
   corr_pct: `CORR（市場相關性）\n股票與大盤的相關程度排名\n排名越高代表獨立性，分散風險效果越好\n-點擊排序-`,
   dd_pct: `DD（下行風險）\n股票短期下跌波動風險排名\n排名越高代表風險控制能力越佳\n-點擊排序-`,
   std_pct: `STD（波動度排名）\n股票短期股價波動穩定度排名\n排名越高代表股價越穩定\n-點擊排序-`,
-  dy_pct: `DY（預估殖利率排名）\n股票之預估股利殖利率排名\n排名越高代表股息回報率預期越高\n-點擊排序-`
+  dy_pct: `DY（預估殖利率排名）\n股票之預估股利殖利率排名\n排名越高代表股息回報率預期越高\n-點擊排序-`,
+  mom_pct: `MOM（動能）\n股票近一年漲幅排名（不含最近一個月）\n排名越高代表中長期走勢越強\n-點擊排序-`
 }
 
 const DEFAULT_SORT_KEY = 'score'
 const DEFAULT_SORT_DIRECTION = 'desc'
 const SORTABLE_FIELD_SET_BY_STRATEGY = {
   '1': new Set(['score', 'rs_pct', 'peg_pct', 'dd_pct', 'rank_change', 'filter_days']),
-  '2': new Set(['score', 'std_pct', 'dy_pct', 'rank_change', 'filter_days']),
+  '2': new Set(['score', 'std_pct', 'dy_pct', 'dd_pct', 'mom_pct', 'rank_change', 'filter_days']),
 }
 
 // 動態多因子牛熊選股上限：換倉時牛市選前16檔、熊市選前5檔，
 // 要跟 scripts/generate_dynamic_factor.py 的 N_BULL_HOLDINGS / N_BEAR_HOLDINGS 保持一致。
 const DYNAMIC_FACTOR_TOP_N = { bull: 16, bear: 5 }
 // 高息低波沒有牛熊模式，選股上限固定，要跟 scripts/generate_high_div_low_vol.py 的 max_holdings 保持一致。
-const HIGH_DIV_TOP_N = 12
-// 高息低波選股會限制金融股上限（超過上限的金融股會被跳過，往後遞補非金融股），
-// 要跟 scripts/generate_high_div_low_vol.py 的 max_financial 保持一致，純粹按分數排名前12不會準。
-const HIGH_DIV_MAX_FINANCIAL = 4
-const HIGH_DIV_INDUSTRY_KEYWORD = '金融'
-
-// 依分數排名（base_rank 順序）+ 金融股上限，模擬「如果現在換倉，實際會選出哪幾檔」，
-// 邏輯要跟 scripts/generate_high_div_low_vol.py 的 fixed_hold_ids 組裝邏輯一致。
-function computeHighDivSelection(rows, topN, maxFinancial) {
-  const ordered = [...rows].sort((a, b) => (a?.base_rank ?? Infinity) - (b?.base_rank ?? Infinity))
-  const selected = new Set()
-  let finCount = 0
-  for (const row of ordered) {
-    if (selected.size >= topN) break
-    const isFin = typeof row?.industry === 'string' && row.industry.includes(HIGH_DIV_INDUSTRY_KEYWORD)
-    if (isFin) {
-      if (finCount < maxFinancial) {
-        selected.add(row.stock_id)
-        finCount += 1
-      }
-    } else {
-      selected.add(row.stock_id)
-    }
-  }
-  if (selected.size < topN) {
-    for (const row of ordered) {
-      if (selected.size >= topN) break
-      if (!selected.has(row.stock_id)) selected.add(row.stock_id)
-    }
-  }
-  return selected
-}
+const HIGH_DIV_TOP_N = 8
 
 function getSortableFieldSet(strategyId) {
   return SORTABLE_FIELD_SET_BY_STRATEGY[strategyId] ?? SORTABLE_FIELD_SET_BY_STRATEGY['1']
@@ -168,7 +138,7 @@ export function useRankList({
 
   // 條件篩選排名：標出「若現在換倉會入選」的前 N 檔（淺色底）
   // 動態多因子依「系統判斷」的牛熊是 16 / 5 檔（換倉時實際用的是系統判斷，不是畫面上手動切的檢視模式；
-  // 沒有系統判斷資料時才退回檢視模式）；高息低波沒有牛熊模式，固定前 12 檔
+  // 沒有系統判斷資料時才退回檢視模式）；高息低波沒有牛熊模式，固定 8 檔
   // （跟 scripts/generate_high_div_low_vol.py 的 max_holdings 保持一致）。
   const selectionRegime = (systemRegime === 'bear' || systemRegime === 'bull') ? systemRegime : regime
   const isBearSelection = selectionRegime === 'bear'
@@ -269,11 +239,10 @@ export function useRankList({
     ? multiFactorSelection.ids
     : null
 
-  // 高息低波「條件篩選排名」淺色底要考慮金融股上限，不能單純用分數排名前12檔
-  const highDivSelectionIds = useMemo(() => {
-    if (!(isFilteredRankList && isHighDividend)) return null
-    return computeHighDivSelection(rows, HIGH_DIV_TOP_N, HIGH_DIV_MAX_FINANCIAL)
-  }, [isFilteredRankList, isHighDividend, rows])
+  // 高息低波淺色底：入選名單由後端算好（含續抱與金融股上限），前端不重算
+  const highDivSelectionIds = useMemo(() => (
+    isFilteredRankList && isHighDividend ? new Set(currentData?.rebalance_preview_ids ?? []) : null
+  ), [isFilteredRankList, isHighDividend, currentData])
 
   const metricColumns = useMemo(() => {
     if (isMultiFactor) {
@@ -286,6 +255,8 @@ export function useRankList({
       return [
         { key: 'std_pct', label: 'STD', sortable: true, type: 'pct' },
         { key: 'dy_pct', label: 'DY', sortable: true, type: 'pct' },
+        { key: 'dd_pct', label: 'DD', sortable: true, type: 'pct' },
+        { key: 'mom_pct', label: 'MOM', sortable: true, type: 'pct' },
         { key: 'industry', label: '產業', sortable: false, type: 'text' },
       ]
     }
