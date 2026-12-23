@@ -5,11 +5,11 @@ import { tone } from './homeHelpers.js'
 
 const PERIODS = ['今年', '1年', '5年', '全部']
 
-export function PageIntro({ className = '' }) {
+export function PageIntro() {
   return (
     <>
-      <h1 className={`text-[30px] font-semibold leading-tight text-ink lg:text-[44px] ${className}`}>量化選股策略排名</h1>
-      <p className="mt-4 max-w-[36em] text-[15px] leading-relaxed text-ink-2 lg:text-lg">
+      <h1 className="text-[30px] font-semibold leading-tight text-ink lg:col-span-4 lg:text-[36px]">量化選股策略排名</h1>
+      <p className="max-w-[44em] text-[15px] leading-relaxed text-ink-2 lg:col-span-8 lg:pl-8 lg:text-base">
         提供策略入口與最新資訊摘要，讓使用者從首頁直接進入各策略頁面查看排名與分數表現。
       </p>
     </>
