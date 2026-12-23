@@ -185,8 +185,8 @@ export default function HomePage() {
         <div className={`${WRAP} grid gap-3 py-8 lg:grid-cols-12 lg:items-center lg:gap-8`}>
           <PageIntro />
         </div>
-        <section id="strategies" className="scroll-mt-8 border-t border-line">
-          <div className={`${WRAP} grid gap-1 py-5 lg:grid-cols-12 lg:gap-8 lg:py-4`}>
+        <section id="strategies" className="scroll-mt-8 border-line md:border-t">
+          <div className={`${WRAP} hidden gap-1 py-5 md:grid lg:grid-cols-12 lg:gap-8 lg:py-4`}>
             <h2 className="text-[22px] font-semibold lg:col-span-4">{SECTION_COPY.title}</h2>
             <p className="self-center text-[15px] text-ink-2 lg:col-span-8 lg:pl-8">{SECTION_COPY.text}</p>
           </div>
