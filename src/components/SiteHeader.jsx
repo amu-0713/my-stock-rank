@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import AuthMenu from '../components/AuthMenu.jsx'
+import AuthMenu from './AuthMenu.jsx'
 
 const NAV_LINKS = [
   { href: '/#top', label: '總覽' },
@@ -24,7 +24,7 @@ export default function SiteHeader({ wide = false }) {
         </nav>
         <div className="ml-auto flex items-center gap-2 lg:gap-5">
           <span className="hidden whitespace-nowrap text-[13px] text-ink-2 xl:block">資料僅供研究參考</span>
-          <AuthMenu inline />
+          <AuthMenu />
           <button
             type="button"
             onClick={() => setOpen(value => !value)}

@@ -1,10 +1,9 @@
-import { useEffect } from 'react'
-import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { Check, ExternalLink, X } from 'lucide-react'
+import Dialog from '../Dialog.jsx'
 import {
   TEXT, formatMaybeNumber, formatPct, formatRankChange, formatScore, getDisplayedRank, tooltipTexts,
-} from '../../components/useRankList.js'
+} from './useRankList.js'
 import { selectedBg, sortColumns, sortMark } from './rankHelpers.js'
 
 // 沿用原本的五段分級，改以淡底色加文字色表示
@@ -31,7 +30,7 @@ function pctClass(value) {
 const changeClass = type => ({ up: 'text-gain', down: 'text-loss', new: 'text-brand' }[type] ?? 'text-ink-2')
 
 export function Score({ value, className = '' }) {
-  return <span className={`inline-block min-w-12 rounded-sm px-1.5 py-0.5 text-center font-semibold tabular-nums ${scoreClass(value)} ${className}`}>{formatScore(value)}</span>
+  return <span className={`inline-block w-[52px] rounded-sm py-0.5 text-center font-semibold tabular-nums ${scoreClass(value)} ${className}`}>{formatScore(value)}</span>
 }
 
 export function MetricValue({ column, row }) {
@@ -42,9 +41,9 @@ export function MetricValue({ column, row }) {
 export function RankChange({ row }) {
   const change = formatRankChange(row.change_type, row.rank_change, row.prev_rank, row.base_rank)
   return (
-    <span className="whitespace-nowrap tabular-nums">
-      <span className={`font-medium ${changeClass(row.change_type)}`}>{change.mainLabel}</span>
-      {change.detailLabel ? <span className="text-[13px] text-ink-2">{change.detailLabel}</span> : null}
+    <span className="inline-flex items-baseline justify-end whitespace-nowrap tabular-nums">
+      <span className={`w-14 text-right font-medium ${changeClass(row.change_type)}`}>{change.mainLabel}</span>
+      <span className="w-[100px] text-right text-[13px] text-ink-2">{change.detailLabel}</span>
     </span>
   )
 }
@@ -148,82 +147,88 @@ export function ListState({ rank, loading, error }) {
   return null
 }
 
-// 滿版資料表：固定表頭，排名與股票欄固定在左側
+// 滿版資料表：固定表頭，排名與股票欄固定在左側。
+// 對齊規則：左緣與頁面標題同一條線；數字欄的欄名與數值共用右緣；排序箭頭不占寬度。
 export function RankTable({ rank, scrollRef, loading, error }) {
   const template = [
-    '52px', 'minmax(172px,1.7fr)', 'minmax(76px,1fr)',
-    ...rank.metricColumns.map(column => (column.type === 'pct' ? 'minmax(76px,1fr)' : 'minmax(112px,1.2fr)')),
-    'minmax(148px,1.4fr)', 'minmax(84px,.8fr)',
+    '60px', 'minmax(188px,1.6fr)', 'minmax(76px,1fr)',
+    ...rank.metricColumns.map(column => (column.type === 'pct' ? 'minmax(80px,1fr)' : 'minmax(136px,1.2fr)')),
+    'minmax(172px,1.5fr)', 'minmax(84px,.8fr)',
   ].join(' ')
   const grid = { gridTemplateColumns: template }
   const state = ListState({ rank, loading, error })
-  const align = column => (column.type === 'text' ? 'justify-start pl-6 text-left' : 'justify-end text-right')
-  const headCell = 'flex items-center bg-white px-2'
+  const rowClass = 'grid items-center pr-2 md:pr-3'
+  const stockGrid = 'grid grid-cols-[44px_minmax(0,1fr)_28px] items-center md:grid-cols-[48px_minmax(0,116px)_28px]'
 
   return (
     <div ref={scrollRef} className="min-h-[320px] flex-1 overflow-auto overscroll-contain" tabIndex={0} role="region" aria-label={TEXT.rank}>
-      <div role="table" className="min-w-[780px] text-sm text-ink [&>[role=row]]:pr-3">
-        <div role="row" style={grid} className="sticky top-0 z-20 grid h-11 border-b border-line bg-white text-[13px] text-ink-2">
-          <div role="columnheader" className={`${headCell} sticky left-0 z-10 justify-end`}>{TEXT.rank}</div>
-          <div role="columnheader" className={`${headCell} sticky left-[52px] z-10 pl-4`}>{TEXT.stock}</div>
+      <div role="table" className="min-w-[840px] text-sm text-ink">
+        <div role="row" style={grid} className={`${rowClass} sticky top-0 z-20 h-11 border-b border-line bg-white text-[13px] text-ink-2`}>
+          <div role="columnheader" className="sticky left-0 z-10 flex h-full items-center bg-white pl-4 md:pl-5">{TEXT.rank}</div>
+          <div role="columnheader" className="sticky left-[60px] z-10 flex h-full items-center bg-white">{TEXT.stock}</div>
           {sortColumns(rank).map(column => {
             const active = rank.sortKey === column.key
+            const label = column.key === 'score' ? 'inline-block w-[52px] text-center' : ''
             return (
               <div
                 key={column.key}
                 role="columnheader"
                 aria-sort={active ? (rank.sortDirection === 'asc' ? 'ascending' : 'descending') : undefined}
-                className={`flex items-stretch ${align(column)}`}
+                className={`flex h-full items-stretch ${column.type === 'text' ? 'pl-10' : 'justify-end'}`}
               >
                 {column.sortable ? (
                   <button type="button" title={tooltipTexts[column.key]} onClick={() => rank.handleSortChange(column.key)} className={`whitespace-nowrap px-2 -outline-offset-2 hover:text-ink ${active ? 'font-semibold text-ink' : ''}`}>
-                    {column.label}{sortMark(rank, column.key)}
+                    <span data-head={column.key} className={label}>
+                      <span className="relative">
+                        {active ? <span className="absolute right-full top-0 pr-1">{sortMark(rank)}</span> : null}
+                        {column.label}
+                      </span>
+                    </span>
                   </button>
-                ) : <span className="self-center px-2">{column.label}</span>}
+                ) : <span data-head={column.key} className="self-center">{column.label}</span>}
               </div>
             )
           })}
-          {rank.showFilterColumn ? <div role="columnheader" className={`${headCell} justify-center`}>濾網</div> : null}
+          {rank.showFilterColumn ? <div role="columnheader" className="flex justify-end px-2"><span data-head="filter">濾網</span></div> : null}
         </div>
 
         {state ?? rank.displayedRows.map((row, index) => {
           const bg = selectedBg(rank, row)
           const open = () => rank.setSelectedStock({ data: row, rank: row.base_rank })
-          const sticky = `sticky z-10 flex items-center self-stretch ${bg} group-hover:bg-wash`
+          const sticky = `sticky z-10 h-full ${bg} group-hover:bg-wash`
           return (
-            <div role="row" key={`${row.base_rank ?? index}-${row.stock_id}`} style={grid} className={`group grid h-12 items-center border-b border-line-soft md:h-11 ${bg} hover:bg-wash`}>
-              <div role="cell" className={`${sticky} left-0 justify-end px-2 tabular-nums text-ink-2`}>
+            <div role="row" key={`${row.base_rank ?? index}-${row.stock_id}`} style={grid} className={`group ${rowClass} h-12 border-b border-line-soft md:h-11 ${bg} hover:bg-wash`}>
+              <div role="cell" className={`${sticky} left-0 flex items-center pl-4 tabular-nums text-ink-2 md:pl-5`}>
                 {formatMaybeNumber(getDisplayedRank(row, rank.sortKey, !!rank.search.trim(), index))}
               </div>
-              <div role="cell" className={`${sticky} left-[52px] min-w-0 gap-2 pl-4`}>
-                <span className="w-10 shrink-0 font-semibold tabular-nums">{row.stock_id ?? '--'}</span>
-                <span className="min-w-0 truncate" title={row.full_name ?? ''}>{row.name ?? '--'}</span>
-                <ChartLink row={row} className="-ml-1" />
+              <div role="cell" className={`${sticky} left-[60px] ${stockGrid}`}>
+                <span className="font-semibold tabular-nums">{row.stock_id ?? '--'}</span>
+                <span className="truncate" title={row.full_name ?? ''}>{row.name ?? '--'}</span>
+                <ChartLink row={row} />
               </div>
-              <div role="cell" className="flex justify-end px-0.5">
+              <div role="cell" className="flex justify-end px-2">
                 <button type="button" onClick={open} title="-點擊顯示近五日分數走勢-" className="flex h-10 items-center hover:underline"><Score value={row.display_score} /></button>
               </div>
               {rank.metricColumns.map(column => (
-                <div role="cell" key={column.key} className={`min-w-0 px-2 ${column.type === 'text' ? 'pl-8' : 'text-right'}`}><MetricValue column={column} row={row} /></div>
+                <div role="cell" key={column.key} data-cell={column.key} className={`min-w-0 ${column.type === 'text' ? 'pl-10' : 'px-2 text-right'}`}><MetricValue column={column} row={row} /></div>
               ))}
               <div role="cell" className="px-2 text-right"><RankChange row={row} /></div>
               {rank.isFilteredRankList ? <div role="cell" className="px-2 text-right tabular-nums">{row.filter_days != null ? `${row.filter_days} 天` : '--'}</div> : null}
               {rank.showFilterColumn ? (
-                <button type="button" role="cell" onClick={open} title={row.passed_filter ? '通過濾網' : '未通過濾網，點擊查看原因'} className="flex h-full items-center justify-center">
-                  <FilterMark row={row} />
+                <button type="button" role="cell" onClick={open} title={row.passed_filter ? '通過濾網' : '未通過濾網，點擊查看原因'} className="flex h-full items-center justify-end px-2 -outline-offset-2">
+                  <span className="flex w-[26px] justify-center"><FilterMark row={row} /></span>
                 </button>
               ) : null}
             </div>
           )
         })}
         {state ? null : <LoadMore rank={rank} />}
-        <div className="h-16" />
       </div>
     </div>
   )
 }
 
-export function StockDetail({ stock, rankNumber, children }) {
+export function StockDetail({ stock, rankNumber }) {
   const history = stock.history ?? []
   const scores = history.map(item => item.score || 50)
   const min = Math.min(...scores) - 1
@@ -240,7 +245,6 @@ export function StockDetail({ stock, rankNumber, children }) {
         <span className="text-[32px] font-semibold leading-tight tabular-nums">{formatScore(stock.display_score)}</span>
         <span className="text-sm tabular-nums text-ink-2">(第 {rankNumber} 名)</span>
       </div>
-      {children}
       {points.length > 0 ? (
         <div className="mt-6 border-t border-line pt-5">
           <h3 className="text-sm font-semibold">最近 5 個交易日分數走勢</h3>
@@ -269,21 +273,11 @@ export function StockDetail({ stock, rankNumber, children }) {
   )
 }
 
-export function DetailDialog({ selected, onClose, className = '', children }) {
-  useEffect(() => {
-    if (!selected) return undefined
-    const onKeyDown = event => { if (event.key === 'Escape') onClose() }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [selected, onClose])
+export function DetailDialog({ selected, onClose }) {
   if (!selected) return null
-  return createPortal(
-    <div className={`font-biz fixed inset-0 z-[100] flex items-end justify-center bg-ink/50 md:items-center ${className}`} onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={selected.data.name} className="relative max-h-[90dvh] w-full overflow-y-auto rounded-t-md bg-white p-5 shadow-xl md:max-w-lg md:rounded-md md:p-6" onClick={event => event.stopPropagation()}>
-        <button type="button" autoFocus onClick={onClose} aria-label="關閉" className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded text-ink-2 hover:bg-wash hover:text-ink"><X size={20} /></button>
-        <StockDetail stock={selected.data} rankNumber={selected.rank}>{children}</StockDetail>
-      </div>
-    </div>,
-    document.body,
+  return (
+    <Dialog label={selected.data.name} onClose={onClose}>
+      <StockDetail stock={selected.data} rankNumber={selected.rank} />
+    </Dialog>
   )
 }

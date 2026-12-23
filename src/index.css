@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 /* ==================== 訊號 Signal 設計系統（新版首頁用，深色現代科技風）==================== */
+/* 橫式手機：高度很小時壓縮控制區 */
+@custom-variant short (@media (orientation: landscape) and (max-height: 480px));
+
 @theme {
   --color-signal-bg: #0a0c10;
   --color-signal-surface: #12151b;
@@ -64,55 +67,6 @@ body {
   }
 }
 
-/* ==================== 手機版表格標題列右側穿透修正 (最終版) ==================== */
-@media (max-width: 768px) {
-  
-  /* 讓表格可以滑動 */
-  .table-container,
-  .ranking-table-container,
-  table {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    position: relative;
-  }
-
-  /* 強力固定整個標題列 */
-  thead {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background-color: white;
-  }
-
-  thead tr {
-    background-color: white;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-
-  thead th {
-    position: sticky;
-    top: 0;
-    z-index: 51;
-    background-color: white;
-    padding: 14px 8px;
-    white-space: nowrap;
-    border-bottom: 2px solid #e5e7eb;
-  }
-
-  /* 特別保護右側欄位 */
-  thead th:last-child {
-    z-index: 52;
-    box-shadow: -8px 0 12px -4px rgba(0, 0, 0, 0.2);
-    background-color: white;
-  }
-
-  /* 隱藏任何可能干擾的遮罩 */
-  .score-mask,
-  .right-mask,
-  .fixed-right {
-    display: none !important;
-  }
-}
 /* ==================== 其他樣式 ==================== */
 .counter {
   font-size: 16px;

@@ -5,18 +5,18 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import AppSidebarLayout from '../components/AppSidebarLayout.jsx'
+import PageShell, { Notice, PageSection, StatRow } from '../components/PageShell.jsx'
 import { yearStartTicks } from '../lib/chartTicks.js'
 
 const TRADING_DAYS = 252
 const RISK_FREE_RATE = 0.02
 
 const ASSETS = [
-  { key: 'dyn', name: '動態多因子', url: '/daily_nav.json', color: '#2563eb' },
-  { key: 'hd', name: '高息低波', url: '/daily_nav_2.json', color: '#d97706' },
+  { key: 'dyn', name: '動態多因子', url: '/daily_nav.json', color: '#0b8793' },
+  { key: 'hd', name: '高息低波', url: '/daily_nav_2.json', color: '#b86200' },
   { key: 'cr', name: '加密貨幣', url: '/crypto/daily_nav.json', color: '#7c3aed' },
 ]
-const BLEND_COLOR = '#059669'
+const BLEND_COLOR = '#1f45c4'
 
 const PRESETS = [
   { label: '動態 35／高息 35／幣圈 30', w: { dyn: 35, hd: 35, cr: 30 } },
@@ -109,19 +109,10 @@ function corr(a, b) {
 }
 
 function toneClass(v) {
-  if (v === null || v === undefined || Number.isNaN(v) || v === 0) return 'text-zinc-500'
-  return v > 0 ? 'text-emerald-600' : 'text-red-600'
+  if (v === null || v === undefined || Number.isNaN(v) || v === 0) return 'text-ink-2'
+  return v > 0 ? 'text-gain' : 'text-loss'
 }
 const fmtPct = (v, d = 1, signed = false) => (v === null || v === undefined || Number.isNaN(v) ? '—' : `${signed && v > 0 ? '+' : ''}${v.toFixed(d)}%`)
-
-function StatCard({ label, value, valueClass = 'text-zinc-900' }) {
-  return (
-    <div className="rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm">
-      <div className="text-xs text-zinc-500">{label}</div>
-      <div className={`mt-1 text-xl font-semibold tabular-nums ${valueClass}`}>{value}</div>
-    </div>
-  )
-}
 
 export default function CryptoMixPage() {
   const [navs, setNavs] = useState(null)
@@ -176,78 +167,78 @@ export default function CryptoMixPage() {
   const p = current?.perf
 
   return (
-    <AppSidebarLayout contentClassName="max-w-[960px] mx-auto">
-      <header className="border-b border-zinc-200/80 pb-4">
-        <div className="text-xs font-medium uppercase tracking-wide text-zinc-500">混合配置 · 台股 × 加密貨幣</div>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-900">三策略混合模擬</h1>
-        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-zinc-600">
-          加密貨幣策略與兩個台股策略的日報酬相關性接近 0，混合持有可以在報酬相近的情況下明顯降低回撤。
-          調整比例即可即時試算。
-        </p>
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-500">
-          <span>期間：{aligned ? `${aligned.dates[0]} ～ ${aligned.dates[aligned.dates.length - 1]}` : '—'}</span>
-          <Link to="/crypto" className="text-zinc-700 underline-offset-2 hover:underline">← 加密貨幣策略</Link>
-        </div>
-      </header>
+    <PageShell
+      eyebrow="混合配置 · 台股 × 加密貨幣"
+      title="三策略混合模擬"
+      description={<>
+        加密貨幣策略與兩個台股策略的日報酬相關性接近 0，混合持有可以在報酬相近的情況下明顯降低回撤。
+        調整比例即可即時試算。
+      </>}
+      meta={<>
+        <span>期間：{aligned ? `${aligned.dates[0]} ～ ${aligned.dates[aligned.dates.length - 1]}` : '—'}</span>
+        <Link to="/crypto" className="font-medium text-brand hover:underline">← 加密貨幣策略</Link>
+      </>}
+    >
 
-      {error ? <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div> : null}
-      {!aligned && !error ? <div className="mt-6 text-sm text-zinc-500">資料載入中...</div> : null}
+      {error ? <Notice tone="error">{error}</Notice> : null}
+      {!aligned && !error ? <Notice>資料載入中...</Notice> : null}
 
       {aligned ? (
         <>
-          <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-5">
-            <div className="flex flex-wrap gap-2">
+          <section className="border-b border-line py-8 lg:py-10">
+            <div className="-mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
               {PRESETS.slice(0, 5).map((pr) => (
                 <button key={pr.label} type="button" onClick={() => setW(pr.w)}
-                  className={`rounded-lg border px-3 py-1.5 text-xs transition ${
+                  className={`h-11 shrink-0 whitespace-nowrap rounded border px-4 text-sm md:h-9 ${
                     pr.w.dyn === w.dyn && pr.w.hd === w.hd && pr.w.cr === w.cr
-                      ? 'border-zinc-900 bg-zinc-900 text-white' : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'}`}>
+                      ? 'border-ink bg-ink font-medium text-white' : 'border-line text-ink-2 hover:border-ink hover:text-ink'}`}>
                   {pr.label}
                 </button>
               ))}
             </div>
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div className="mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-3">
               {ASSETS.map((a) => (
-                <label key={a.key} className="block text-sm">
+                <label key={a.key} className="block text-[15px]">
                   <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-zinc-700">
-                      <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ backgroundColor: a.color }} />{a.name}
+                    <span className="flex items-center gap-2 text-ink">
+                      <span className="inline-block h-0.5 w-4" style={{ backgroundColor: a.color }} />{a.name}
                     </span>
-                    <span className="tabular-nums font-semibold text-zinc-900">
+                    <span className="text-xl font-semibold tabular-nums">
                       {total > 0 ? Math.round((w[a.key] / total) * 100) : 0}%
                     </span>
                   </div>
                   <input type="range" min="0" max="100" step="5" value={w[a.key]}
-                    onChange={(e) => setWeight(a.key, e.target.value)} className="mt-2 w-full accent-zinc-900" />
+                    onChange={(e) => setWeight(a.key, e.target.value)} className="mt-2 h-8 w-full accent-brand" />
                 </label>
               ))}
             </div>
             {total !== 100 && total > 0 ? (
-              <p className="mt-2 text-xs text-zinc-500">比例合計 {total}，已依比例換算成 100%。</p>
+              <p className="mt-3 text-sm text-ink-2">比例合計 {total}，已依比例換算成 100%。</p>
             ) : null}
-            {total === 0 ? <p className="mt-2 text-xs text-red-600">請至少設定一個策略的比例。</p> : null}
+            {total === 0 ? <p className="mt-3 text-sm text-loss">請至少設定一個策略的比例。</p> : null}
           </section>
 
           {p ? (
-            <section className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              <StatCard label="年化報酬" value={fmtPct(p.cagr)} valueClass={toneClass(p.cagr)} />
-              <StatCard label="最大回撤" value={fmtPct(p.mdd)} valueClass="text-red-600" />
-              <StatCard label="年化波動" value={fmtPct(p.vol)} />
-              <StatCard label="Sharpe" value={p.sharpe.toFixed(2)} />
-              <StatCard label="Calmar" value={p.calmar.toFixed(2)} />
+            <section className="border-b border-line py-8 lg:py-10">
+              <StatRow items={[
+                { label: '年化報酬', value: fmtPct(p.cagr), className: toneClass(p.cagr) },
+                { label: '最大回撤', value: fmtPct(p.mdd), className: 'text-loss' },
+                { label: '年化波動', value: fmtPct(p.vol) },
+                { label: 'Sharpe', value: p.sharpe.toFixed(2) },
+                { label: 'Calmar', value: p.calmar.toFixed(2) },
+              ]} />
             </section>
           ) : null}
 
-          <section className="mt-6">
-            <h2 className="text-base font-semibold text-zinc-900">淨值（對數刻度）</h2>
-            <div className="mt-3 h-72 rounded-2xl border border-zinc-200 bg-white p-3 shadow-sm sm:h-80">
+          <PageSection title="淨值（對數刻度）">
+            <div className="h-72 lg:h-[400px]">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-                  <CartesianGrid stroke="#f4f4f5" vertical={false} />
-                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#71717a' }} ticks={yearTicks} interval={0} tickFormatter={(d) => d.slice(0, 4)} />
-                  <YAxis scale="log" domain={['auto', 'auto']} allowDataOverflow tick={{ fontSize: 11, fill: '#71717a' }} width={44}
+                  <CartesianGrid stroke="#e9edf1" vertical={false} />
+                  <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#4a5a70' }} ticks={yearTicks} interval={0} tickFormatter={(d) => d.slice(0, 4)} />
+                  <YAxis scale="log" domain={['auto', 'auto']} allowDataOverflow tick={{ fontSize: 12, fill: '#4a5a70' }} width={44}
                     tickFormatter={(v) => `${v >= 10 ? v.toFixed(0) : v.toFixed(1)}x`} />
-                  <Tooltip formatter={(v) => `${Number(v).toFixed(2)} 倍`} labelStyle={{ color: '#71717a' }} />
+                  <Tooltip formatter={(v) => `${Number(v).toFixed(2)} 倍`} labelStyle={{ color: '#4a5a70' }} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
                   {ASSETS.map((a) => (
                     <Line key={a.key} type="monotone" dataKey={a.key} name={a.name} stroke={a.color} strokeWidth={1}
@@ -257,93 +248,87 @@ export default function CryptoMixPage() {
                 </LineChart>
               </ResponsiveContainer>
             </div>
-          </section>
+          </PageSection>
 
           {p ? (
-            <section className="mt-6">
-              <h2 className="text-base font-semibold text-zinc-900">逐年報酬（目前比例）</h2>
-              <div className="mt-3 overflow-x-auto rounded-2xl border border-zinc-200 bg-white shadow-sm">
+            <PageSection title="逐年報酬（目前比例）">
+              <div className="overflow-x-auto">
                 <table className="w-full text-sm tabular-nums">
-                  <thead className="bg-zinc-50 text-xs text-zinc-500">
-                    <tr>{p.yearly.map((y) => <th key={y.year} className="px-3 py-2 text-right font-medium">{y.year}</th>)}</tr>
+                  <thead className="border-b border-ink text-[13px] text-ink-2">
+                    <tr>{p.yearly.map((y) => <th key={y.year} className="whitespace-nowrap py-2.5 pl-3 text-right font-medium">{y.year}</th>)}</tr>
                   </thead>
                   <tbody>
-                    <tr>{p.yearly.map((y) => <td key={y.year} className={`px-3 py-2 text-right font-semibold ${toneClass(y.ret)}`}>{fmtPct(y.ret, 0, true)}</td>)}</tr>
+                    <tr>{p.yearly.map((y) => <td key={y.year} className={`py-3 pl-3 text-right font-semibold ${toneClass(y.ret)}`}>{fmtPct(y.ret, 0, true)}</td>)}</tr>
                   </tbody>
                 </table>
               </div>
-              <p className="mt-2 text-xs text-zinc-500">第一年與最後一年為部分年度。</p>
-            </section>
+              <p className="mt-3 text-sm text-ink-2">第一年與最後一年為部分年度。</p>
+            </PageSection>
           ) : null}
 
-          <section className="mt-6">
-            <h2 className="text-base font-semibold text-zinc-900">常見配置比較</h2>
-            <div className="mt-3 overflow-x-auto rounded-2xl border border-zinc-200 bg-white shadow-sm">
+          <PageSection title="常見配置比較">
+            <div className="overflow-x-auto">
               <table className="w-full text-sm tabular-nums">
-                <thead className="bg-zinc-50 text-xs text-zinc-500">
+                <thead className="border-b border-ink text-[13px] text-ink-2">
                   <tr>
-                    <th className="px-3 py-2 text-left font-medium">配置</th>
-                    <th className="px-3 py-2 text-right font-medium">年化</th>
-                    <th className="px-3 py-2 text-right font-medium">最大回撤</th>
-                    <th className="px-3 py-2 text-right font-medium">波動</th>
-                    <th className="px-3 py-2 text-right font-medium">Sharpe</th>
-                    <th className="px-3 py-2 text-right font-medium">Calmar</th>
+                    <th className="whitespace-nowrap py-2.5 pr-3 text-left font-medium">配置</th>
+                    <th className="whitespace-nowrap py-2.5 pl-3 text-right font-medium">年化</th>
+                    <th className="whitespace-nowrap py-2.5 pl-3 text-right font-medium">最大回撤</th>
+                    <th className="whitespace-nowrap py-2.5 pl-3 text-right font-medium">波動</th>
+                    <th className="whitespace-nowrap py-2.5 pl-3 text-right font-medium">Sharpe</th>
+                    <th className="whitespace-nowrap py-2.5 pl-3 text-right font-medium">Calmar</th>
                   </tr>
                 </thead>
                 <tbody>
                   {presetRows.map((r) => (
-                    <tr key={r.label} onClick={() => setW(r.w)} className="cursor-pointer border-t border-zinc-100 hover:bg-zinc-50">
-                      <td className="whitespace-nowrap px-3 py-2 text-zinc-700">{r.label}</td>
-                      <td className={`px-3 py-2 text-right ${toneClass(r.perf.cagr)}`}>{fmtPct(r.perf.cagr)}</td>
-                      <td className="px-3 py-2 text-right text-red-600">{fmtPct(r.perf.mdd)}</td>
-                      <td className="px-3 py-2 text-right text-zinc-700">{fmtPct(r.perf.vol)}</td>
-                      <td className="px-3 py-2 text-right text-zinc-700">{r.perf.sharpe.toFixed(2)}</td>
-                      <td className="px-3 py-2 text-right text-zinc-700">{r.perf.calmar.toFixed(2)}</td>
+                    <tr key={r.label} onClick={() => setW(r.w)} className="cursor-pointer border-t border-line-soft hover:bg-wash">
+                      <td className="whitespace-nowrap py-3 pr-3 text-ink">{r.label}</td>
+                      <td className={`py-3 pl-3 text-right ${toneClass(r.perf.cagr)}`}>{fmtPct(r.perf.cagr)}</td>
+                      <td className="py-3 pl-3 text-right text-loss">{fmtPct(r.perf.mdd)}</td>
+                      <td className="py-3 pl-3 text-right text-ink">{fmtPct(r.perf.vol)}</td>
+                      <td className="py-3 pl-3 text-right text-ink">{r.perf.sharpe.toFixed(2)}</td>
+                      <td className="py-3 pl-3 text-right text-ink">{r.perf.calmar.toFixed(2)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-          </section>
+          </PageSection>
 
           {corrMatrix ? (
-            <section className="mt-6">
-              <h2 className="text-base font-semibold text-zinc-900">日報酬相關係數</h2>
-              <div className="mt-3 overflow-x-auto rounded-2xl border border-zinc-200 bg-white shadow-sm">
+            <PageSection title="日報酬相關係數">
+              <div className="overflow-x-auto">
                 <table className="w-full text-sm tabular-nums">
-                  <thead className="bg-zinc-50 text-xs text-zinc-500">
+                  <thead className="border-b border-ink text-[13px] text-ink-2">
                     <tr>
                       <th className="px-3 py-2" />
-                      {ASSETS.map((a) => <th key={a.key} className="px-3 py-2 text-right font-medium">{a.name}</th>)}
+                      {ASSETS.map((a) => <th key={a.key} className="whitespace-nowrap py-2.5 pl-3 text-right font-medium">{a.name}</th>)}
                     </tr>
                   </thead>
                   <tbody>
                     {ASSETS.map((a, i) => (
-                      <tr key={a.key} className="border-t border-zinc-100">
-                        <td className="px-3 py-2 text-zinc-700">{a.name}</td>
+                      <tr key={a.key} className="border-t border-line-soft">
+                        <td className="whitespace-nowrap py-3 pr-3 text-ink">{a.name}</td>
                         {corrMatrix[i].map((c, j) => (
-                          <td key={ASSETS[j].key} className={`px-3 py-2 text-right ${i === j ? 'text-zinc-300' : 'text-zinc-800'}`}>{c.toFixed(2)}</td>
+                          <td key={ASSETS[j].key} className={`py-3 pl-3 text-right ${i === j ? 'text-ink-2' : 'text-ink'}`}>{c.toFixed(2)}</td>
                         ))}
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            </section>
+            </PageSection>
           ) : null}
 
-          <section className="mt-8 pb-10">
-            <div className="rounded-xl border border-zinc-200/80 bg-white px-5 py-4 text-sm leading-relaxed text-zinc-600">
-              <h2 className="text-sm font-semibold text-zinc-900">計算方式與免責聲明</h2>
-              <p className="mt-2">
+          <PageSection title="計算方式與免責聲明">
+              <p className="max-w-[48em] text-[15px] leading-relaxed text-ink-2">
                 以三個策略各自回測的每日淨值換算日報酬，依比例混合、每年第一個交易日再平衡；績效算法與台股合併持有頁相同
                 （252 期年化、無風險利率 2%）。加密貨幣以台股交易日當天台灣 08:00 的收盤淨值對齊。
                 此為事後加權混合，不考慮兩個市場之間的匯兌與出入金成本，也不構成任何投資建議。
               </p>
-            </div>
-          </section>
+          </PageSection>
         </>
       ) : null}
-    </AppSidebarLayout>
+    </PageShell>
   )
 }

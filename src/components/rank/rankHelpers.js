@@ -1,4 +1,4 @@
-import { TEXT } from '../../components/useRankList.js'
+import { TEXT } from './useRankList.js'
 
 export function pageDates({ data, isStrategy1 }) {
   const bear = data?.regime_today === 'bear'
@@ -26,8 +26,7 @@ export function sortColumns(rank) {
   ]
 }
 
-export function sortMark(rank, key) {
-  if (rank.sortKey !== key) return ''
-  if (rank.sortDirection === 'new') return ' NEW'
-  return rank.sortDirection === 'asc' ? ' ↑' : ' ↓'
+export function sortMark(rank) {
+  if (rank.sortDirection === 'new') return 'NEW'
+  return rank.sortDirection === 'asc' ? '↑' : '↓'
 }

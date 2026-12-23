@@ -41,31 +41,6 @@ function formatCompareDate(value) {
   return `${match[2]}/${match[3]}`
 }
 
-export function scoreBadgeClass(value) {
-  const n = typeof value === 'number' ? value : Number(value)
-  const base = 'inline-flex min-w-[64px] items-center justify-center rounded-full px-2 py-1 text-base font-semibold tabular-nums cursor-pointer hover:underline'
-  if (!Number.isFinite(n)) return `${base} bg-gray-200 text-gray-700`
-  if (n >= 90) return `${base} bg-red-600 text-white`
-  if (n >= 80) return `${base} bg-red-400 text-white`
-  if (n >= 70) return `${base} bg-red-100 text-red-700`
-  if (n >= 60) return `${base} bg-gray-200 text-gray-700`
-  return `${base} bg-gray-100 text-gray-400`
-}
-
-export function pctBadgeClass(value) {
-  const n = typeof value === 'number' ? value : Number(value)
-  const base = 'inline-flex min-w-[64px] items-center justify-center rounded-full px-2 py-1 text-sm font-medium tabular-nums'
-
-  if (n === 0) return `${base} bg-sky-200 text-sky-800`
-  if (!Number.isFinite(n)) return `${base} bg-gray-200 text-gray-700`
-  if (n >= 90) return `${base} bg-green-600 text-white`
-  if (n >= 80) return `${base} bg-green-500 text-white`
-  if (n >= 70) return `${base} bg-green-300 text-green-900`
-  if (n >= 60) return `${base} bg-green-200 text-green-800`
-
-  return `${base} bg-gray-200 text-gray-700`
-}
-
 export function formatRankChange(changeType, rankChange, prevRank, nextRank) {
   const parsedChange = typeof rankChange === 'number' ? rankChange : Number(rankChange)
   const safeChange = Number.isFinite(parsedChange) ? Math.abs(parsedChange) : null
@@ -75,15 +50,15 @@ export function formatRankChange(changeType, rankChange, prevRank, nextRank) {
 
   switch (changeType) {
     case 'up':
-      return { mainLabel: safeChange === null ? '▲' : `▲ ${safeChange}`, detailLabel: rankRange, className: 'text-emerald-600' }
+      return { mainLabel: safeChange === null ? '▲' : `▲ ${safeChange}`, detailLabel: rankRange }
     case 'down':
-      return { mainLabel: safeChange === null ? '▼' : `▼ ${safeChange}`, detailLabel: rankRange, className: 'text-rose-600' }
+      return { mainLabel: safeChange === null ? '▼' : `▼ ${safeChange}`, detailLabel: rankRange }
     case 'flat':
-      return { mainLabel: '=', detailLabel: '（維持）', className: 'text-zinc-600 text-base font-bold' }
+      return { mainLabel: '=', detailLabel: '（維持）' }
     case 'new':
-      return { mainLabel: 'NEW', detailLabel: null, className: 'text-sky-600' }
+      return { mainLabel: 'NEW', detailLabel: null }
     default:
-      return { mainLabel: '--', detailLabel: null, className: 'text-zinc-500' }
+      return { mainLabel: '--', detailLabel: null }
   }
 }
 
@@ -107,7 +82,6 @@ const SORTABLE_FIELD_SET_BY_STRATEGY = {
   '1': new Set(['score', 'rs_pct', 'peg_pct', 'dd_pct', 'rank_change', 'filter_days']),
   '2': new Set(['score', 'std_pct', 'dy_pct', 'rank_change', 'filter_days']),
 }
-export const STOCK_CELL_LAYOUT_CLASS = 'grid grid-cols-[52px_minmax(0,1fr)] gap-1.5 md:grid-cols-[72px_minmax(0,1fr)] md:gap-3 landscape:max-md:grid-cols-[64px_minmax(0,1fr)] landscape:max-md:gap-0 items-center'
 
 // 動態多因子牛熊選股上限：換倉時牛市選前16檔、熊市選前5檔，
 // 要跟 scripts/generate_dynamic_factor.py 的 N_BULL_HOLDINGS / N_BEAR_HOLDINGS 保持一致。
@@ -176,18 +150,6 @@ function compareRows(a, b, sortKey, sortDirection) {
   return (parseSortValue(a?.base_rank) ?? Number.MAX_SAFE_INTEGER) - (parseSortValue(b?.base_rank) ?? Number.MAX_SAFE_INTEGER)
 }
 
-export function headerClassName(isClickable, isActive) {
-  const base = 'flex min-h-[52px] landscape:max-md:min-h-[40px] h-full flex-col items-center justify-center bg-transparent px-1 landscape:max-md:py-0.5 py-1 text-center leading-tight transition-colors'
-  if (!isClickable) return base
-  return `${base} cursor-pointer select-none ${isActive ? 'text-zinc-900' : 'hover:text-zinc-900'}`
-}
-
-export function sortIndicator(sortDirection, isActive) {
-  if (!isActive) return '< >'
-  if (sortDirection === 'new') return 'NEW'
-  return sortDirection === 'asc' ? '^' : 'v'
-}
-
 export function useRankList({
   title,
   rows: initialRows,
@@ -196,7 +158,6 @@ export function useRankList({
   compareDate,
   strategyId = '1',
   regime,
-  setRegime,
   systemRegime,
 }) {
   const isFilteredRankList = title === '條件篩選排名'
@@ -220,14 +181,6 @@ export function useRankList({
         : null
 
   const sortableFieldSet = useMemo(() => getSortableFieldSet(strategyId), [strategyId])
-
-  const gridCols = isFilteredRankList 
-  ? 'grid-cols-[60px_minmax(95px,135px)_68px_85px_85px_85px_100px_75px] landscape:md:grid-cols-[60px_minmax(95px,170px)_85px_85px_85px_85px_100px_75px] md:grid-cols-[60px_minmax(95px,170px)_85px_85px_85px_85px_100px_75px]' 
-  : showFilterColumn 
-    ? 'grid-cols-[60px_minmax(95px,135px)_68px_85px_85px_85px_100px_60px] landscape:md:grid-cols-[60px_minmax(95px,170px)_85px_85px_85px_85px_100px_60px] md:grid-cols-[60px_minmax(95px,170px)_85px_85px_85px_85px_100px_60px]' 
-    : 'grid-cols-[64px_minmax(150px,220px)_85px_85px_85px_85px_160px]'
-
-  const minWidth = (isFilteredRankList || showFilterColumn) ? 'min-w-[830px]' : 'min-w-[720px]'
 
   const formattedCompareDate = formatCompareDate(compareDate)
   const changeHeaderText = formattedCompareDate === null ? `${TEXT.change}（vs 上週）` : `${TEXT.change}（vs ${formattedCompareDate}）`
@@ -436,8 +389,6 @@ export function useRankList({
     isHighDividend,
     isBearSelection,
     selectionTopN,
-    gridCols,
-    minWidth,
     changeHeaderText,
     sortKey,
     sortDirection,

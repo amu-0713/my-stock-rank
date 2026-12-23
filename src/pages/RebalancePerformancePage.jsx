@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
-import AppSidebarLayout from '../components/AppSidebarLayout.jsx'
+import PageShell, { Notice } from '../components/PageShell.jsx'
 
 const STRATEGY_TITLES = {
   '1': '動態多因子策略',
@@ -17,9 +17,9 @@ const DATA_URL = {
 }
 
 // 台股慣例：紅漲綠跌。絕對值 <= FLAT_EPS 視為持平（灰色）。
-const UP_COLOR = '#dc2626'
-const DOWN_COLOR = '#16a34a'
-const FLAT_COLOR = '#a1a1aa'
+const UP_COLOR = '#bf2a3a'
+const DOWN_COLOR = '#08775a'
+const FLAT_COLOR = '#7b8899'
 const FLAT_EPS = 0.05
 
 function toneOf(v) {
@@ -34,7 +34,7 @@ function toneColor(v) {
 
 function toneTextClass(v) {
   const t = toneOf(v)
-  return t === 'up' ? 'text-red-600' : t === 'down' ? 'text-green-600' : 'text-zinc-500'
+  return t === 'up' ? 'text-loss' : t === 'down' ? 'text-gain' : 'text-ink-2'
 }
 
 function fmtSignedPct(v) {
@@ -48,25 +48,17 @@ function HoldingBarRow({ rank, row, maxAbs }) {
   const pct = maxAbs > 0 ? Math.min(100, (Math.abs(val) / maxAbs) * 100) : 0
   const color = toneColor(val)
   return (
-    <div className="flex items-center gap-2.5 py-1.5 sm:gap-3">
-      <div className="w-5 shrink-0 text-right text-xs font-medium text-zinc-400 tabular-nums">{rank}</div>
-      <div
-        className="w-[76px] shrink-0 truncate text-sm font-medium text-zinc-800 sm:w-[96px]"
-        title={`${row.full_name || row.name}（${row.stock_id}）`}
-      >
-        {row.name}
-        <span className="ml-1 text-[11px] font-normal text-zinc-400">{row.stock_id}</span>
-      </div>
-      <div className="relative h-5 flex-1 overflow-hidden rounded-full bg-zinc-100">
-        <div
-          className="h-full rounded-full transition-all"
-          style={{ width: `${pct}%`, backgroundColor: color }}
-        />
-      </div>
-      <div className={`w-[58px] shrink-0 text-right text-sm font-semibold tabular-nums sm:w-16 ${toneTextClass(val)}`}>
-        {fmtSignedPct(val)}
-      </div>
-    </div>
+    <li className="grid h-12 grid-cols-[24px_minmax(0,116px)_minmax(0,1fr)_68px] items-center gap-x-3 border-b border-line-soft text-sm md:h-11 md:grid-cols-[28px_152px_minmax(0,1fr)_76px] md:gap-x-4">
+      <span className="tabular-nums text-ink-2">{rank}</span>
+      <span className="grid grid-cols-[40px_minmax(0,1fr)] items-center gap-2" title={`${row.full_name || row.name}（${row.stock_id}）`}>
+        <span className="font-semibold tabular-nums">{row.stock_id}</span>
+        <span className="truncate">{row.name}</span>
+      </span>
+      <span className="h-3 bg-wash">
+        <span className="block h-full" style={{ width: `${pct}%`, backgroundColor: color }} />
+      </span>
+      <span className={`text-right font-semibold tabular-nums ${toneTextClass(val)}`}>{fmtSignedPct(val)}</span>
+    </li>
   )
 }
 
@@ -128,53 +120,45 @@ export default function RebalancePerformancePage() {
   ), [sortedHoldings])
 
   return (
-    <AppSidebarLayout contentClassName="max-w-[720px] mx-auto">
-      <div className="pb-10">
-        <Link to={`/strategy/${id}`} className="inline-flex items-center gap-1 text-sm text-zinc-500 hover:text-zinc-800">
-          <ChevronLeft size={16} /> 返回排名
+    <PageShell
+      back={(
+        <Link to={`/strategy/${id}`} className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-brand hover:underline md:min-h-0">
+          <ChevronLeft size={16} aria-hidden /> 返回排名
         </Link>
-        <h1 className="mt-2 text-lg font-semibold sm:text-xl">{title}・換倉至今表現</h1>
-        {sinceRebalance?.date && (
-          <p className="mt-1 text-sm text-zinc-500">
-            自最近換倉日 {sinceRebalance.date} 至 {data?.latest_date ?? '—'}
-            {data?.regime_at_rebalance && (
-              <>
-                ・換倉當時系統判斷
-                <span className={`font-semibold ${data.regime_at_rebalance === 'bear' ? 'text-rose-600' : 'text-emerald-600'}`}>
-                  {data.regime_at_rebalance === 'bear' ? '熊市' : '牛市'}
-                </span>
-                ，選出 {sortedHoldings.length} 檔
-              </>
-            )}
-          </p>
-        )}
-
-        {loading ? (
-          <div className="mt-6 rounded-xl border border-zinc-200 bg-white p-5 text-sm text-zinc-600">
-            資料載入中...
-          </div>
-        ) : error ? (
-          <div className="mt-6 rounded-xl border border-red-200 bg-white p-5 text-sm text-red-700">
-            {error}
-          </div>
-        ) : (
-          <>
-            {/* 整體摘要：大數字 + 上漲/下跌/持平圓餅圖 */}
-            <div className="mt-6 flex flex-col items-center gap-6 rounded-2xl border border-zinc-200 bg-white p-6 sm:flex-row sm:justify-between">
-              <div className="text-center sm:text-left">
-                <div className="text-xs font-medium uppercase tracking-wide text-zinc-500">整體持倉換倉至今報酬</div>
-                <div className={`mt-1 text-4xl font-bold ${toneTextClass(sinceRebalance?.return_pct)}`}>
-                  {fmtSignedPct(sinceRebalance?.return_pct)}
-                </div>
-                <div className="mt-2 text-sm text-zinc-500">
-                  {breadth.up} 檔上漲・{breadth.down} 檔下跌
-                  {breadth.flat ? `・${breadth.flat} 檔持平` : ''}
-                  （共 {sortedHoldings.length} 檔，等權重平均）
-                </div>
+      )}
+      title={`${title}・換倉至今表現`}
+      description={sinceRebalance?.date ? (
+        <>
+          自最近換倉日 {sinceRebalance.date} 至 {data?.latest_date ?? '—'}
+          {data?.regime_at_rebalance && (
+            <>
+              ・換倉當時系統判斷
+              <span className={`font-semibold ${data.regime_at_rebalance === 'bear' ? 'text-loss' : 'text-gain'}`}>
+                {data.regime_at_rebalance === 'bear' ? '熊市' : '牛市'}
+              </span>
+              ，選出 {sortedHoldings.length} 檔
+            </>
+          )}
+        </>
+      ) : null}
+    >
+      {loading ? <Notice>資料載入中...</Notice> : error ? <Notice tone="error">{error}</Notice> : (
+        <div className="grid gap-10 py-10 lg:grid-cols-12 lg:gap-8 lg:py-14">
+          {/* 整體摘要：大數字 + 上漲/下跌/持平圓餅圖 */}
+          <section className="flex items-center justify-between gap-6 lg:col-span-4 lg:flex-col lg:items-start lg:justify-start lg:pr-8">
+            <div>
+              <h2 className="text-base font-semibold">整體持倉換倉至今報酬</h2>
+              <div className={`mt-2 text-[40px] font-semibold leading-tight tabular-nums lg:text-[56px] ${toneTextClass(sinceRebalance?.return_pct)}`}>
+                {fmtSignedPct(sinceRebalance?.return_pct)}
               </div>
-
-              {pieData.length > 0 && (
-                <div className="h-[140px] w-[140px] shrink-0">
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
+                {breadth.up} 檔上漲・{breadth.down} 檔下跌
+                {breadth.flat ? `・${breadth.flat} 檔持平` : ''}
+                （共 {sortedHoldings.length} 檔，等權重平均）
+              </p>
+            </div>
+            {pieData.length > 0 && (
+              <div className="h-[140px] w-[140px] shrink-0">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
@@ -191,32 +175,26 @@ export default function RebalancePerformancePage() {
                       <Tooltip formatter={(value, name) => [`${value} 檔`, name]} />
                     </PieChart>
                   </ResponsiveContainer>
-                </div>
-              )}
-            </div>
-
-            {/* 個股換倉至今報酬（由高到低） */}
-            <div className="mt-6 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5">
-              <div className="mb-3 text-xs font-semibold uppercase tracking-wide text-zinc-500">
-                個股換倉至今報酬（由高到低）
               </div>
-              {sortedHoldings.length > 0 ? (
-                <div className="divide-y divide-zinc-100">
-                  {sortedHoldings.map((row, index) => (
-                    <HoldingBarRow key={row.stock_id} rank={index + 1} row={row} maxAbs={maxAbs} />
-                  ))}
-                </div>
-              ) : (
-                <div className="p-8 text-center text-sm text-zinc-500">目前沒有資料</div>
-              )}
-            </div>
+            )}
+          </section>
 
-            <p className="mt-4 text-center text-[11px] text-zinc-400">
+          {/* 個股換倉至今報酬（由高到低） */}
+          <section className="min-w-0 lg:col-span-8">
+            <h2 className="border-b border-ink pb-3 text-base font-semibold">個股換倉至今報酬（由高到低）</h2>
+            {sortedHoldings.length > 0 ? (
+              <ol>
+                {sortedHoldings.map((row, index) => (
+                  <HoldingBarRow key={row.stock_id} rank={index + 1} row={row} maxAbs={maxAbs} />
+                ))}
+              </ol>
+            ) : <Notice>目前沒有資料</Notice>}
+            <p className="mt-5 text-[13px] leading-relaxed text-ink-2">
               報酬已含股息，數字來自 FinLab 回測引擎的實際成交紀錄。僅供研究參考，不構成投資建議。
             </p>
-          </>
-        )}
-      </div>
-    </AppSidebarLayout>
+          </section>
+        </div>
+      )}
+    </PageShell>
   )
 }
