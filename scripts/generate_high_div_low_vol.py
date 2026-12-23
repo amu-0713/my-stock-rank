@@ -11,7 +11,7 @@ from finlab import data
 from finlab.backtest import sim
 import twstock   # 新增：用來取得股票「上市 / 上櫃」標籤
 
-print("🚀 執行：高息低波策略（欄位與排序真正對齊版）自動化更新...")
+print("🚀 執行：高息低波策略（N1）自動化更新...")
 
 # FinLab 登入
 finlab_token = os.environ.get('FINLAB_TOKEN')
@@ -22,112 +22,122 @@ else:
     print("⚠️ 未設定 FINLAB_TOKEN，嘗試使用本地快取資料")
 
 # =============================================================================
-# 一、資料抓取與基礎指標計算
+# 一、設定（N1）
 # =============================================================================
-price = data.get('price:收盤價')
-open_p = data.get('price:開盤價')
-yield_ratio = data.get('price_earning_ratio:殖利率(%)') / 100
-vol = data.get('price:成交金額')
+FREQ = 'QE-JAN'
+max_holdings = 8
+max_financial = 3       # 合格的非金融股不足時會放寬
+KEEP_RANK = 13          # 舊持股仍在前 13 名就續抱
+W_LOWVOL, W_YIELD, W_DOWNSIDE, W_MOM = 2, 2, 2, 1
 
-# === 二、產業資料（金融判定）===
-info = data.get('company_basic_info')
-industry_map = info.set_index('stock_id')['產業類別'].astype(str)
-is_fin = industry_map.str.contains('金融').fillna(False)
-
-# 對齊欄位格式
-for df in [price, open_p, yield_ratio, vol]:
+# =============================================================================
+# 二、資料
+# =============================================================================
+price = pd.DataFrame(data.get('price:收盤價'))
+open_p = pd.DataFrame(data.get('price:開盤價'))
+vol = pd.DataFrame(data.get('price:成交金額'))
+yield_ratio = pd.DataFrame(data.get('price_earning_ratio:殖利率(%)'))
+adj = pd.DataFrame(data.get('etl:adj_close'))
+for df in [price, open_p, vol, yield_ratio, adj]:
     df.columns = df.columns.astype(str)
+price = price.sort_index(axis=1)
+all_days, all_ids = price.index, price.columns
+open_p, vol, adj = [d.reindex(index=all_days, columns=all_ids) for d in (open_p, vol, adj)]
 
-# === 三、因子 ===
-ma240 = price.rolling(240).mean()
+info = data.get('company_basic_info')
+industry_map = pd.Series(info['產業類別'].astype(str).values, index=info['stock_id'].astype(str))
+industry_map = industry_map[~industry_map.index.duplicated()]
+is_fin = industry_map.str.contains('金融').reindex(all_ids).fillna(False).astype(bool).values
 
-# 三大濾網
-liq_filter = vol.rank(axis=1, pct=True) > 0.5
-ma_filter = price > ma240
+# =============================================================================
+# 三、因子（全市場百分位，越高越好）
+# =============================================================================
+def pct_rank(d):
+    return d.replace([np.inf, -np.inf], np.nan).rank(axis=1, pct=True)
+
+dy_rank = pct_rank(yield_ratio).reindex(index=all_days, columns=all_ids)
 std240 = price.ffill().pct_change(fill_method=None).rolling(240).std()
-dy_rank = yield_ratio.rank(axis=1, pct=True)
-dy_filter = (dy_rank > 0.6) & (dy_rank < 0.9)
-
-# 綜合濾網
-final_cond = dy_filter & liq_filter & ma_filter
-
-# === 四、評分 ===
 std_score = std240.rank(axis=1, pct=True, ascending=False)
-dy_score = dy_rank
-score_raw_today = dy_score * 0.33 + std_score * 0.67
+
+alive = price.ffill(limit=20).notna()                       # 排除已停止交易的股票
+adj = adj.ffill()
+ret = adj.pct_change(fill_method=None).where(alive)
+downside_score = pct_rank(-np.sqrt((ret.clip(upper=0) ** 2).rolling(240, min_periods=200).mean()))
+mom_score = pct_rank((adj.shift(20) / adj.shift(240) - 1).where(alive))  # 近 240 日漲幅，跳過最近 20 日
 
 # =============================================================================
-# 五、選股迴圈（精準嚴格防呆版：金融最多4檔 + 補滿12檔）
+# 四、濾網與評分
 # =============================================================================
-max_holdings = 12
-max_financial = 4
+dy_filter = (dy_rank > 0.6) & (dy_rank < 0.9)
+liq_filter = vol.rank(axis=1, pct=True) > 0.5
+ma_filter = price > price.rolling(240).mean()
+final_cond = dy_filter & liq_filter & ma_filter & std_score.notna()
 
+# 除以權重總和，讓分數維持在 0~1，不影響排序
+score_raw_today = (W_LOWVOL * std_score + W_YIELD * dy_rank
+                   + W_DOWNSIDE * downside_score.fillna(0.5) + W_MOM * mom_score.fillna(0.5)
+                   ) / (W_LOWVOL + W_YIELD + W_DOWNSIDE + W_MOM)
 loop_score = score_raw_today.where(final_cond)
-raw_position = pd.DataFrame(0, index=loop_score.index, columns=loop_score.columns, dtype=int)
 
-for dt in loop_score.index:
-    row_score = loop_score.loc[dt].dropna()
-    if len(row_score) == 0:
-        continue
-      
-    # 依分數由大到小排序
-    s = row_score.sort_values(ascending=False)
-    
-    selected = []
-    fin_count = 0
-    
-    # 嚴格按順序掃描所有合格股票
-    for stock in s.index:
-        fin_flag = is_fin.get(stock, False)
-        
-        if fin_flag:
-            if fin_count < max_financial:
-                selected.append(stock)
-                fin_count += 1
-        else:
-            selected.append(stock)
-            
+# 今天的殖利率可能還沒更新，只用到「有合格股票」的最後一個交易日
+latest_dt = final_cond.index[final_cond.any(axis=1)].max()
+
+# =============================================================================
+# 五、漲停買不到（只有這裡看隔天開盤價）
+# =============================================================================
+limit_pct = pd.Series(0.095, index=all_days)
+limit_pct.loc[:'2015-05-31'] = 0.065
+cannot_buy_t1 = open_p.shift(-1) >= price.mul(1 + limit_pct, axis=0)
+
+# =============================================================================
+# 六、每季選股：先續抱仍在前 KEEP_RANK 名的舊持股，再由高分往下補
+# =============================================================================
+def select_holdings(dt, held):
+    s = loop_score.loc[dt].values
+    cand = np.flatnonzero(~np.isnan(s))
+    order = cand[np.argsort(-s[cand], kind='stable')]
+    top = order[:KEEP_RANK]
+    selected, fin = [], 0
+    for k in [*top[held[top]], *order]:
         if len(selected) >= max_holdings:
             break
-            
-    # 【安全備用池】若掃完一輪非金融股不足，導致總持股不滿 12 檔，則放寬限制用剩餘金融股補滿
-    if len(selected) < max_holdings:
-        remaining = [stk for stk in s.index if stk not in selected]
-        for stock in remaining:
-            selected.append(stock)
-            if len(selected) >= max_holdings:
-                break
-                
-    raw_position.loc[dt, selected] = 1
+        if k in selected or (is_fin[k] and fin >= max_financial):
+            continue
+        selected.append(k)
+        fin += is_fin[k]
+    # 非金融股不夠時放寬金融上限
+    for k in order:
+        if len(selected) >= max_holdings:
+            break
+        if k not in selected:
+            selected.append(k)
+    target = np.zeros(len(all_ids), dtype=bool)
+    target[selected] = True
+    # 新買進且隔天開盤漲停：買不到
+    return target & ~(~held & cannot_buy_t1.loc[dt].values)
 
-# =============================================================================
-# 六、漲停買不到濾網
-# =============================================================================
-limit_pct = pd.Series(0.095, index=price.index)
-limit_pct.loc[:'2015-05-31'] = 0.065
-limit_up_price_next = price.mul(1 + limit_pct, axis=0)
-cannot_buy_t1 = open_p.shift(-1) >= limit_up_price_next
-cannot_buy_t1 = cannot_buy_t1.reindex_like(raw_position).fillna(False)
+signal_dates = pd.Series(all_days, index=all_days).loc['2010':latest_dt].resample(FREQ).last().dropna()
+held = np.zeros(len(all_ids), dtype=bool)
+rows = []
+for dt in signal_dates:
+    held = select_holdings(dt, held)
+    rows.append(held)
 
-target_pos_qe = raw_position.resample('QE-JAN').last()
-prev_target_pos_qe = target_pos_qe.shift(1).fillna(0)
-prev_position = prev_target_pos_qe.reindex(raw_position.index).ffill().fillna(0)
-buy_order = raw_position > prev_position
-position_final_x = raw_position.copy()
-blocked_buy = (buy_order & cannot_buy_t1).astype(bool)
-position_final_x[blocked_buy] = prev_position[blocked_buy]
+# 最後一列是「以最新資料試算、現在換倉會入選的名單」，季底前每天都會變
+position = pd.DataFrame(rows, index=pd.DatetimeIndex(signal_dates.values), columns=all_ids)
+rebalance_preview_ids = [str(c) for c in all_ids[position.iloc[-1].values]]
 
 # =============================================================================
 # 七、執行回測
 # =============================================================================
 report_x = sim(
-    position_final_x,
-    resample='QE-JAN',
+    position.loc[:, position.any()].astype(int),
+    resample=FREQ,
     trade_at_price='open',
     fee_ratio=0.001425,
     tax_ratio=0.003,
-    name='高息低波策略',
-    live_performance_start='2025-12-30',
+    name='高息低波N1',
+    live_performance_start='2026-12-24',
     upload=True
 )
 
@@ -140,10 +150,6 @@ print("✅ 回測執行完成！開始精準生成三頁排名資料...")
 # =============================================================================
 # 八、精準脫水前端 JSON 生成邏輯
 # =============================================================================
-common_index = price.index.intersection(dy_rank.index).intersection(std_score.index).intersection(final_cond.index)
-available_dates = common_index[final_cond.loc[common_index].any(axis=1)]
-latest_dt = available_dates.max()
-
 print(f"✅ 最新資料日期 (依據資料庫實際現況): {latest_dt.date()}")
 
 def get_rebalance_date_qe_jan(dt):
@@ -305,6 +311,8 @@ def build_stock_item_high_div(sid, row, base_rank, prev_rank_map, selected=None,
         "close": float(row.get("close")) if pd.notna(row.get("close")) else None,
         "dy_pct": pct_win(row.get("dy_pct")),
         "std_pct": pct_win(row.get("std_pct")),
+        "dd_pct": pct_win(row.get("dd_pct")),
+        "mom_pct": pct_win(row.get("mom_pct")),
     }
     # 新增：換倉至今報酬（僅「目前持股排名」的 df 有帶 rebalance_close 欄位才會算）
     # 優先採用 report.position_info() 算出來的含息報酬（跟 FinLab 網站上的「持股盈虧」一致）；
@@ -367,30 +375,9 @@ def get_position_info_lookup(report_obj):
 
 position_info_lookup = get_position_info_lookup(report_x)
 
-# ====================== 產生歷史固定持股名單（同步修正為安全防防呆邏輯） ======================
-rb_score = loop_score.loc[real_rebalance_dt].dropna().sort_values(ascending=False)
-
-fixed_hold_ids = []
-fin_count_rb = 0
-
-for stock in rb_score.index:
-    fin_flag = is_fin.get(stock, False)
-    if fin_flag:
-        if fin_count_rb < max_financial:
-            fixed_hold_ids.append(stock)
-            fin_count_rb += 1
-    else:
-        fixed_hold_ids.append(stock)
-        
-    if len(fixed_hold_ids) >= max_holdings:
-        break
-
-if len(fixed_hold_ids) < max_holdings:
-    remaining_rb = [stk for stk in rb_score.index if stk not in fixed_hold_ids]
-    for stock in remaining_rb:
-        fixed_hold_ids.append(stock)
-        if len(fixed_hold_ids) >= max_holdings:
-            break
+# ====================== 目前持股：直接取回測在最近一次換倉日的部位 ======================
+_held_row = position.loc[real_rebalance_dt]
+fixed_hold_ids = loop_score.loc[real_rebalance_dt][_held_row].sort_values(ascending=False).index.tolist()
 
 # =============================================================================
 # 當日因子歸一化
@@ -400,10 +387,14 @@ active_today = price.loc[latest_dt].notna()
 dy_pct_today = normalize_pct(dy_rank.loc[latest_dt])
 std_pct_today = normalize_pct(std_score.loc[latest_dt], active_mask=active_today)
 
+dd_pct_today = normalize_pct(downside_score.loc[latest_dt], active_mask=active_today)
+mom_pct_today = normalize_pct(mom_score.loc[latest_dt], active_mask=active_today)
+
 print(f"🔍 DEBUG: std_pct_today max = {std_pct_today.max():.4f}")
 print(f"    DY max = {dy_pct_today.max():.4f}")
 
-clean_score_today = dy_pct_today * 0.33 + std_pct_today * 0.67
+# 排名直接用回測的分數，網站與回測的選股順序才會完全一致；上面的 *_pct_today 只供欄位顯示
+clean_score_today = score_raw_today.loc[latest_dt]
 
 # 歷史 7 天前對比基準計算
 compare_dt = get_compare_dt(score_raw_today.index, latest_dt, days=7)
@@ -412,9 +403,7 @@ prev_filtered_rank_map = {}
 prev_market_rank_map = {}
 
 if compare_dt is not None:
-    dy_pct_prev = normalize_pct(dy_rank.loc[compare_dt])
-    std_pct_prev = normalize_pct(std_score.loc[compare_dt])
-    clean_score_prev = dy_pct_prev * 0.33 + std_pct_prev * 0.67
+    clean_score_prev = score_raw_today.loc[compare_dt]
     
     df_h_prev = pd.DataFrame({"score": clean_score_prev.reindex(fixed_hold_ids)})
     prev_current_holdings_rank_map = build_rank_map(df_h_prev)
@@ -442,6 +431,8 @@ df_h = pd.DataFrame({
     "position_return_pct": _position_return_series,  # 新增：FinLab report 算好的含息換倉至今報酬（優先採用）
     "dy_pct": dy_pct_today.reindex(fixed_hold_ids),
     "std_pct": std_pct_today.reindex(fixed_hold_ids),
+    "dd_pct": dd_pct_today.reindex(fixed_hold_ids),
+    "mom_pct": mom_pct_today.reindex(fixed_hold_ids),
     "passed_filter": final_cond.loc[latest_dt].reindex(fixed_hold_ids).fillna(False)
 })
 df_h = df_h.sort_values("score", ascending=False).copy()
@@ -468,6 +459,8 @@ df_f = pd.DataFrame({
     "close": price.loc[latest_dt].reindex(filtered_ids),
     "dy_pct": dy_pct_today.reindex(filtered_ids),
     "std_pct": std_pct_today.reindex(filtered_ids),
+    "dd_pct": dd_pct_today.reindex(filtered_ids),
+    "mom_pct": mom_pct_today.reindex(filtered_ids),
     "passed_filter": True
 })
 df_f = df_f.dropna(subset=["score"]).sort_values("score", ascending=False).copy()
@@ -480,6 +473,8 @@ df_m = pd.DataFrame({
     "close": price.loc[latest_dt],
     "dy_pct": dy_pct_today,
     "std_pct": std_pct_today,
+    "dd_pct": dd_pct_today,
+    "mom_pct": mom_pct_today,
     "passed_filter": final_cond.loc[latest_dt]
 })
 df_m = df_m[df_m["score"] > 0].copy().sort_values("score", ascending=False)
@@ -491,13 +486,7 @@ def add_history_to_items(items):
     if len(items) == 0: return items
     all_dates = score_raw_today.index
     past_dates = all_dates[all_dates <= latest_dt][-5:]
-    sub_df = pd.DataFrame(index=past_dates, columns=score_raw_today.columns)
-    for dt in past_dates:
-        active_dt = price.loc[dt].notna()
-        dy_pct_h = normalize_pct(dy_rank.loc[dt])
-        std_pct_h = normalize_pct(std_score.loc[dt], active_mask=active_dt)
-        clean_h = dy_pct_h * 0.33 + std_pct_h * 0.67
-        sub_df.loc[dt] = clean_h.map(score_to_display)
+    sub_df = score_raw_today.loc[past_dates].map(score_to_display)
     history_dict = {}
     for sid in sub_df.columns:
         history_dict[str(sid)] = [
@@ -841,6 +830,7 @@ result_json = {
     "compare_date": str(compare_dt.date()) if compare_dt else None,
     "rebalance_base_date": str(execution_dt.date()),         # 修改為換倉執行日
     "next_rebalance_date": str(next_rebalance_dt.date()), # 新增下次執行日
+    "rebalance_preview_ids": rebalance_preview_ids,        # 以最新資料試算，現在換倉會入選的股票（含續抱）
     "overview": overview,
     "current_holdings_rank": current_holdings_rank,
     "filtered_rank": filtered_rank,

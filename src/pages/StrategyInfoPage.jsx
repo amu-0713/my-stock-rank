@@ -1003,11 +1003,11 @@ if (sectionId === 'intro' && strategyId === '2') {
       </p>
 
       <p>
-        本策略完全<strong>未使用人工智慧或機器學習</strong>，僅採用相對簡單、可解釋的數學邏輯，並且刻意<strong>不進行精細的參數微調</strong>，以降低<strong>過度擬合</strong>的風險。設計上優先追求<strong>規則透明與可長期執行</strong>，而非追求短期最佳化的複雜模型。
+        本策略完全<strong>未使用人工智慧或機器學習</strong>，僅採用相對簡單、可解釋的數學邏輯。因子組合與持股檔數由<strong>歷史回測篩選</strong>而來，權重只用簡單整數比例，以降低<strong>過度擬合</strong>的風險。設計上優先追求<strong>規則透明與可長期執行</strong>，而非追求短期最佳化的複雜模型。
       </p>
 
       <p>
-        跟動態多因子策略不同，本策略<strong>不區分牛熊市場</strong>，因子權重固定不變，選股邏輯單純許多；另外設有<strong>金融股上限（最多4檔）</strong>，避免高股息篩選機制過度集中在金融股。同樣採<strong>季度再平衡</strong>，<strong>不保證</strong>在所有市場環境下都能穩定獲利，投資人仍需自行評估風險承受能力。
+        跟動態多因子策略不同，本策略<strong>不區分牛熊市場</strong>，因子權重固定不變，選股邏輯單純許多；另外設有<strong>金融股上限（最多3檔）</strong>，避免高股息篩選機制過度集中在金融股。同樣採<strong>季度再平衡</strong>，<strong>不保證</strong>在所有市場環境下都能穩定獲利，投資人仍需自行評估風險承受能力。
       </p>
 
       <p className="text-ink-2">
@@ -1137,13 +1137,15 @@ if (sectionId === 'flowchart' && strategyId === '2') {
             2
           </div>
           <div className="pb-2">
-            <div className="text-base font-semibold text-ink">雙因子評分</div>
+            <div className="text-base font-semibold text-ink">四因子評分</div>
             <div className="mt-1 text-sm text-ink-2">
-              不分牛熊市場，固定用同一組權重，以低波動為主、高殖利率為輔：
+              不分牛熊市場，固定用同一組權重，以低波動、高殖利率、低下行風險為主，動能為輔：
             </div>
             <ul className="mt-2 space-y-1 text-sm text-ink-2">
               <li>• STD（低波動）</li>
               <li>• DY（高殖利率）</li>
+              <li>• DD（低下行風險）</li>
+              <li>• MOM（動能）</li>
             </ul>
           </div>
         </div>
@@ -1156,11 +1158,12 @@ if (sectionId === 'flowchart' && strategyId === '2') {
           <div className="pb-2">
             <div className="text-base font-semibold text-ink">選股並建立部位</div>
             <div className="mt-1 text-sm text-ink-2">
-              依評分排序，選出最高分的 <strong>12</strong> 檔，等權重持有：
+              依評分排序，選出 <strong>8</strong> 檔，等權重持有：
             </div>
             <ul className="mt-2 space-y-1 text-sm text-ink-2">
-              <li>• 金融股最多 <strong>4</strong> 檔（避免高股息篩選過度集中在金融業）</li>
-              <li>• 若非金融股不足額，放寬限制用剩餘金融股補滿 12 檔</li>
+              <li>• 原有持股仍在前 <strong>13</strong> 名就續抱，其餘由高分往下遞補（減少不必要的換股）</li>
+              <li>• 金融股最多 <strong>3</strong> 檔（避免高股息篩選過度集中在金融業）</li>
+              <li>• 若非金融股不足額，放寬限制用剩餘金融股補滿 8 檔</li>
             </ul>
           </div>
         </div>
@@ -1173,7 +1176,7 @@ if (sectionId === 'flowchart' && strategyId === '2') {
           <div className="pb-2">
             <div className="text-base font-semibold text-ink">T+1 限制處理</div>
             <div className="mt-1 text-sm text-ink-2">
-              若訊號隔日開盤已接近漲停、買不到，則延續原有部位，不強行追價
+              若訊號隔日開盤已接近漲停、買不到，則放棄該檔，不強行追價
             </div>
           </div>
         </div>
@@ -1275,16 +1278,26 @@ if (sectionId === 'factors' && strategyId === '2') {
             </tr>
             <tr className="bg-wash">
               <td className="px-4 py-3 font-semibold text-ink">DY（高殖利率）</td>
-              <td className="px-4 py-3">輔助因子</td>
+              <td className="px-4 py-3">主要因子</td>
               <td className="px-4 py-3 text-ink-2">股息殖利率排名越高分數越高，但只取合理區間內的股票</td>
+            </tr>
+            <tr className="bg-white">
+              <td className="px-4 py-3 font-semibold text-ink">DD（低下行風險）</td>
+              <td className="px-4 py-3">主要因子</td>
+              <td className="px-4 py-3 text-ink-2">只看下跌日的波動，跌得越淺分數越高</td>
+            </tr>
+            <tr className="bg-wash">
+              <td className="px-4 py-3 font-semibold text-ink">MOM（動能）</td>
+              <td className="px-4 py-3">輔助因子</td>
+              <td className="px-4 py-3 text-ink-2">近一年漲幅越高分數越高，不計最近一個月</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <p className="text-ink-2">
-        這樣設計的目的，是把「低波動」當成主要選股依據，「高殖利率」則作為輔助篩選與加分，
-        避免只挑殖利率最高、但股價也最不穩定的個股。
+        這樣設計的目的，是以「低波動」與「低下行風險」控制風險、以「高殖利率」取得股息，三者權重相同；
+        「動能」只占一半權重，用來避開股價長期走弱的個股。
       </p>
     </div>
   )
@@ -1361,7 +1374,7 @@ if (sectionId === 'usage' && strategyId === '2') {
           <div>
             <div className="font-medium text-ink">1. 跟單者</div>
             <p className="mt-1 text-ink-2">
-              關注換倉日。建議於換倉前一日，在「條件篩選」排名中確認前 12 檔（不分牛熊，固定持股數），於換倉當日進行調整。
+              關注換倉日。建議於換倉前一日，在「條件篩選」排名中確認淺色底的 8 檔（含續抱，不分牛熊，固定持股數），於換倉當日進行調整。
             </p>
           </div>
 
@@ -1385,7 +1398,7 @@ if (sectionId === 'usage' && strategyId === '2') {
       <div>
         <div className="font-semibold text-ink mb-2">三、補充說明</div>
         <p className="text-ink-2">
-          跟單者也可自行選擇其他換倉日，但若依照策略的換倉時點操作，較能減少與回測結果的差異。金融股持股上限為 4 檔，若持股中金融股已達上限，換倉時請留意這項限制。
+          跟單者也可自行選擇其他換倉日，但若依照策略的換倉時點操作，較能減少與回測結果的差異。金融股持股上限為 3 檔，若持股中金融股已達上限，換倉時請留意這項限制。
         </p>
       </div>
     </div>
