@@ -14,6 +14,18 @@
   --color-signal-up: #f0475c;
   --color-signal-down: #2fbf71;
 
+  /* 商業版面 token，說明見 DESIGN.md */
+  --color-ink: #0f1f33;
+  --color-ink-2: #4a5a70;
+  --color-line: #d5dbe3;
+  --color-line-soft: #e9edf1;
+  --color-wash: #f4f6f8;
+  --color-brand: #1f45c4;
+  --color-brand-deep: #17359a;
+  --color-gain: #08775a;
+  --color-loss: #bf2a3a;
+  --font-biz: "IBM Plex Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
   --font-signal-display: "Sora", sans-serif;
   --font-signal-body: "IBM Plex Sans", sans-serif;
   --font-signal-mono: "IBM Plex Mono", monospace;
@@ -28,6 +40,11 @@ body,
 body {
   margin: 0;
   font-family: Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+.font-biz :is(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }
 
 /* ==================== 全域基本樣式 ==================== */

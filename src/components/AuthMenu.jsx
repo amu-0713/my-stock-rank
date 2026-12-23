@@ -19,7 +19,7 @@ function getInitial(name) {
   return text ? text.charAt(0).toUpperCase() : '?'
 }
 
-export default function AuthMenu() {
+export default function AuthMenu({ inline = false }) {
   const { user, loading, signInWithGoogle, signOut } = useAuth()
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -28,6 +28,8 @@ export default function AuthMenu() {
   // 手機畫面空間有限：登入頭像只在首頁顯示，其他頁面隱藏以免擋住內容；桌面版維持全站顯示
   const isHome = location.pathname === '/'
   const mobileVisibility = isHome ? '' : 'hidden md:block'
+
+  const position = inline ? 'relative shrink-0' : `fixed right-3 top-4 z-50 md:right-4 ${mobileVisibility}`
 
   useEffect(() => {
     if (!open) return undefined
@@ -80,7 +82,7 @@ export default function AuthMenu() {
   if (loading) {
     return (
       <div
-        className={`fixed right-3 top-4 z-50 h-10 w-24 rounded-lg border border-zinc-300 bg-zinc-100 animate-pulse md:right-4 ${mobileVisibility}`}
+        className={`${position} h-10 w-24 rounded-lg border border-zinc-300 bg-zinc-100 animate-pulse`}
         aria-hidden
       />
     )
@@ -88,7 +90,7 @@ export default function AuthMenu() {
 
   if (!user) {
     return (
-      <div className={`fixed right-3 top-4 z-50 md:right-4 ${mobileVisibility}`}>
+      <div className={position}>
         <button
           type="button"
           onClick={handleSignIn}
@@ -108,7 +110,7 @@ export default function AuthMenu() {
   const initial = getInitial(displayName)
 
   return (
-    <div ref={rootRef} className={`fixed right-3 top-4 z-50 md:right-4 ${mobileVisibility}`}>
+    <div ref={rootRef} className={position}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

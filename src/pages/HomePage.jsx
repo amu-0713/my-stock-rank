@@ -6,6 +6,8 @@ import {
 } from 'recharts'
 import { Info, X } from 'lucide-react'
 import AppSidebarLayout from '../components/AppSidebarLayout.jsx'
+import { useLayoutVariant } from '../layouts/layoutVariant.js'
+import { HOME_VARIANTS } from '../layouts/home/index.js'
 import { STRATEGY_ENTRIES } from '../data/strategyEntries.js'
 
 const PERIODS = ['今年', '1年', '5年', '全部']
@@ -396,6 +398,88 @@ function StrategyInfoModal({ strategyName, onClose, children }) {
   )
 }
 
+function StrategyInfoModals({ infoModalId, setInfoModalId }) {
+  return (
+    <>
+        {infoModalId === '1' && (
+          <StrategyInfoModal
+            strategyName="動態多因子"
+            onClose={() => setInfoModalId(null)}
+          >
+            <div className="space-y-5 text-zinc-600 leading-relaxed">
+              <p className="text-[15px]">
+                本策略為<span className="font-bold text-zinc-900">每季換股</span>的量化多因子模型。
+              </p>
+              <p className="text-[15px]">
+                完全以<span className="font-bold text-zinc-900">固定邏輯規則</span>運作，不含人工主觀挑選，純粹由量化條件與數學模型驅動。
+              </p>
+              <p className="text-[15px]">
+                先透過基本濾網篩選合格股票，再依牛熊市濾網判斷市場狀態，<span className="font-bold text-zinc-900">動態調整因子權重</span>進行排名。
+              </p>
+              <div className="pt-4">
+                <p className="font-medium text-zinc-800 mb-4">因子排名使用：</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="bg-zinc-50 border border-zinc-100 rounded-3xl p-6">
+                    <div className="font-semibold text-emerald-700 mb-3">牛市</div>
+                    <div className="space-y-2.5 text-[15px]">
+                      <div>• RS 相對強弱</div>
+                      <div>• PEG 本益成長比</div>
+                      <div>• DD 下行風險</div>
+                    </div>
+                  </div>
+                  <div className="bg-zinc-50 border border-zinc-100 rounded-3xl p-6">
+                    <div className="font-semibold text-emerald-700 mb-3">熊市</div>
+                    <div className="space-y-2.5 text-[15px]">
+                      <div>• RS 相對強弱</div>
+                      <div>• Corr 低相關性</div>
+                      <div>• DD 下行風險</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p className="text-xs text-zinc-500 pt-6 border-t">
+                點擊「進入策略」查看完整排名、持股明細與詳細選股邏輯
+              </p>
+            </div>
+          </StrategyInfoModal>
+        )}
+
+        {infoModalId === '2' && (
+          <StrategyInfoModal
+            strategyName="高息低波"
+            onClose={() => setInfoModalId(null)}
+          >
+            <div className="space-y-5 text-zinc-600 leading-relaxed">
+              <p className="text-[15px]">
+                本策略為<span className="font-bold text-zinc-900">每季換股</span>的量化高息低波模型。
+              </p>
+              <p className="text-[15px]">
+                完全以<span className="font-bold text-zinc-900">固定邏輯規則</span>運作，不含人工主觀挑選，純粹由量化條件與數學模型驅動。
+              </p>
+              <p className="text-[15px]">
+                先透過基本濾網篩選合格股票，再透過因子進行排名，同時<span className="font-bold text-zinc-900">限制金融股上限</span>。
+              </p>
+
+              <div className="pt-4">
+                <p className="font-medium text-zinc-800 mb-4">因子排名使用：</p>
+                <div className="bg-zinc-50 border border-zinc-100 rounded-3xl p-6">
+                  <div className="space-y-2.5 text-[15px]">
+                    <div>• DY 高殖利率</div>
+                    <div>• STD 低波動率</div>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs text-zinc-500 pt-6 border-t">
+                點擊「進入策略」查看完整排名、持股明細與詳細選股邏輯
+              </p>
+            </div>
+          </StrategyInfoModal>
+        )}
+    </>
+  )
+}
+
 const HOME_STRATEGY_CONFIG = {
   '1': {
     resultUrl: '/result.json',
@@ -412,6 +496,7 @@ const HOME_STRATEGY_CONFIG = {
 }
 
 export default function HomePage() {
+  const layout = useLayoutVariant('home')
   const [strategyData, setStrategyData] = useState({})
   const [chartByStrategy, setChartByStrategy] = useState({})
   const [selectedPeriodByStrategy, setSelectedPeriodByStrategy] = useState({
@@ -503,6 +588,30 @@ export default function HomePage() {
     )
   }
 
+  const Variant = HOME_VARIANTS[layout]
+  if (Variant) {
+    const strategies = STRATEGY_ENTRIES.map(entry => ({
+      ...entry,
+      tagline: HOME_STRATEGY_CONFIG[entry.id]?.tagline ?? entry.tagline,
+      overview: strategyData[entry.id]?.overview ?? {},
+      endYear: strategyData[entry.id]?.latest_date ? new Date(strategyData[entry.id].latest_date).getFullYear() : '2026',
+      chart: chartByStrategy[entry.id],
+      isLoading: loadingByStrategy[entry.id],
+      period: selectedPeriodByStrategy[entry.id] ?? '今年',
+      setPeriod: period => setSelectedPeriodByStrategy(prev => ({ ...prev, [entry.id]: period })),
+      openInfo: () => setInfoModalId(entry.id),
+    }))
+    const updatedAt = primaryData?.updated_at
+      ? primaryData.updated_at
+      : (primaryData?.latest_date ? `${primaryData.latest_date} 晚上更新` : '—')
+    return (
+      <>
+        <Variant strategies={strategies} updatedAt={updatedAt} />
+        <StrategyInfoModals infoModalId={infoModalId} setInfoModalId={setInfoModalId} />
+      </>
+    )
+  }
+
   return (
     <AppSidebarLayout contentClassName="max-w-6xl">
       <div id="top">
@@ -526,81 +635,8 @@ export default function HomePage() {
           </ul>
         </section>
 
-        {infoModalId === '1' && (
-          <StrategyInfoModal
-            strategyName="動態多因子"
-            onClose={() => setInfoModalId(null)}
-          >
-            <div className="space-y-5 text-zinc-600 leading-relaxed">
-              <p className="text-[15px]">
-                本策略為<span className="font-bold text-zinc-900">每季換股</span>的量化多因子模型。
-              </p>
-              <p className="text-[15px]">
-                完全以<span className="font-bold text-zinc-900">固定邏輯規則</span>運作，不含人工主觀挑選，純粹由量化條件與數學模型驅動。
-              </p>
-              <p className="text-[15px]">
-                先透過基本濾網篩選合格股票，再依牛熊市濾網判斷市場狀態，<span className="font-bold text-zinc-900">動態調整因子權重</span>進行排名。
-              </p>
-              <div className="pt-4">
-                <p className="font-medium text-zinc-800 mb-4">因子排名使用：</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="bg-zinc-50 border border-zinc-100 rounded-3xl p-6">
-                    <div className="font-semibold text-emerald-700 mb-3">牛市</div>
-                    <div className="space-y-2.5 text-[15px]">
-                      <div>• RS 相對強弱</div>
-                      <div>• PEG 本益成長比</div>
-                      <div>• DD 下行風險</div>
-                    </div>
-                  </div>
-                  <div className="bg-zinc-50 border border-zinc-100 rounded-3xl p-6">
-                    <div className="font-semibold text-emerald-700 mb-3">熊市</div>
-                    <div className="space-y-2.5 text-[15px]">
-                      <div>• RS 相對強弱</div>
-                      <div>• Corr 低相關性</div>
-                      <div>• DD 下行風險</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p className="text-xs text-zinc-500 pt-6 border-t">
-                點擊「進入策略」查看完整排名、持股明細與詳細選股邏輯
-              </p>
-            </div>
-          </StrategyInfoModal>
-        )}
+        <StrategyInfoModals infoModalId={infoModalId} setInfoModalId={setInfoModalId} />
 
-        {infoModalId === '2' && (
-          <StrategyInfoModal
-            strategyName="高息低波"
-            onClose={() => setInfoModalId(null)}
-          >
-            <div className="space-y-5 text-zinc-600 leading-relaxed">
-              <p className="text-[15px]">
-                本策略為<span className="font-bold text-zinc-900">每季換股</span>的量化高息低波模型。
-              </p>
-              <p className="text-[15px]">
-                完全以<span className="font-bold text-zinc-900">固定邏輯規則</span>運作，不含人工主觀挑選，純粹由量化條件與數學模型驅動。
-              </p>
-              <p className="text-[15px]">
-                先透過基本濾網篩選合格股票，再透過因子進行排名，同時<span className="font-bold text-zinc-900">限制金融股上限</span>。
-              </p>
-
-              <div className="pt-4">
-                <p className="font-medium text-zinc-800 mb-4">因子排名使用：</p>
-                <div className="bg-zinc-50 border border-zinc-100 rounded-3xl p-6">
-                  <div className="space-y-2.5 text-[15px]">
-                    <div>• DY 高殖利率</div>
-                    <div>• STD 低波動率</div>
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-xs text-zinc-500 pt-6 border-t">
-                點擊「進入策略」查看完整排名、持股明細與詳細選股邏輯
-              </p>
-            </div>
-          </StrategyInfoModal>
-        )}
         <section id="meta" className="mt-12 scroll-mt-8 rounded-xl border border-zinc-200/80 bg-zinc-50/80 px-5 py-4">
           <h2 className="text-xs font-medium uppercase tracking-wide text-zinc-500">更新與聯絡</h2>
           <dl className="mt-3 space-y-2 text-sm text-zinc-700">

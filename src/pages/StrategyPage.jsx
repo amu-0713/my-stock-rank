@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { BarChart3 } from 'lucide-react'
 import AppSidebarLayout from '../components/AppSidebarLayout.jsx'
+import { useLayoutVariant } from '../layouts/layoutVariant.js'
+import { RANK_VARIANTS } from '../layouts/rank/index.js'
 import Tabs from '../components/Tabs.jsx'
 import RankList from '../components/RankList.jsx'
 
@@ -29,6 +31,7 @@ const STRATEGY_TITLES = {
 
 export default function StrategyPage() {
   const { id } = useParams()
+  const layout = useLayoutVariant('rank')
   const isStrategy1 = id === '1'
   const isStrategy2 = id === '2'
 
@@ -101,6 +104,16 @@ export default function StrategyPage() {
   ], [])
 
   const title = STRATEGY_TITLES[id] ?? `策略${id}`
+
+  const Variant = RANK_VARIANTS[layout]
+  if (Variant) {
+    return (
+      <Variant
+        key={id}
+        {...{ id, title, tabItems, activeTab, setActiveTab, data, loading, error, regime, setRegime, isStrategy1 }}
+      />
+    )
+  }
 
   return (
     <AppSidebarLayout contentClassName="max-w-[960px] mx-auto" flushTopOnLandscape>
