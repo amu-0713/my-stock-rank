@@ -6,13 +6,12 @@ import StrategyInfoPage from './pages/StrategyInfoPage.jsx'
 import RebalancePerformancePage from './pages/RebalancePerformancePage.jsx'
 import CryptoPage from './pages/CryptoPage.jsx'
 import CryptoMixPage from './pages/CryptoMixPage.jsx'
-import AuthMenu from './components/AuthMenu.jsx'
+import ScrollToTop from './components/ScrollToTop.jsx'
 
 function App() {
   return (
-    <div className="min-h-full bg-zinc-50 text-zinc-900">
-      {/* Optional auth: fixed top-right on all pages; does not gate routes */}
-      <AuthMenu />
+    <div className="min-h-full bg-white text-ink">
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/strategies" element={<StrategySelectPage />} />

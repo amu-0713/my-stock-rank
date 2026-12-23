@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 /* ==================== 訊號 Signal 設計系統（新版首頁用，深色現代科技風）==================== */
+/* 橫式手機：高度很小時壓縮控制區 */
+@custom-variant short (@media (orientation: landscape) and (max-height: 480px));
+
 @theme {
   --color-signal-bg: #0a0c10;
   --color-signal-surface: #12151b;
@@ -13,6 +16,18 @@
   --color-signal-accent: #4cc9f0;
   --color-signal-up: #f0475c;
   --color-signal-down: #2fbf71;
+
+  /* 商業版面 token，說明見 DESIGN.md */
+  --color-ink: #0f1f33;
+  --color-ink-2: #4a5a70;
+  --color-line: #d5dbe3;
+  --color-line-soft: #e9edf1;
+  --color-wash: #f4f6f8;
+  --color-brand: #1f45c4;
+  --color-brand-deep: #17359a;
+  --color-gain: #08775a;
+  --color-loss: #bf2a3a;
+  --font-biz: "IBM Plex Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 
   --font-signal-display: "Sora", sans-serif;
   --font-signal-body: "IBM Plex Sans", sans-serif;
@@ -28,6 +43,11 @@ body,
 body {
   margin: 0;
   font-family: Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+.font-biz :is(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
 }
 
 /* ==================== 全域基本樣式 ==================== */
@@ -47,55 +67,6 @@ body {
   }
 }
 
-/* ==================== 手機版表格標題列右側穿透修正 (最終版) ==================== */
-@media (max-width: 768px) {
-  
-  /* 讓表格可以滑動 */
-  .table-container,
-  .ranking-table-container,
-  table {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    position: relative;
-  }
-
-  /* 強力固定整個標題列 */
-  thead {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background-color: white;
-  }
-
-  thead tr {
-    background-color: white;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-
-  thead th {
-    position: sticky;
-    top: 0;
-    z-index: 51;
-    background-color: white;
-    padding: 14px 8px;
-    white-space: nowrap;
-    border-bottom: 2px solid #e5e7eb;
-  }
-
-  /* 特別保護右側欄位 */
-  thead th:last-child {
-    z-index: 52;
-    box-shadow: -8px 0 12px -4px rgba(0, 0, 0, 0.2);
-    background-color: white;
-  }
-
-  /* 隱藏任何可能干擾的遮罩 */
-  .score-mask,
-  .right-mask,
-  .fixed-right {
-    display: none !important;
-  }
-}
 /* ==================== 其他樣式 ==================== */
 .counter {
   font-size: 16px;

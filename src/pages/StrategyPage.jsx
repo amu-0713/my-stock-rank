@@ -1,10 +1,12 @@
 // src/pages/StrategyPage.jsx
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { BarChart3 } from 'lucide-react'
-import AppSidebarLayout from '../components/AppSidebarLayout.jsx'
-import Tabs from '../components/Tabs.jsx'
-import RankList from '../components/RankList.jsx'
+import { useParams } from 'react-router-dom'
+import SiteHeader from '../components/SiteHeader.jsx'
+import {
+  Count, DetailDialog, PageLinks, RankTable, RegimeSwitch, SearchBox, SelectionLegend,
+} from '../components/rank/rankParts.jsx'
+import { pageDates } from '../components/rank/rankHelpers.js'
+import { useRankList } from '../components/rank/useRankList.js'
 
 const TEXT = {
   loadErrorPrefix: '讀取資料失敗：HTTP ',
@@ -102,114 +104,52 @@ export default function StrategyPage() {
 
   const title = STRATEGY_TITLES[id] ?? `策略${id}`
 
+  const rank = useRankList({
+    title: tabItems.find(tab => tab.id === activeTab)?.label,
+    rows: data?.[activeTab] ?? [],
+    defaultSortKey: data?.default_sort_key,
+    sortableFields: data?.sortable_fields,
+    compareDate: data?.compare_date,
+    strategyId: id,
+    regime,
+    systemRegime: isStrategy1 ? data?.regime_today : undefined,
+  })
+  const { scrollContainerRef, ...table } = rank
+
   return (
-    <AppSidebarLayout contentClassName="max-w-[960px] mx-auto" flushTopOnLandscape>
-      <div className="flex h-[calc(100vh-5rem)] min-h-0 flex-col sm:h-[calc(100vh-5rem)] max-w-[960px] mx-auto overflow-hidden landscape:max-md:fixed landscape:max-md:inset-0 landscape:max-md:h-dvh landscape:max-md:max-w-none landscape:max-md:mx-0 landscape:max-md:w-[calc(100%+2rem)] landscape:max-md:-mx-4 landscape:max-md:overflow-hidden landscape:max-md:pl-10">
-
-        {/* Header */}
-        <div className="sticky top-0 z-50 space-y-4 border-b border-zinc-200 bg-zinc-50 pb-4 shadow-sm sm:space-y-6 sm:pb-6 landscape:max-md:space-y-0 landscape:max-md:pb-0 landscape:max-md:pt-0">
-          <div className="flex items-start justify-between gap-3 landscape:max-md:hidden">
-            <div className="flex-1 min-w-0">
-              <div className="pl-4 text-lg font-semibold sm:text-xl">{title}</div>
-
-              <div className="mt-1 pl-4 flex flex-col gap-1 text-xs text-zinc-600 sm:flex-row sm:items-center sm:gap-x-4 sm:text-sm">
-                <div className="flex items-baseline">
-                  <span className="font-medium">最新日期：</span>
-                  <span className="ml-1">{data?.latest_date ?? '—'}</span>
+    <div className="font-biz flex h-dvh flex-col overflow-y-auto bg-white text-ink">
+      <SiteHeader wide />
+      <div className="shrink-0 px-4 pt-4 md:px-5 short:pt-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 short:gap-x-3">
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold md:text-[22px]">{title}</h1>
+            <dl className="mt-1 grid grid-cols-2 gap-x-5 gap-y-0.5 text-[13px] md:flex short:gap-x-3">
+              {pageDates({ data, isStrategy1 }).map(item => (
+                <div key={item.label} title={item.title} className="flex gap-1.5 whitespace-nowrap">
+                  <dt className="text-ink-2">{item.label}</dt>
+                  <dd className={`font-medium tabular-nums ${item.className ?? ''}`}>{item.value}</dd>
                 </div>
-                {isStrategy1 && data?.regime_today && (
-                  <>
-                    <div className="hidden sm:block text-zinc-300">｜</div>
-                    <div className="flex items-baseline" title="最新一日的即時大盤判斷，僅供切換牛熊模式參考，不影響目前持股檔數">
-                      <span className="font-medium">系統判斷：</span>
-                      <span className={`ml-1 font-semibold ${data.regime_today === 'bear' ? 'text-rose-700' : 'text-emerald-700'}`}>
-                        {data.regime_today === 'bear' ? '熊市' : '牛市'}
-                      </span>
-                    </div>
-                  </>
-                )}
-                <div className="hidden sm:block text-zinc-300">｜</div>
-                <div className="flex items-baseline">
-                  <span className="font-medium">{TEXT.rebalanceBaseDate}</span>
-                  <span className="ml-1">{data?.rebalance_base_date ?? '—'}</span>
-                </div>
-                <div className="hidden sm:block text-zinc-300">｜</div>
-                <div className="flex items-baseline">
-                  <span className="font-medium text-emerald-700">{TEXT.nextRebalanceDate}</span>
-                  <span className="ml-1 font-semibold text-emerald-700">{data?.next_rebalance_date ?? '—'}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 flex-shrink-0">
-              {/* 手機直式牛熊按鈕（已優化圖示） */}
-              {isStrategy1 && (
-                <button
-                  onClick={() => setRegime(prev => (prev === 'bull' ? 'bear' : 'bull'))}
-                  className={`md:hidden landscape:hidden flex items-center gap-1.5 px-4 py-1.5 rounded-2xl border text-sm font-medium transition-all shadow-sm
-                    ${regime === 'bull' 
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-700' 
-                      : 'bg-rose-50 border-rose-200 text-rose-700'
-                    }`}
-                >
-                  {regime === 'bull' ? '📈 牛市' : '📉 熊市'}
-                </button>
-              )}
-
-              <div className="flex flex-col gap-2 md:flex-row">
-                <Link
-                  to={`/strategy/${id}/info`}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-sm text-zinc-700 shadow-sm hover:bg-zinc-50"
-                  title="策略說明"
-                >
-                  ?
-                </Link>
-
-                <Link
-                  to={`/strategy/${id}/rebalance`}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 shadow-sm hover:bg-zinc-50"
-                  title="換倉至今表現"
-                >
-                  <BarChart3 size={16} />
-                </Link>
-              </div>
-            </div>
+              ))}
+            </dl>
           </div>
-
-          <div className="landscape:max-md:pr-6 landscape:max-md:scale-[0.9] landscape:max-md:origin-top-left landscape:max-md:w-[111.111%]">
-            <Tabs items={tabItems} activeId={activeTab} onChange={setActiveTab} />
-          </div>
-        </div>
-
-        {/* 內容區塊 */}
-        <div className="min-h-0 flex-1 bg-zinc-50 overflow-hidden landscape:max-md:overflow-hidden">
-          {loading ? (
-            <div className="rounded-xl border border-zinc-200 bg-white p-5 text-sm text-zinc-600">
-              資料載入中...
-            </div>
-          ) : error ? (
-            <div className="rounded-xl border border-red-200 bg-white p-5 text-sm text-red-700">
-              {error}
-            </div>
-          ) : (
-            <div className="h-full min-h-0 landscape:max-md:h-full">
-              <div className="h-full min-h-0 landscape:max-md:pr-6 landscape:max-md:scale-[0.9] landscape:max-md:origin-top-left landscape:max-md:w-[111.111%]">
-                <RankList
-                  title={tabItems.find((tab) => tab.id === activeTab)?.label}
-                  rows={data?.[activeTab] ?? []}
-                  defaultSortKey={data?.default_sort_key}
-                  sortableFields={data?.sortable_fields}
-                  compareDate={data?.compare_date}
-                  strategyId={id}
-                  regime={regime}
-                  setRegime={setRegime}
-                  systemRegime={isStrategy1 ? data?.regime_today : undefined}
-                />
-              </div>
-            </div>
-          )}
+          <PageLinks id={id} className="w-full md:w-auto [&>a]:flex-1" />
         </div>
       </div>
-    </AppSidebarLayout>
+      <div className="mt-2 flex shrink-0 gap-5 short:mt-0 border-b border-line px-4 md:gap-7 md:px-5" role="group" aria-label="排名類型">
+        {tabItems.map(tab => (
+          <button key={tab.id} type="button" aria-pressed={tab.id === activeTab} onClick={() => setActiveTab(tab.id)} className={`-mb-px h-11 whitespace-nowrap border-b-2 text-[15px] ${tab.id === activeTab ? 'border-brand font-semibold text-ink' : 'border-transparent text-ink-2 hover:text-ink'}`}>
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-4 py-2.5 md:px-5 short:py-1.5">
+        {table.isMultiFactor ? <RegimeSwitch regime={regime} setRegime={setRegime} disabled={table.loading} className="w-full md:w-auto" /> : null}
+        <SearchBox rank={table} className="flex-1 md:w-60 md:flex-none" />
+        <Count rank={table} />
+        <SelectionLegend rank={table} className="w-full md:ml-auto md:w-auto" />
+      </div>
+      <RankTable scrollRef={scrollContainerRef} rank={table} loading={loading} error={error} />
+      <DetailDialog selected={table.selectedStock} onClose={() => table.setSelectedStock(null)} />
+    </div>
   )
 }
