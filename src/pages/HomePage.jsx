@@ -191,15 +191,16 @@ export default function HomePage() {
             <p className="self-center text-[15px] text-ink-2 lg:col-span-8 lg:pl-8">{SECTION_COPY.text}</p>
           </div>
           {strategies.map((strategy, index) => (
-            <article key={strategy.id} className={`border-t border-line ${index % 2 ? 'bg-wash' : ''}`}>
+            // 桌機：248px 是導覽列＋標題＋「策略」列的高度，剩下的由一個策略填滿，下一個要往下捲才看得到
+            <article key={strategy.id} className={`border-t border-line lg:min-h-[calc(100svh-248px)] ${index % 2 ? 'bg-wash' : ''}`}>
               <div className={`${WRAP} grid gap-8 py-8 lg:grid-cols-12 lg:gap-8 lg:py-10`}>
-                <div className={`lg:col-span-4 ${index % 2 ? 'lg:order-2' : ''}`}>
+                <div className={`flex flex-col lg:col-span-4 ${index % 2 ? 'lg:order-2' : ''}`}>
                   <h3 className="text-[22px] font-semibold lg:text-[28px]">{strategy.name}</h3>
                   <p className="mt-1 text-base text-ink-2">{strategy.tagline}</p>
                   <p className="mt-1 text-sm text-ink-2">回測期間：2010 - {strategy.endYear}</p>
-                  <dl className="mt-4 border-t border-line">
+                  <dl className="mt-4 flex flex-1 flex-col border-t border-line">
                     {metricsOf(strategy.overview).map(metric => (
-                      <div key={metric.label} className="flex items-baseline justify-between border-b border-line py-2.5">
+                      <div key={metric.label} className="flex flex-1 items-center justify-between border-b border-line py-2.5">
                         <dt className="text-[15px] text-ink-2">{metric.label}</dt>
                         <dd className={`text-xl font-semibold tabular-nums ${metric.className}`}>{metric.value}</dd>
                       </div>
@@ -209,10 +210,10 @@ export default function HomePage() {
                     <EnterButton strategy={strategy} />
                     <InfoButton strategy={strategy} />
                   </div>
-                  <RebalanceLink strategy={strategy} className="mt-1" />
+                  <RebalanceLink strategy={strategy} className="mt-1 self-start" />
                 </div>
                 <div className={`min-w-0 lg:col-span-8 ${index % 2 ? 'lg:pr-8' : 'lg:pl-8'}`}>
-                  <PerformanceChart strategy={strategy} heightClass="h-[260px] lg:h-[320px]" periodInHeader />
+                  <PerformanceChart strategy={strategy} heightClass="h-[260px] lg:h-[max(320px,calc(100svh-428px))]" periodInHeader />
                 </div>
               </div>
             </article>
