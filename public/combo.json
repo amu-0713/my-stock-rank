@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-25",
+  "generated_at": "2026-12-28",
   "method_note": "取「動態多因子」與「高息低波」兩策略回測的每日報酬，依設定比例混合、每年第一個交易日重新平衡回目標比例，模擬同時持有兩策略的效果。績效指標與兩策略頁面採相同的日頻算法；此為事後加權混合，不是重新執行一次聯合部位回測。",
-  "n_days": 4105,
+  "n_days": 4106,
   "start_date": "2010-03-31",
-  "end_date": "2026-12-24",
+  "end_date": "2026-12-28",
   "blends": {
     "30_70": {
       "label": "動態30% / 高息70%",
       "w_dynamic": 0.3,
       "w_highdiv": 0.7,
-      "total_return": 13289.82,
-      "annual_return": 34.0,
+      "total_return": 13106.95,
+      "annual_return": 33.86,
       "max_drawdown": -22.19,
       "volatility": 14.04,
-      "sharpe_ratio": 2.07,
+      "sharpe_ratio": 2.06,
       "sortino_ratio": 2.52,
       "calmar_ratio": 1.53,
       "yearly_returns": [
@@ -83,7 +83,7 @@
         },
         {
           "year": 2026,
-          "return": 40.67
+          "return": 38.75
         }
       ]
     },
@@ -91,12 +91,12 @@
       "label": "動態50% / 高息50%",
       "w_dynamic": 0.5,
       "w_highdiv": 0.5,
-      "total_return": 21057.6,
-      "annual_return": 37.71,
+      "total_return": 20752.16,
+      "annual_return": 37.56,
       "max_drawdown": -23.8,
-      "volatility": 16.56,
-      "sharpe_ratio": 1.95,
-      "sortino_ratio": 2.43,
+      "volatility": 16.57,
+      "sharpe_ratio": 1.94,
+      "sortino_ratio": 2.42,
       "calmar_ratio": 1.58,
       "yearly_returns": [
         {
@@ -165,7 +165,7 @@
         },
         {
           "year": 2026,
-          "return": 53.07
+          "return": 50.86
         }
       ]
     },
@@ -173,13 +173,13 @@
       "label": "動態70% / 高息30%",
       "w_dynamic": 0.7,
       "w_highdiv": 0.3,
-      "total_return": 31703.49,
-      "annual_return": 41.11,
+      "total_return": 31223.33,
+      "annual_return": 40.95,
       "max_drawdown": -25.56,
       "volatility": 19.48,
       "sharpe_ratio": 1.81,
-      "sortino_ratio": 2.32,
-      "calmar_ratio": 1.61,
+      "sortino_ratio": 2.31,
+      "calmar_ratio": 1.6,
       "yearly_returns": [
         {
           "year": 2010,
@@ -247,7 +247,7 @@
         },
         {
           "year": 2026,
-          "return": 65.47
+          "return": 62.97
         }
       ]
     }
