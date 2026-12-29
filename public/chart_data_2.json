@@ -1194,2510 +1194,2515 @@
       "date": "2026-12-28",
       "returns": 20.58,
       "benchmark": 33.08
+    },
+    {
+      "date": "2026-12-29",
+      "returns": 21.28,
+      "benchmark": 36.26
     }
   ],
   "1年": [
     {
-      "date": "2025-12-26",
+      "date": "2025-12-29",
       "returns": 0.0,
       "benchmark": 0.0
     },
     {
-      "date": "2025-12-29",
-      "returns": 0.99,
-      "benchmark": 0.89
-    },
-    {
       "date": "2025-12-30",
-      "returns": 1.04,
-      "benchmark": 0.53
+      "returns": 0.05,
+      "benchmark": -0.36
     },
     {
       "date": "2025-12-31",
-      "returns": 1.66,
-      "benchmark": 1.43
+      "returns": 0.66,
+      "benchmark": 0.53
     },
     {
       "date": "2026-01-02",
-      "returns": 2.56,
-      "benchmark": 2.78
+      "returns": 1.55,
+      "benchmark": 1.87
     },
     {
       "date": "2026-01-05",
-      "returns": 2.43,
-      "benchmark": 5.42
+      "returns": 1.43,
+      "benchmark": 4.49
     },
     {
       "date": "2026-01-06",
-      "returns": 3.0,
-      "benchmark": 7.13
+      "returns": 1.99,
+      "benchmark": 6.18
     },
     {
       "date": "2026-01-07",
-      "returns": 4.97,
-      "benchmark": 6.63
+      "returns": 3.93,
+      "benchmark": 5.69
     },
     {
       "date": "2026-01-08",
-      "returns": 4.57,
-      "benchmark": 6.37
+      "returns": 3.54,
+      "benchmark": 5.43
     },
     {
       "date": "2026-01-09",
-      "returns": 6.11,
-      "benchmark": 6.12
+      "returns": 5.06,
+      "benchmark": 5.18
     },
     {
       "date": "2026-01-12",
-      "returns": 8.95,
-      "benchmark": 7.1
+      "returns": 7.88,
+      "benchmark": 6.15
     },
     {
       "date": "2026-01-13",
-      "returns": 10.8,
-      "benchmark": 7.59
+      "returns": 9.71,
+      "benchmark": 6.63
     },
     {
       "date": "2026-01-14",
-      "returns": 13.26,
-      "benchmark": 8.41
+      "returns": 12.15,
+      "benchmark": 7.45
     },
     {
       "date": "2026-01-15",
-      "returns": 10.61,
-      "benchmark": 7.95
+      "returns": 9.52,
+      "benchmark": 6.99
     },
     {
       "date": "2026-01-16",
-      "returns": 8.43,
-      "benchmark": 10.04
+      "returns": 7.36,
+      "benchmark": 9.07
     },
     {
       "date": "2026-01-19",
-      "returns": 10.28,
-      "benchmark": 10.85
+      "returns": 9.19,
+      "benchmark": 9.87
     },
     {
       "date": "2026-01-20",
-      "returns": 8.23,
-      "benchmark": 11.27
+      "returns": 7.17,
+      "benchmark": 10.29
     },
     {
       "date": "2026-01-21",
-      "returns": 8.17,
-      "benchmark": 9.47
+      "returns": 7.11,
+      "benchmark": 8.51
     },
     {
       "date": "2026-01-22",
-      "returns": 7.61,
-      "benchmark": 11.23
+      "returns": 6.56,
+      "benchmark": 10.24
     },
     {
       "date": "2026-01-23",
-      "returns": 7.24,
-      "benchmark": 11.98
+      "returns": 6.19,
+      "benchmark": 10.99
     },
     {
       "date": "2026-01-26",
-      "returns": 7.32,
-      "benchmark": 12.34
-    },
-    {
-      "date": "2026-01-27",
-      "returns": 7.69,
-      "benchmark": 13.23
-    },
-    {
-      "date": "2026-01-28",
-      "returns": 7.7,
-      "benchmark": 14.93
-    },
-    {
-      "date": "2026-01-29",
-      "returns": 7.01,
-      "benchmark": 13.99
-    },
-    {
-      "date": "2026-01-30",
-      "returns": 7.46,
-      "benchmark": 12.34
-    },
-    {
-      "date": "2026-02-02",
-      "returns": 6.44,
-      "benchmark": 10.8
-    },
-    {
-      "date": "2026-02-03",
-      "returns": 7.2,
-      "benchmark": 12.8
-    },
-    {
-      "date": "2026-02-04",
-      "returns": 8.33,
-      "benchmark": 13.13
-    },
-    {
-      "date": "2026-02-05",
-      "returns": 8.33,
-      "benchmark": 11.42
-    },
-    {
-      "date": "2026-02-06",
-      "returns": 8.15,
+      "returns": 6.26,
       "benchmark": 11.35
     },
     {
+      "date": "2026-01-27",
+      "returns": 6.63,
+      "benchmark": 12.23
+    },
+    {
+      "date": "2026-01-28",
+      "returns": 6.64,
+      "benchmark": 13.91
+    },
+    {
+      "date": "2026-01-29",
+      "returns": 5.96,
+      "benchmark": 12.99
+    },
+    {
+      "date": "2026-01-30",
+      "returns": 6.4,
+      "benchmark": 11.34
+    },
+    {
+      "date": "2026-02-02",
+      "returns": 5.4,
+      "benchmark": 9.82
+    },
+    {
+      "date": "2026-02-03",
+      "returns": 6.15,
+      "benchmark": 11.8
+    },
+    {
+      "date": "2026-02-04",
+      "returns": 7.26,
+      "benchmark": 12.13
+    },
+    {
+      "date": "2026-02-05",
+      "returns": 7.26,
+      "benchmark": 10.43
+    },
+    {
+      "date": "2026-02-06",
+      "returns": 7.09,
+      "benchmark": 10.37
+    },
+    {
       "date": "2026-02-09",
-      "returns": 8.42,
-      "benchmark": 13.53
+      "returns": 7.35,
+      "benchmark": 12.53
     },
     {
       "date": "2026-02-10",
-      "returns": 10.2,
-      "benchmark": 15.87
+      "returns": 9.12,
+      "benchmark": 14.85
     },
     {
       "date": "2026-02-11",
-      "returns": 10.3,
-      "benchmark": 17.74
+      "returns": 9.22,
+      "benchmark": 16.7
     },
     {
       "date": "2026-02-23",
-      "returns": 12.11,
-      "benchmark": 18.33
+      "returns": 11.01,
+      "benchmark": 17.28
     },
     {
       "date": "2026-02-24",
-      "returns": 12.41,
-      "benchmark": 21.58
+      "returns": 11.31,
+      "benchmark": 20.5
     },
     {
       "date": "2026-02-25",
-      "returns": 12.0,
-      "benchmark": 24.07
+      "returns": 10.9,
+      "benchmark": 22.98
     },
     {
       "date": "2026-02-26",
-      "returns": 12.2,
-      "benchmark": 24.08
+      "returns": 11.1,
+      "benchmark": 22.98
     },
     {
       "date": "2026-03-02",
-      "returns": 11.63,
-      "benchmark": 22.96
+      "returns": 10.54,
+      "benchmark": 21.87
     },
     {
       "date": "2026-03-03",
-      "returns": 11.13,
-      "benchmark": 20.26
+      "returns": 10.04,
+      "benchmark": 19.19
     },
     {
       "date": "2026-03-04",
-      "returns": 8.36,
-      "benchmark": 15.02
+      "returns": 7.29,
+      "benchmark": 14.0
     },
     {
       "date": "2026-03-05",
-      "returns": 9.72,
-      "benchmark": 17.98
+      "returns": 8.64,
+      "benchmark": 16.93
     },
     {
       "date": "2026-03-06",
-      "returns": 10.08,
-      "benchmark": 17.72
+      "returns": 9.0,
+      "benchmark": 16.68
     },
     {
       "date": "2026-03-09",
-      "returns": 7.36,
-      "benchmark": 12.5
+      "returns": 6.31,
+      "benchmark": 11.51
     },
     {
       "date": "2026-03-10",
-      "returns": 7.23,
-      "benchmark": 14.82
+      "returns": 6.17,
+      "benchmark": 13.8
     },
     {
       "date": "2026-03-11",
-      "returns": 8.32,
-      "benchmark": 19.52
+      "returns": 7.26,
+      "benchmark": 18.46
     },
     {
       "date": "2026-03-12",
-      "returns": 8.2,
-      "benchmark": 17.66
+      "returns": 7.14,
+      "benchmark": 16.62
     },
     {
       "date": "2026-03-13",
-      "returns": 7.81,
-      "benchmark": 17.02
+      "returns": 6.75,
+      "benchmark": 15.99
     },
     {
       "date": "2026-03-16",
-      "returns": 7.74,
-      "benchmark": 16.82
+      "returns": 6.68,
+      "benchmark": 15.79
     },
     {
       "date": "2026-03-17",
-      "returns": 8.02,
-      "benchmark": 18.72
+      "returns": 6.96,
+      "benchmark": 17.67
     },
     {
       "date": "2026-03-18",
-      "returns": 8.57,
-      "benchmark": 20.52
+      "returns": 7.5,
+      "benchmark": 19.45
     },
     {
       "date": "2026-03-19",
-      "returns": 7.68,
-      "benchmark": 18.22
+      "returns": 6.62,
+      "benchmark": 17.18
     },
     {
       "date": "2026-03-20",
-      "returns": 7.71,
-      "benchmark": 17.72
+      "returns": 6.65,
+      "benchmark": 16.67
     },
     {
       "date": "2026-03-23",
-      "returns": 6.8,
-      "benchmark": 14.83
+      "returns": 5.75,
+      "benchmark": 13.82
     },
     {
       "date": "2026-03-24",
-      "returns": 7.33,
-      "benchmark": 14.45
+      "returns": 6.28,
+      "benchmark": 13.43
     },
     {
       "date": "2026-03-25",
-      "returns": 8.61,
-      "benchmark": 17.36
+      "returns": 7.55,
+      "benchmark": 16.32
     },
     {
       "date": "2026-03-26",
-      "returns": 9.12,
-      "benchmark": 17.02
+      "returns": 8.05,
+      "benchmark": 15.98
     },
     {
       "date": "2026-03-27",
-      "returns": 9.27,
-      "benchmark": 16.24
+      "returns": 8.2,
+      "benchmark": 15.21
     },
     {
       "date": "2026-03-30",
-      "returns": 8.1,
-      "benchmark": 14.15
+      "returns": 7.04,
+      "benchmark": 13.14
     },
     {
       "date": "2026-03-31",
-      "returns": 7.4,
-      "benchmark": 11.36
+      "returns": 6.35,
+      "benchmark": 10.37
     },
     {
       "date": "2026-04-01",
-      "returns": 8.71,
-      "benchmark": 16.46
+      "returns": 7.64,
+      "benchmark": 15.43
     },
     {
       "date": "2026-04-02",
-      "returns": 7.92,
-      "benchmark": 14.35
+      "returns": 6.86,
+      "benchmark": 13.33
     },
     {
       "date": "2026-04-07",
-      "returns": 9.79,
-      "benchmark": 16.65
+      "returns": 8.71,
+      "benchmark": 15.62
     },
     {
       "date": "2026-04-08",
-      "returns": 10.41,
-      "benchmark": 22.03
+      "returns": 9.32,
+      "benchmark": 20.95
     },
     {
       "date": "2026-04-09",
-      "returns": 11.1,
-      "benchmark": 22.38
+      "returns": 10.01,
+      "benchmark": 21.3
     },
     {
       "date": "2026-04-10",
-      "returns": 11.03,
-      "benchmark": 24.34
+      "returns": 9.94,
+      "benchmark": 23.24
     },
     {
       "date": "2026-04-13",
-      "returns": 11.33,
-      "benchmark": 24.48
+      "returns": 10.24,
+      "benchmark": 23.38
     },
     {
       "date": "2026-04-14",
-      "returns": 11.56,
-      "benchmark": 27.42
+      "returns": 10.46,
+      "benchmark": 26.29
     },
     {
       "date": "2026-04-15",
-      "returns": 11.29,
-      "benchmark": 28.92
+      "returns": 10.2,
+      "benchmark": 27.78
     },
     {
       "date": "2026-04-16",
-      "returns": 11.75,
-      "benchmark": 30.36
-    },
-    {
-      "date": "2026-04-17",
-      "returns": 11.51,
+      "returns": 10.65,
       "benchmark": 29.21
     },
     {
+      "date": "2026-04-17",
+      "returns": 10.41,
+      "benchmark": 28.07
+    },
+    {
       "date": "2026-04-20",
-      "returns": 12.9,
-      "benchmark": 29.75
+      "returns": 11.79,
+      "benchmark": 28.61
     },
     {
       "date": "2026-04-21",
-      "returns": 13.69,
-      "benchmark": 32.02
+      "returns": 12.57,
+      "benchmark": 30.85
     },
     {
       "date": "2026-04-22",
-      "returns": 13.19,
-      "benchmark": 32.98
+      "returns": 12.08,
+      "benchmark": 31.81
     },
     {
       "date": "2026-04-23",
-      "returns": 13.18,
-      "benchmark": 32.41
+      "returns": 12.07,
+      "benchmark": 31.24
     },
     {
       "date": "2026-04-24",
-      "returns": 12.98,
-      "benchmark": 36.69
+      "returns": 11.87,
+      "benchmark": 35.48
     },
     {
       "date": "2026-04-27",
-      "returns": 12.08,
-      "benchmark": 39.09
+      "returns": 10.97,
+      "benchmark": 37.86
     },
     {
       "date": "2026-04-28",
-      "returns": 13.59,
-      "benchmark": 38.76
+      "returns": 12.48,
+      "benchmark": 37.53
     },
     {
       "date": "2026-04-29",
-      "returns": 13.66,
-      "benchmark": 37.99
+      "returns": 12.55,
+      "benchmark": 36.77
     },
     {
       "date": "2026-04-30",
-      "returns": 12.7,
-      "benchmark": 36.67
+      "returns": 11.59,
+      "benchmark": 35.46
     },
     {
       "date": "2026-05-04",
-      "returns": 11.94,
-      "benchmark": 42.91
+      "returns": 10.84,
+      "benchmark": 41.65
     },
     {
       "date": "2026-05-05",
-      "returns": 12.42,
-      "benchmark": 43.14
+      "returns": 11.32,
+      "benchmark": 41.87
     },
     {
       "date": "2026-05-06",
-      "returns": 12.4,
-      "benchmark": 44.43
+      "returns": 11.3,
+      "benchmark": 43.16
     },
     {
       "date": "2026-05-07",
-      "returns": 12.58,
-      "benchmark": 47.22
+      "returns": 11.48,
+      "benchmark": 45.92
     },
     {
       "date": "2026-05-08",
-      "returns": 12.53,
-      "benchmark": 46.07
+      "returns": 11.43,
+      "benchmark": 44.77
     },
     {
       "date": "2026-05-11",
-      "returns": 12.92,
-      "benchmark": 46.72
+      "returns": 11.81,
+      "benchmark": 45.42
     },
     {
       "date": "2026-05-12",
-      "returns": 12.18,
-      "benchmark": 47.1
+      "returns": 11.08,
+      "benchmark": 45.8
     },
     {
       "date": "2026-05-13",
-      "returns": 11.91,
-      "benchmark": 45.26
+      "returns": 10.81,
+      "benchmark": 43.98
     },
     {
       "date": "2026-05-14",
-      "returns": 11.62,
-      "benchmark": 46.58
+      "returns": 10.53,
+      "benchmark": 45.29
     },
     {
       "date": "2026-05-15",
-      "returns": 10.92,
-      "benchmark": 44.55
+      "returns": 9.83,
+      "benchmark": 43.27
     },
     {
       "date": "2026-05-18",
-      "returns": 10.67,
-      "benchmark": 43.57
+      "returns": 9.59,
+      "benchmark": 42.3
     },
     {
       "date": "2026-05-19",
-      "returns": 11.95,
-      "benchmark": 41.05
+      "returns": 10.85,
+      "benchmark": 39.8
     },
     {
       "date": "2026-05-20",
-      "returns": 11.33,
-      "benchmark": 40.51
+      "returns": 10.24,
+      "benchmark": 39.26
     },
     {
       "date": "2026-05-21",
-      "returns": 11.45,
-      "benchmark": 45.24
+      "returns": 10.35,
+      "benchmark": 43.95
     },
     {
       "date": "2026-05-22",
-      "returns": 11.75,
-      "benchmark": 48.4
+      "returns": 10.66,
+      "benchmark": 47.08
     },
     {
       "date": "2026-05-25",
-      "returns": 11.26,
-      "benchmark": 53.23
+      "returns": 10.17,
+      "benchmark": 51.87
     },
     {
       "date": "2026-05-26",
-      "returns": 11.02,
-      "benchmark": 52.81
+      "returns": 9.92,
+      "benchmark": 51.46
     },
     {
       "date": "2026-05-27",
-      "returns": 11.25,
-      "benchmark": 55.38
+      "returns": 10.16,
+      "benchmark": 54.01
     },
     {
       "date": "2026-05-28",
-      "returns": 10.79,
-      "benchmark": 53.21
+      "returns": 9.7,
+      "benchmark": 51.85
     },
     {
       "date": "2026-05-29",
-      "returns": 11.38,
-      "benchmark": 57.06
+      "returns": 10.29,
+      "benchmark": 55.67
     },
     {
       "date": "2026-06-01",
-      "returns": 12.35,
-      "benchmark": 59.18
+      "returns": 11.25,
+      "benchmark": 57.77
     },
     {
       "date": "2026-06-02",
-      "returns": 12.97,
-      "benchmark": 59.96
+      "returns": 11.86,
+      "benchmark": 58.54
     },
     {
       "date": "2026-06-03",
-      "returns": 13.92,
-      "benchmark": 63.13
-    },
-    {
-      "date": "2026-06-04",
-      "returns": 14.61,
-      "benchmark": 60.38
-    },
-    {
-      "date": "2026-06-05",
-      "returns": 14.72,
-      "benchmark": 58.25
-    },
-    {
-      "date": "2026-06-08",
-      "returns": 12.62,
-      "benchmark": 52.77
-    },
-    {
-      "date": "2026-06-09",
-      "returns": 15.65,
-      "benchmark": 56.99
-    },
-    {
-      "date": "2026-06-10",
-      "returns": 15.86,
-      "benchmark": 51.8
-    },
-    {
-      "date": "2026-06-11",
-      "returns": 16.26,
-      "benchmark": 51.72
-    },
-    {
-      "date": "2026-06-12",
-      "returns": 17.08,
-      "benchmark": 55.33
-    },
-    {
-      "date": "2026-06-15",
-      "returns": 17.02,
-      "benchmark": 59.68
-    },
-    {
-      "date": "2026-06-16",
-      "returns": 17.12,
-      "benchmark": 61.14
-    },
-    {
-      "date": "2026-06-17",
-      "returns": 17.43,
-      "benchmark": 61.49
-    },
-    {
-      "date": "2026-06-18",
-      "returns": 17.71,
-      "benchmark": 63.57
-    },
-    {
-      "date": "2026-06-22",
-      "returns": 17.58,
-      "benchmark": 68.1
-    },
-    {
-      "date": "2026-06-23",
-      "returns": 17.62,
-      "benchmark": 65.88
-    },
-    {
-      "date": "2026-06-24",
-      "returns": 16.5,
-      "benchmark": 62.17
-    },
-    {
-      "date": "2026-06-25",
-      "returns": 17.84,
-      "benchmark": 62.94
-    },
-    {
-      "date": "2026-06-26",
-      "returns": 16.67,
-      "benchmark": 57.01
-    },
-    {
-      "date": "2026-06-29",
-      "returns": 16.47,
-      "benchmark": 58.53
-    },
-    {
-      "date": "2026-06-30",
-      "returns": 17.03,
-      "benchmark": 62.58
-    },
-    {
-      "date": "2026-07-01",
-      "returns": 16.95,
-      "benchmark": 65.87
-    },
-    {
-      "date": "2026-07-02",
-      "returns": 16.67,
-      "benchmark": 65.04
-    },
-    {
-      "date": "2026-07-03",
-      "returns": 17.27,
-      "benchmark": 65.2
-    },
-    {
-      "date": "2026-07-06",
-      "returns": 18.09,
-      "benchmark": 64.43
-    },
-    {
-      "date": "2026-07-07",
-      "returns": 18.06,
-      "benchmark": 60.68
-    },
-    {
-      "date": "2026-07-08",
-      "returns": 18.38,
+      "returns": 12.8,
       "benchmark": 61.68
     },
     {
-      "date": "2026-07-09",
-      "returns": 16.9,
-      "benchmark": 60.42
+      "date": "2026-06-04",
+      "returns": 13.49,
+      "benchmark": 58.96
     },
     {
-      "date": "2026-07-13",
-      "returns": 16.58,
-      "benchmark": 60.61
+      "date": "2026-06-05",
+      "returns": 13.6,
+      "benchmark": 56.85
     },
     {
-      "date": "2026-07-14",
-      "returns": 15.68,
-      "benchmark": 58.36
+      "date": "2026-06-08",
+      "returns": 11.52,
+      "benchmark": 51.41
     },
     {
-      "date": "2026-07-15",
-      "returns": 15.71,
-      "benchmark": 61.55
+      "date": "2026-06-09",
+      "returns": 14.52,
+      "benchmark": 55.6
     },
     {
-      "date": "2026-07-16",
-      "returns": 16.7,
-      "benchmark": 61.62
+      "date": "2026-06-10",
+      "returns": 14.73,
+      "benchmark": 50.46
     },
     {
-      "date": "2026-07-17",
-      "returns": 15.83,
-      "benchmark": 51.17
+      "date": "2026-06-11",
+      "returns": 15.11,
+      "benchmark": 50.38
     },
     {
-      "date": "2026-07-20",
+      "date": "2026-06-12",
+      "returns": 15.93,
+      "benchmark": 53.96
+    },
+    {
+      "date": "2026-06-15",
+      "returns": 15.87,
+      "benchmark": 58.27
+    },
+    {
+      "date": "2026-06-16",
+      "returns": 15.97,
+      "benchmark": 59.72
+    },
+    {
+      "date": "2026-06-17",
+      "returns": 16.28,
+      "benchmark": 60.07
+    },
+    {
+      "date": "2026-06-18",
+      "returns": 16.55,
+      "benchmark": 62.12
+    },
+    {
+      "date": "2026-06-22",
       "returns": 16.43,
-      "benchmark": 50.39
-    },
-    {
-      "date": "2026-07-21",
-      "returns": 16.94,
-      "benchmark": 56.77
-    },
-    {
-      "date": "2026-07-22",
-      "returns": 16.6,
-      "benchmark": 58.88
-    },
-    {
-      "date": "2026-07-23",
-      "returns": 16.33,
-      "benchmark": 59.02
-    },
-    {
-      "date": "2026-07-24",
-      "returns": 16.8,
-      "benchmark": 54.78
-    },
-    {
-      "date": "2026-07-27",
-      "returns": 17.44,
-      "benchmark": 54.71
-    },
-    {
-      "date": "2026-07-28",
-      "returns": 16.86,
-      "benchmark": 47.52
-    },
-    {
-      "date": "2026-07-29",
-      "returns": 17.09,
-      "benchmark": 41.99
-    },
-    {
-      "date": "2026-07-30",
-      "returns": 17.72,
-      "benchmark": 41.67
-    },
-    {
-      "date": "2026-07-31",
-      "returns": 18.76,
-      "benchmark": 52.98
-    },
-    {
-      "date": "2026-08-03",
-      "returns": 18.68,
-      "benchmark": 53.94
-    },
-    {
-      "date": "2026-08-04",
-      "returns": 17.11,
-      "benchmark": 53.86
-    },
-    {
-      "date": "2026-08-05",
-      "returns": 17.03,
-      "benchmark": 58.32
-    },
-    {
-      "date": "2026-08-06",
-      "returns": 16.88,
-      "benchmark": 57.56
-    },
-    {
-      "date": "2026-08-07",
-      "returns": 17.2,
-      "benchmark": 56.96
-    },
-    {
-      "date": "2026-08-10",
-      "returns": 18.67,
-      "benchmark": 59.47
-    },
-    {
-      "date": "2026-08-11",
-      "returns": 18.5,
-      "benchmark": 60.18
-    },
-    {
-      "date": "2026-08-12",
-      "returns": 19.4,
-      "benchmark": 61.59
-    },
-    {
-      "date": "2026-08-13",
-      "returns": 20.29,
-      "benchmark": 63.44
-    },
-    {
-      "date": "2026-08-14",
-      "returns": 19.17,
-      "benchmark": 62.69
-    },
-    {
-      "date": "2026-08-17",
-      "returns": 20.42,
-      "benchmark": 62.86
-    },
-    {
-      "date": "2026-08-18",
-      "returns": 20.97,
-      "benchmark": 60.91
-    },
-    {
-      "date": "2026-08-19",
-      "returns": 22.12,
-      "benchmark": 58.83
-    },
-    {
-      "date": "2026-08-20",
-      "returns": 23.53,
-      "benchmark": 59.61
-    },
-    {
-      "date": "2026-08-21",
-      "returns": 23.57,
-      "benchmark": 60.64
-    },
-    {
-      "date": "2026-08-24",
-      "returns": 22.24,
-      "benchmark": 59.0
-    },
-    {
-      "date": "2026-08-25",
-      "returns": 21.93,
-      "benchmark": 60.45
-    },
-    {
-      "date": "2026-08-26",
-      "returns": 22.37,
-      "benchmark": 62.81
-    },
-    {
-      "date": "2026-08-27",
-      "returns": 23.1,
-      "benchmark": 63.34
-    },
-    {
-      "date": "2026-08-28",
-      "returns": 22.94,
-      "benchmark": 64.62
-    },
-    {
-      "date": "2026-08-31",
-      "returns": 22.99,
-      "benchmark": 63.9
-    },
-    {
-      "date": "2026-09-01",
-      "returns": 22.35,
-      "benchmark": 66.82
-    },
-    {
-      "date": "2026-09-02",
-      "returns": 23.27,
-      "benchmark": 64.04
-    },
-    {
-      "date": "2026-09-03",
-      "returns": 24.48,
-      "benchmark": 62.95
-    },
-    {
-      "date": "2026-09-04",
-      "returns": 24.69,
-      "benchmark": 65.42
-    },
-    {
-      "date": "2026-09-07",
-      "returns": 24.21,
-      "benchmark": 68.17
-    },
-    {
-      "date": "2026-09-08",
-      "returns": 24.89,
-      "benchmark": 67.41
-    },
-    {
-      "date": "2026-09-09",
-      "returns": 24.59,
-      "benchmark": 67.69
-    },
-    {
-      "date": "2026-09-10",
-      "returns": 24.55,
-      "benchmark": 66.82
-    },
-    {
-      "date": "2026-09-11",
-      "returns": 25.21,
-      "benchmark": 64.14
-    },
-    {
-      "date": "2026-09-14",
-      "returns": 26.29,
-      "benchmark": 62.99
-    },
-    {
-      "date": "2026-09-15",
-      "returns": 26.68,
-      "benchmark": 61.75
-    },
-    {
-      "date": "2026-09-16",
-      "returns": 27.69,
-      "benchmark": 63.15
-    },
-    {
-      "date": "2026-09-17",
-      "returns": 28.1,
-      "benchmark": 64.71
-    },
-    {
-      "date": "2026-09-18",
-      "returns": 28.8,
-      "benchmark": 67.89
-    },
-    {
-      "date": "2026-09-21",
-      "returns": 27.73,
-      "benchmark": 69.8
-    },
-    {
-      "date": "2026-09-22",
-      "returns": 27.44,
-      "benchmark": 70.09
-    },
-    {
-      "date": "2026-09-23",
-      "returns": 26.86,
-      "benchmark": 71.37
-    },
-    {
-      "date": "2026-09-24",
-      "returns": 26.45,
-      "benchmark": 70.9
-    },
-    {
-      "date": "2026-09-29",
-      "returns": 25.49,
-      "benchmark": 69.51
-    },
-    {
-      "date": "2026-09-30",
-      "returns": 25.35,
-      "benchmark": 70.6
-    },
-    {
-      "date": "2026-10-01",
-      "returns": 25.77,
-      "benchmark": 72.07
-    },
-    {
-      "date": "2026-10-02",
-      "returns": 25.21,
-      "benchmark": 72.51
-    },
-    {
-      "date": "2026-10-05",
-      "returns": 24.78,
-      "benchmark": 76.91
-    },
-    {
-      "date": "2026-10-06",
-      "returns": 25.12,
-      "benchmark": 77.3
-    },
-    {
-      "date": "2026-10-07",
-      "returns": 25.93,
-      "benchmark": 77.24
-    },
-    {
-      "date": "2026-10-08",
-      "returns": 26.28,
-      "benchmark": 75.49
-    },
-    {
-      "date": "2026-10-12",
-      "returns": 25.65,
-      "benchmark": 75.45
-    },
-    {
-      "date": "2026-10-13",
-      "returns": 25.91,
-      "benchmark": 72.03
-    },
-    {
-      "date": "2026-10-14",
-      "returns": 26.74,
-      "benchmark": 73.04
-    },
-    {
-      "date": "2026-10-15",
-      "returns": 27.48,
-      "benchmark": 67.15
-    },
-    {
-      "date": "2026-10-16",
-      "returns": 27.76,
-      "benchmark": 67.65
-    },
-    {
-      "date": "2026-10-19",
-      "returns": 26.56,
       "benchmark": 66.62
     },
     {
+      "date": "2026-06-23",
+      "returns": 16.46,
+      "benchmark": 64.41
+    },
+    {
+      "date": "2026-06-24",
+      "returns": 15.36,
+      "benchmark": 60.74
+    },
+    {
+      "date": "2026-06-25",
+      "returns": 16.68,
+      "benchmark": 61.5
+    },
+    {
+      "date": "2026-06-26",
+      "returns": 15.52,
+      "benchmark": 55.62
+    },
+    {
+      "date": "2026-06-29",
+      "returns": 15.33,
+      "benchmark": 57.13
+    },
+    {
+      "date": "2026-06-30",
+      "returns": 15.88,
+      "benchmark": 61.14
+    },
+    {
+      "date": "2026-07-01",
+      "returns": 15.8,
+      "benchmark": 64.4
+    },
+    {
+      "date": "2026-07-02",
+      "returns": 15.52,
+      "benchmark": 63.58
+    },
+    {
+      "date": "2026-07-03",
+      "returns": 16.12,
+      "benchmark": 63.74
+    },
+    {
+      "date": "2026-07-06",
+      "returns": 16.93,
+      "benchmark": 62.98
+    },
+    {
+      "date": "2026-07-07",
+      "returns": 16.9,
+      "benchmark": 59.26
+    },
+    {
+      "date": "2026-07-08",
+      "returns": 17.22,
+      "benchmark": 60.25
+    },
+    {
+      "date": "2026-07-09",
+      "returns": 15.75,
+      "benchmark": 59.01
+    },
+    {
+      "date": "2026-07-13",
+      "returns": 15.43,
+      "benchmark": 59.19
+    },
+    {
+      "date": "2026-07-14",
+      "returns": 14.55,
+      "benchmark": 56.96
+    },
+    {
+      "date": "2026-07-15",
+      "returns": 14.57,
+      "benchmark": 60.12
+    },
+    {
+      "date": "2026-07-16",
+      "returns": 15.55,
+      "benchmark": 60.19
+    },
+    {
+      "date": "2026-07-17",
+      "returns": 14.69,
+      "benchmark": 49.83
+    },
+    {
+      "date": "2026-07-20",
+      "returns": 15.29,
+      "benchmark": 49.06
+    },
+    {
+      "date": "2026-07-21",
+      "returns": 15.79,
+      "benchmark": 55.38
+    },
+    {
+      "date": "2026-07-22",
+      "returns": 15.45,
+      "benchmark": 57.48
+    },
+    {
+      "date": "2026-07-23",
+      "returns": 15.19,
+      "benchmark": 57.61
+    },
+    {
+      "date": "2026-07-24",
+      "returns": 15.65,
+      "benchmark": 53.41
+    },
+    {
+      "date": "2026-07-27",
+      "returns": 16.29,
+      "benchmark": 53.34
+    },
+    {
+      "date": "2026-07-28",
+      "returns": 15.71,
+      "benchmark": 46.22
+    },
+    {
+      "date": "2026-07-29",
+      "returns": 15.94,
+      "benchmark": 40.73
+    },
+    {
+      "date": "2026-07-30",
+      "returns": 16.57,
+      "benchmark": 40.42
+    },
+    {
+      "date": "2026-07-31",
+      "returns": 17.59,
+      "benchmark": 51.63
+    },
+    {
+      "date": "2026-08-03",
+      "returns": 17.52,
+      "benchmark": 52.58
+    },
+    {
+      "date": "2026-08-04",
+      "returns": 15.96,
+      "benchmark": 52.5
+    },
+    {
+      "date": "2026-08-05",
+      "returns": 15.88,
+      "benchmark": 56.92
+    },
+    {
+      "date": "2026-08-06",
+      "returns": 15.74,
+      "benchmark": 56.17
+    },
+    {
+      "date": "2026-08-07",
+      "returns": 16.05,
+      "benchmark": 55.57
+    },
+    {
+      "date": "2026-08-10",
+      "returns": 17.5,
+      "benchmark": 58.05
+    },
+    {
+      "date": "2026-08-11",
+      "returns": 17.33,
+      "benchmark": 58.76
+    },
+    {
+      "date": "2026-08-12",
+      "returns": 18.22,
+      "benchmark": 60.16
+    },
+    {
+      "date": "2026-08-13",
+      "returns": 19.11,
+      "benchmark": 61.99
+    },
+    {
+      "date": "2026-08-14",
+      "returns": 18.0,
+      "benchmark": 61.25
+    },
+    {
+      "date": "2026-08-17",
+      "returns": 19.24,
+      "benchmark": 61.42
+    },
+    {
+      "date": "2026-08-18",
+      "returns": 19.78,
+      "benchmark": 59.49
+    },
+    {
+      "date": "2026-08-19",
+      "returns": 20.92,
+      "benchmark": 57.43
+    },
+    {
+      "date": "2026-08-20",
+      "returns": 22.32,
+      "benchmark": 58.2
+    },
+    {
+      "date": "2026-08-21",
+      "returns": 22.35,
+      "benchmark": 59.22
+    },
+    {
+      "date": "2026-08-24",
+      "returns": 21.03,
+      "benchmark": 57.59
+    },
+    {
+      "date": "2026-08-25",
+      "returns": 20.74,
+      "benchmark": 59.03
+    },
+    {
+      "date": "2026-08-26",
+      "returns": 21.17,
+      "benchmark": 61.37
+    },
+    {
+      "date": "2026-08-27",
+      "returns": 21.89,
+      "benchmark": 61.89
+    },
+    {
+      "date": "2026-08-28",
+      "returns": 21.74,
+      "benchmark": 63.16
+    },
+    {
+      "date": "2026-08-31",
+      "returns": 21.78,
+      "benchmark": 62.45
+    },
+    {
+      "date": "2026-09-01",
+      "returns": 21.14,
+      "benchmark": 65.34
+    },
+    {
+      "date": "2026-09-02",
+      "returns": 22.06,
+      "benchmark": 62.59
+    },
+    {
+      "date": "2026-09-03",
+      "returns": 23.25,
+      "benchmark": 61.51
+    },
+    {
+      "date": "2026-09-04",
+      "returns": 23.47,
+      "benchmark": 63.95
+    },
+    {
+      "date": "2026-09-07",
+      "returns": 22.99,
+      "benchmark": 66.68
+    },
+    {
+      "date": "2026-09-08",
+      "returns": 23.66,
+      "benchmark": 65.92
+    },
+    {
+      "date": "2026-09-09",
+      "returns": 23.37,
+      "benchmark": 66.2
+    },
+    {
+      "date": "2026-09-10",
+      "returns": 23.32,
+      "benchmark": 65.35
+    },
+    {
+      "date": "2026-09-11",
+      "returns": 23.98,
+      "benchmark": 62.69
+    },
+    {
+      "date": "2026-09-14",
+      "returns": 25.05,
+      "benchmark": 61.55
+    },
+    {
+      "date": "2026-09-15",
+      "returns": 25.44,
+      "benchmark": 60.32
+    },
+    {
+      "date": "2026-09-16",
+      "returns": 26.44,
+      "benchmark": 61.7
+    },
+    {
+      "date": "2026-09-17",
+      "returns": 26.84,
+      "benchmark": 63.25
+    },
+    {
+      "date": "2026-09-18",
+      "returns": 27.54,
+      "benchmark": 66.4
+    },
+    {
+      "date": "2026-09-21",
+      "returns": 26.47,
+      "benchmark": 68.3
+    },
+    {
+      "date": "2026-09-22",
+      "returns": 26.19,
+      "benchmark": 68.59
+    },
+    {
+      "date": "2026-09-23",
+      "returns": 25.61,
+      "benchmark": 69.86
+    },
+    {
+      "date": "2026-09-24",
+      "returns": 25.21,
+      "benchmark": 69.39
+    },
+    {
+      "date": "2026-09-29",
+      "returns": 24.26,
+      "benchmark": 68.01
+    },
+    {
+      "date": "2026-09-30",
+      "returns": 24.12,
+      "benchmark": 69.09
+    },
+    {
+      "date": "2026-10-01",
+      "returns": 24.53,
+      "benchmark": 70.55
+    },
+    {
+      "date": "2026-10-02",
+      "returns": 23.98,
+      "benchmark": 70.98
+    },
+    {
+      "date": "2026-10-05",
+      "returns": 23.56,
+      "benchmark": 75.34
+    },
+    {
+      "date": "2026-10-06",
+      "returns": 23.89,
+      "benchmark": 75.73
+    },
+    {
+      "date": "2026-10-07",
+      "returns": 24.69,
+      "benchmark": 75.68
+    },
+    {
+      "date": "2026-10-08",
+      "returns": 25.04,
+      "benchmark": 73.94
+    },
+    {
+      "date": "2026-10-12",
+      "returns": 24.42,
+      "benchmark": 73.9
+    },
+    {
+      "date": "2026-10-13",
+      "returns": 24.67,
+      "benchmark": 70.51
+    },
+    {
+      "date": "2026-10-14",
+      "returns": 25.5,
+      "benchmark": 71.51
+    },
+    {
+      "date": "2026-10-15",
+      "returns": 26.22,
+      "benchmark": 65.67
+    },
+    {
+      "date": "2026-10-16",
+      "returns": 26.5,
+      "benchmark": 66.17
+    },
+    {
+      "date": "2026-10-19",
+      "returns": 25.32,
+      "benchmark": 65.15
+    },
+    {
       "date": "2026-10-20",
-      "returns": 25.88,
-      "benchmark": 64.74
+      "returns": 24.64,
+      "benchmark": 63.28
     },
     {
       "date": "2026-10-21",
-      "returns": 26.55,
-      "benchmark": 66.86
+      "returns": 25.31,
+      "benchmark": 65.38
     },
     {
       "date": "2026-10-22",
-      "returns": 26.93,
-      "benchmark": 63.85
+      "returns": 25.68,
+      "benchmark": 62.4
     },
     {
       "date": "2026-10-27",
-      "returns": 26.93,
-      "benchmark": 64.04
+      "returns": 25.68,
+      "benchmark": 62.59
     },
     {
       "date": "2026-10-28",
-      "returns": 27.2,
-      "benchmark": 67.38
+      "returns": 25.95,
+      "benchmark": 65.9
     },
     {
       "date": "2026-10-29",
-      "returns": 27.58,
-      "benchmark": 65.01
+      "returns": 26.33,
+      "benchmark": 63.55
     },
     {
       "date": "2026-10-30",
-      "returns": 27.06,
-      "benchmark": 60.9
+      "returns": 25.81,
+      "benchmark": 59.47
     },
     {
       "date": "2026-11-02",
-      "returns": 26.64,
-      "benchmark": 59.86
+      "returns": 25.4,
+      "benchmark": 58.44
     },
     {
       "date": "2026-11-03",
-      "returns": 25.86,
-      "benchmark": 54.12
+      "returns": 24.62,
+      "benchmark": 52.76
     },
     {
       "date": "2026-11-04",
-      "returns": 26.57,
-      "benchmark": 52.84
+      "returns": 25.32,
+      "benchmark": 51.49
     },
     {
       "date": "2026-11-05",
-      "returns": 25.91,
-      "benchmark": 47.95
+      "returns": 24.67,
+      "benchmark": 46.64
     },
     {
       "date": "2026-11-06",
-      "returns": 23.69,
-      "benchmark": 41.29
+      "returns": 22.47,
+      "benchmark": 40.04
     },
     {
       "date": "2026-11-09",
-      "returns": 23.19,
-      "benchmark": 48.26
+      "returns": 21.98,
+      "benchmark": 46.95
     },
     {
       "date": "2026-11-10",
-      "returns": 22.28,
-      "benchmark": 52.0
+      "returns": 21.08,
+      "benchmark": 50.65
     },
     {
       "date": "2026-11-11",
-      "returns": 22.82,
-      "benchmark": 57.5
+      "returns": 21.61,
+      "benchmark": 56.11
     },
     {
       "date": "2026-11-12",
-      "returns": 24.12,
-      "benchmark": 53.35
+      "returns": 22.9,
+      "benchmark": 51.99
     },
     {
       "date": "2026-11-13",
-      "returns": 25.7,
-      "benchmark": 55.43
+      "returns": 24.47,
+      "benchmark": 54.05
     },
     {
       "date": "2026-11-16",
-      "returns": 24.46,
-      "benchmark": 46.05
+      "returns": 23.24,
+      "benchmark": 44.76
     },
     {
       "date": "2026-11-17",
-      "returns": 23.98,
-      "benchmark": 42.68
+      "returns": 22.76,
+      "benchmark": 41.41
     },
     {
       "date": "2026-11-18",
-      "returns": 23.95,
-      "benchmark": 43.05
+      "returns": 22.73,
+      "benchmark": 41.79
     },
     {
       "date": "2026-11-19",
-      "returns": 22.77,
-      "benchmark": 36.76
+      "returns": 21.56,
+      "benchmark": 35.55
     },
     {
       "date": "2026-11-20",
-      "returns": 18.93,
-      "benchmark": 28.24
+      "returns": 17.77,
+      "benchmark": 27.11
     },
     {
       "date": "2026-11-23",
-      "returns": 18.82,
-      "benchmark": 31.01
+      "returns": 17.65,
+      "benchmark": 29.85
     },
     {
       "date": "2026-11-24",
-      "returns": 22.69,
-      "benchmark": 42.79
+      "returns": 21.48,
+      "benchmark": 41.53
     },
     {
       "date": "2026-11-25",
-      "returns": 21.09,
-      "benchmark": 35.94
+      "returns": 19.9,
+      "benchmark": 34.73
     },
     {
       "date": "2026-11-26",
-      "returns": 22.54,
-      "benchmark": 39.34
+      "returns": 21.33,
+      "benchmark": 38.11
     },
     {
       "date": "2026-11-27",
-      "returns": 21.77,
-      "benchmark": 39.9
+      "returns": 20.57,
+      "benchmark": 38.66
     },
     {
       "date": "2026-11-30",
-      "returns": 21.65,
-      "benchmark": 46.34
+      "returns": 20.46,
+      "benchmark": 45.05
     },
     {
       "date": "2026-12-01",
-      "returns": 21.53,
-      "benchmark": 47.84
+      "returns": 20.34,
+      "benchmark": 46.53
     },
     {
       "date": "2026-12-02",
-      "returns": 21.26,
-      "benchmark": 46.82
+      "returns": 20.07,
+      "benchmark": 45.52
     },
     {
       "date": "2026-12-03",
-      "returns": 21.46,
-      "benchmark": 49.63
+      "returns": 20.27,
+      "benchmark": 48.31
     },
     {
       "date": "2026-12-04",
-      "returns": 21.46,
-      "benchmark": 45.79
+      "returns": 20.27,
+      "benchmark": 44.5
     },
     {
       "date": "2026-12-07",
-      "returns": 21.52,
-      "benchmark": 38.4
+      "returns": 20.32,
+      "benchmark": 37.17
     },
     {
       "date": "2026-12-08",
-      "returns": 21.57,
-      "benchmark": 38.72
+      "returns": 20.38,
+      "benchmark": 37.49
     },
     {
       "date": "2026-12-09",
-      "returns": 22.68,
-      "benchmark": 37.5
+      "returns": 21.47,
+      "benchmark": 36.28
     },
     {
       "date": "2026-12-10",
-      "returns": 24.44,
-      "benchmark": 38.57
+      "returns": 23.22,
+      "benchmark": 37.35
     },
     {
       "date": "2026-12-11",
-      "returns": 23.93,
-      "benchmark": 31.21
+      "returns": 22.71,
+      "benchmark": 30.05
     },
     {
       "date": "2026-12-14",
-      "returns": 23.88,
-      "benchmark": 31.97
+      "returns": 22.67,
+      "benchmark": 30.81
     },
     {
       "date": "2026-12-15",
-      "returns": 23.25,
-      "benchmark": 28.67
+      "returns": 22.04,
+      "benchmark": 27.53
     },
     {
       "date": "2026-12-16",
-      "returns": 23.12,
-      "benchmark": 31.4
+      "returns": 21.91,
+      "benchmark": 30.23
     },
     {
       "date": "2026-12-17",
-      "returns": 23.61,
-      "benchmark": 36.39
+      "returns": 22.4,
+      "benchmark": 35.18
     },
     {
       "date": "2026-12-18",
-      "returns": 24.1,
-      "benchmark": 37.0
+      "returns": 22.88,
+      "benchmark": 35.78
     },
     {
       "date": "2026-12-21",
-      "returns": 25.1,
-      "benchmark": 40.86
+      "returns": 23.87,
+      "benchmark": 39.61
     },
     {
       "date": "2026-12-22",
-      "returns": 24.87,
-      "benchmark": 37.82
+      "returns": 23.65,
+      "benchmark": 36.6
     },
     {
       "date": "2026-12-23",
-      "returns": 23.74,
-      "benchmark": 32.84
+      "returns": 22.53,
+      "benchmark": 31.67
     },
     {
       "date": "2026-12-24",
-      "returns": 24.09,
-      "benchmark": 35.58
+      "returns": 22.87,
+      "benchmark": 34.38
     },
     {
       "date": "2026-12-28",
-      "returns": 22.58,
-      "benchmark": 34.98
+      "returns": 21.37,
+      "benchmark": 33.78
+    },
+    {
+      "date": "2026-12-29",
+      "returns": 22.08,
+      "benchmark": 36.98
     }
   ],
   "5年": [
     {
       "date": "2021-12-31",
-      "returns": -0.42,
-      "benchmark": -0.16
+      "returns": 0.0,
+      "benchmark": 0.0
     },
     {
       "date": "2022-01-07",
-      "returns": -1.71,
-      "benchmark": -0.43
+      "returns": -1.29,
+      "benchmark": -0.27
     },
     {
       "date": "2022-01-14",
-      "returns": 1.68,
-      "benchmark": 0.86
+      "returns": 2.12,
+      "benchmark": 1.02
     },
     {
       "date": "2022-01-21",
-      "returns": 0.34,
-      "benchmark": -1.91
+      "returns": 0.77,
+      "benchmark": -1.75
     },
     {
       "date": "2022-01-28",
-      "returns": 0.6,
-      "benchmark": -3.14
+      "returns": 1.03,
+      "benchmark": -2.98
     },
     {
       "date": "2022-02-11",
-      "returns": 3.2,
-      "benchmark": 0.35
+      "returns": 3.64,
+      "benchmark": 0.51
     },
     {
       "date": "2022-02-18",
-      "returns": 4.04,
-      "benchmark": -0.08
+      "returns": 4.48,
+      "benchmark": 0.08
     },
     {
       "date": "2022-02-25",
-      "returns": 3.01,
-      "benchmark": -3.25
+      "returns": 3.45,
+      "benchmark": -3.1
     },
     {
       "date": "2022-03-04",
-      "returns": 4.89,
-      "benchmark": -2.79
+      "returns": 5.34,
+      "benchmark": -2.63
     },
     {
       "date": "2022-03-11",
-      "returns": 4.89,
-      "benchmark": -5.38
+      "returns": 5.34,
+      "benchmark": -5.22
     },
     {
       "date": "2022-03-18",
-      "returns": 7.13,
-      "benchmark": -4.17
+      "returns": 7.58,
+      "benchmark": -4.01
     },
     {
       "date": "2022-03-25",
-      "returns": 8.34,
-      "benchmark": -2.94
+      "returns": 8.8,
+      "benchmark": -2.78
     },
     {
       "date": "2022-04-01",
-      "returns": 9.4,
-      "benchmark": -3.21
+      "returns": 9.87,
+      "benchmark": -3.05
     },
     {
       "date": "2022-04-08",
-      "returns": 9.49,
-      "benchmark": -5.06
+      "returns": 9.96,
+      "benchmark": -4.91
     },
     {
       "date": "2022-04-15",
-      "returns": 8.68,
-      "benchmark": -6.59
+      "returns": 9.15,
+      "benchmark": -6.44
     },
     {
       "date": "2022-04-22",
-      "returns": 8.49,
-      "benchmark": -6.45
+      "returns": 8.95,
+      "benchmark": -6.3
     },
     {
       "date": "2022-04-29",
-      "returns": 6.9,
-      "benchmark": -8.83
+      "returns": 7.35,
+      "benchmark": -8.68
     },
     {
       "date": "2022-05-06",
-      "returns": 5.02,
-      "benchmark": -9.84
+      "returns": 5.47,
+      "benchmark": -9.7
     },
     {
       "date": "2022-05-13",
-      "returns": 1.27,
-      "benchmark": -13.01
+      "returns": 1.7,
+      "benchmark": -12.87
     },
     {
       "date": "2022-05-20",
-      "returns": 1.37,
-      "benchmark": -11.29
+      "returns": 1.8,
+      "benchmark": -11.15
     },
     {
       "date": "2022-05-27",
-      "returns": 2.39,
-      "benchmark": -10.62
+      "returns": 2.83,
+      "benchmark": -10.47
     },
     {
       "date": "2022-06-03",
-      "returns": 3.87,
-      "benchmark": -9.03
+      "returns": 4.31,
+      "benchmark": -8.89
     },
     {
       "date": "2022-06-10",
-      "returns": 4.15,
-      "benchmark": -9.5
+      "returns": 4.59,
+      "benchmark": -9.36
     },
     {
       "date": "2022-06-17",
-      "returns": 3.86,
-      "benchmark": -13.82
+      "returns": 4.31,
+      "benchmark": -13.68
     },
     {
       "date": "2022-06-24",
-      "returns": 3.72,
-      "benchmark": -15.25
+      "returns": 4.16,
+      "benchmark": -15.11
     },
     {
       "date": "2022-07-01",
-      "returns": 1.09,
-      "benchmark": -19.93
+      "returns": 1.52,
+      "benchmark": -19.8
     },
     {
       "date": "2022-07-08",
-      "returns": 0.94,
-      "benchmark": -18.56
+      "returns": 1.37,
+      "benchmark": -18.43
     },
     {
       "date": "2022-07-15",
-      "returns": 0.57,
-      "benchmark": -17.77
+      "returns": 1.0,
+      "benchmark": -17.64
     },
     {
       "date": "2022-07-22",
-      "returns": 2.16,
-      "benchmark": -15.37
+      "returns": 2.6,
+      "benchmark": -15.23
     },
     {
       "date": "2022-07-29",
-      "returns": 4.23,
-      "benchmark": -14.69
+      "returns": 4.68,
+      "benchmark": -14.55
     },
     {
       "date": "2022-08-05",
-      "returns": 6.19,
-      "benchmark": -14.3
-    },
-    {
-      "date": "2022-08-12",
-      "returns": 8.48,
-      "benchmark": -12.71
-    },
-    {
-      "date": "2022-08-19",
-      "returns": 9.7,
-      "benchmark": -11.98
-    },
-    {
-      "date": "2022-08-26",
-      "returns": 10.65,
-      "benchmark": -12.65
-    },
-    {
-      "date": "2022-09-02",
-      "returns": 10.41,
-      "benchmark": -16.09
-    },
-    {
-      "date": "2022-09-09",
-      "returns": 11.95,
-      "benchmark": -16.57
-    },
-    {
-      "date": "2022-09-16",
-      "returns": 11.89,
-      "benchmark": -16.53
-    },
-    {
-      "date": "2022-09-23",
-      "returns": 10.4,
-      "benchmark": -19.07
-    },
-    {
-      "date": "2022-09-30",
-      "returns": 7.99,
-      "benchmark": -23.03
-    },
-    {
-      "date": "2022-10-07",
-      "returns": 6.59,
-      "benchmark": -21.44
-    },
-    {
-      "date": "2022-10-14",
-      "returns": 4.23,
-      "benchmark": -24.73
-    },
-    {
-      "date": "2022-10-21",
-      "returns": 1.79,
-      "benchmark": -26.5
-    },
-    {
-      "date": "2022-10-28",
-      "returns": 4.26,
-      "benchmark": -26.68
-    },
-    {
-      "date": "2022-11-04",
-      "returns": 6.96,
-      "benchmark": -25.31
-    },
-    {
-      "date": "2022-11-11",
-      "returns": 10.23,
-      "benchmark": -19.69
-    },
-    {
-      "date": "2022-11-18",
-      "returns": 11.72,
-      "benchmark": -16.83
-    },
-    {
-      "date": "2022-11-25",
-      "returns": 13.57,
-      "benchmark": -15.26
-    },
-    {
-      "date": "2022-12-02",
-      "returns": 20.03,
+      "returns": 6.64,
       "benchmark": -14.16
     },
     {
+      "date": "2022-08-12",
+      "returns": 8.94,
+      "benchmark": -12.57
+    },
+    {
+      "date": "2022-08-19",
+      "returns": 10.16,
+      "benchmark": -11.83
+    },
+    {
+      "date": "2022-08-26",
+      "returns": 11.12,
+      "benchmark": -12.5
+    },
+    {
+      "date": "2022-09-02",
+      "returns": 10.88,
+      "benchmark": -15.95
+    },
+    {
+      "date": "2022-09-09",
+      "returns": 12.42,
+      "benchmark": -16.44
+    },
+    {
+      "date": "2022-09-16",
+      "returns": 12.37,
+      "benchmark": -16.4
+    },
+    {
+      "date": "2022-09-23",
+      "returns": 10.87,
+      "benchmark": -18.94
+    },
+    {
+      "date": "2022-09-30",
+      "returns": 8.45,
+      "benchmark": -22.91
+    },
+    {
+      "date": "2022-10-07",
+      "returns": 7.04,
+      "benchmark": -21.31
+    },
+    {
+      "date": "2022-10-14",
+      "returns": 4.67,
+      "benchmark": -24.61
+    },
+    {
+      "date": "2022-10-21",
+      "returns": 2.23,
+      "benchmark": -26.38
+    },
+    {
+      "date": "2022-10-28",
+      "returns": 4.7,
+      "benchmark": -26.56
+    },
+    {
+      "date": "2022-11-04",
+      "returns": 7.42,
+      "benchmark": -25.19
+    },
+    {
+      "date": "2022-11-11",
+      "returns": 10.7,
+      "benchmark": -19.56
+    },
+    {
+      "date": "2022-11-18",
+      "returns": 12.2,
+      "benchmark": -16.7
+    },
+    {
+      "date": "2022-11-25",
+      "returns": 14.05,
+      "benchmark": -15.13
+    },
+    {
+      "date": "2022-12-02",
+      "returns": 20.54,
+      "benchmark": -14.02
+    },
+    {
       "date": "2022-12-09",
-      "returns": 17.74,
-      "benchmark": -15.68
+      "returns": 18.25,
+      "benchmark": -15.55
     },
     {
       "date": "2022-12-16",
-      "returns": 18.57,
-      "benchmark": -16.57
+      "returns": 19.07,
+      "benchmark": -16.43
     },
     {
       "date": "2022-12-23",
-      "returns": 19.37,
-      "benchmark": -18.04
+      "returns": 19.88,
+      "benchmark": -17.91
     },
     {
       "date": "2022-12-30",
-      "returns": 19.65,
-      "benchmark": -18.81
+      "returns": 20.16,
+      "benchmark": -18.68
     },
     {
       "date": "2023-01-06",
-      "returns": 16.63,
-      "benchmark": -17.45
+      "returns": 17.13,
+      "benchmark": -17.32
     },
     {
       "date": "2023-01-13",
-      "returns": 17.69,
-      "benchmark": -14.86
+      "returns": 18.19,
+      "benchmark": -14.73
     },
     {
       "date": "2023-01-20",
-      "returns": 18.6,
-      "benchmark": -14.24
+      "returns": 19.11,
+      "benchmark": -14.1
     },
     {
       "date": "2023-02-03",
-      "returns": 20.59,
-      "benchmark": -10.39
+      "returns": 21.11,
+      "benchmark": -10.25
     },
     {
       "date": "2023-02-10",
-      "returns": 21.45,
-      "benchmark": -10.49
+      "returns": 21.97,
+      "benchmark": -10.34
     },
     {
       "date": "2023-02-17",
-      "returns": 28.19,
-      "benchmark": -11.1
-    },
-    {
-      "date": "2023-02-24",
-      "returns": 30.37,
+      "returns": 28.73,
       "benchmark": -10.96
     },
     {
+      "date": "2023-02-24",
+      "returns": 30.92,
+      "benchmark": -10.82
+    },
+    {
       "date": "2023-03-03",
-      "returns": 32.17,
-      "benchmark": -10.36
+      "returns": 32.73,
+      "benchmark": -10.22
     },
     {
       "date": "2023-03-10",
-      "returns": 32.9,
-      "benchmark": -10.83
+      "returns": 33.46,
+      "benchmark": -10.69
     },
     {
       "date": "2023-03-17",
-      "returns": 31.92,
-      "benchmark": -11.09
+      "returns": 32.48,
+      "benchmark": -10.94
     },
     {
       "date": "2023-03-24",
-      "returns": 38.15,
-      "benchmark": -8.42
+      "returns": 38.74,
+      "benchmark": -8.27
     },
     {
       "date": "2023-03-31",
-      "returns": 38.75,
-      "benchmark": -8.65
+      "returns": 39.34,
+      "benchmark": -8.5
     },
     {
       "date": "2023-04-07",
-      "returns": 39.13,
-      "benchmark": -8.83
+      "returns": 39.73,
+      "benchmark": -8.69
     },
     {
       "date": "2023-04-14",
-      "returns": 44.96,
-      "benchmark": -8.24
+      "returns": 45.58,
+      "benchmark": -8.09
     },
     {
       "date": "2023-04-21",
-      "returns": 43.06,
-      "benchmark": -10.11
+      "returns": 43.67,
+      "benchmark": -9.96
     },
     {
       "date": "2023-04-28",
-      "returns": 51.04,
-      "benchmark": -10.24
+      "returns": 51.68,
+      "benchmark": -10.1
     },
     {
       "date": "2023-05-05",
-      "returns": 57.78,
-      "benchmark": -9.97
+      "returns": 58.45,
+      "benchmark": -9.83
     },
     {
       "date": "2023-05-12",
-      "returns": 59.62,
-      "benchmark": -10.68
+      "returns": 60.3,
+      "benchmark": -10.54
     },
     {
       "date": "2023-05-19",
-      "returns": 63.22,
-      "benchmark": -6.81
+      "returns": 63.91,
+      "benchmark": -6.66
     },
     {
       "date": "2023-05-26",
-      "returns": 61.78,
-      "benchmark": -4.9
+      "returns": 62.47,
+      "benchmark": -4.75
     },
     {
       "date": "2023-06-02",
-      "returns": 67.99,
-      "benchmark": -3.71
+      "returns": 68.71,
+      "benchmark": -3.55
     },
     {
       "date": "2023-06-09",
-      "returns": 75.51,
-      "benchmark": -2.62
+      "returns": 76.25,
+      "benchmark": -2.47
     },
     {
       "date": "2023-06-16",
-      "returns": 76.25,
-      "benchmark": -0.05
+      "returns": 77.0,
+      "benchmark": 0.11
     },
     {
       "date": "2023-06-23",
-      "returns": 78.64,
-      "benchmark": -0.28
+      "returns": 79.4,
+      "benchmark": -0.12
     },
     {
       "date": "2023-06-30",
-      "returns": 78.21,
-      "benchmark": -1.14
+      "returns": 78.97,
+      "benchmark": -0.98
     },
     {
       "date": "2023-07-07",
-      "returns": 78.1,
-      "benchmark": -2.11
+      "returns": 78.86,
+      "benchmark": -1.95
     },
     {
       "date": "2023-07-14",
-      "returns": 78.58,
-      "benchmark": 1.78
+      "returns": 79.34,
+      "benchmark": 1.94
     },
     {
       "date": "2023-07-21",
-      "returns": 81.44,
-      "benchmark": 0.45
+      "returns": 82.21,
+      "benchmark": 0.61
     },
     {
       "date": "2023-07-28",
-      "returns": 83.62,
-      "benchmark": 2.13
+      "returns": 84.4,
+      "benchmark": 2.29
     },
     {
       "date": "2023-08-04",
-      "returns": 81.93,
-      "benchmark": -0.34
+      "returns": 82.7,
+      "benchmark": -0.18
     },
     {
       "date": "2023-08-11",
-      "returns": 80.6,
-      "benchmark": -1.66
+      "returns": 81.37,
+      "benchmark": -1.5
     },
     {
       "date": "2023-08-18",
-      "returns": 78.05,
-      "benchmark": -2.92
+      "returns": 78.81,
+      "benchmark": -2.76
     },
     {
       "date": "2023-08-25",
-      "returns": 78.03,
-      "benchmark": -2.28
+      "returns": 78.79,
+      "benchmark": -2.12
     },
     {
       "date": "2023-09-01",
-      "returns": 83.17,
-      "benchmark": -1.27
+      "returns": 83.96,
+      "benchmark": -1.11
     },
     {
       "date": "2023-09-08",
-      "returns": 82.31,
-      "benchmark": -1.67
+      "returns": 83.09,
+      "benchmark": -1.51
     },
     {
       "date": "2023-09-15",
-      "returns": 82.64,
-      "benchmark": 0.56
+      "returns": 83.42,
+      "benchmark": 0.73
     },
     {
       "date": "2023-09-22",
-      "returns": 80.8,
-      "benchmark": -2.85
+      "returns": 81.57,
+      "benchmark": -2.7
     },
     {
       "date": "2023-09-29",
-      "returns": 81.4,
-      "benchmark": -2.79
+      "returns": 82.18,
+      "benchmark": -2.63
     },
     {
       "date": "2023-10-06",
-      "returns": 80.45,
-      "benchmark": -1.8
+      "returns": 81.22,
+      "benchmark": -1.64
     },
     {
       "date": "2023-10-13",
-      "returns": 81.47,
-      "benchmark": -0.24
+      "returns": 82.24,
+      "benchmark": -0.08
     },
     {
       "date": "2023-10-20",
-      "returns": 79.54,
-      "benchmark": -2.27
+      "returns": 80.31,
+      "benchmark": -2.11
     },
     {
       "date": "2023-10-27",
-      "returns": 79.04,
-      "benchmark": -4.09
+      "returns": 79.8,
+      "benchmark": -3.93
     },
     {
       "date": "2023-11-03",
-      "returns": 79.55,
-      "benchmark": -1.87
+      "returns": 80.32,
+      "benchmark": -1.71
     },
     {
       "date": "2023-11-10",
-      "returns": 82.35,
-      "benchmark": -0.83
+      "returns": 83.13,
+      "benchmark": -0.67
     },
     {
       "date": "2023-11-17",
-      "returns": 84.54,
-      "benchmark": 2.3
+      "returns": 85.33,
+      "benchmark": 2.46
     },
     {
       "date": "2023-11-24",
-      "returns": 85.94,
-      "benchmark": 2.77
+      "returns": 86.74,
+      "benchmark": 2.93
     },
     {
       "date": "2023-12-01",
-      "returns": 88.41,
-      "benchmark": 3.66
+      "returns": 89.21,
+      "benchmark": 3.83
     },
     {
       "date": "2023-12-08",
-      "returns": 91.21,
-      "benchmark": 3.35
+      "returns": 92.02,
+      "benchmark": 3.52
     },
     {
       "date": "2023-12-15",
-      "returns": 92.1,
-      "benchmark": 5.22
+      "returns": 92.92,
+      "benchmark": 5.39
     },
     {
       "date": "2023-12-22",
-      "returns": 88.88,
-      "benchmark": 4.76
+      "returns": 89.69,
+      "benchmark": 4.93
     },
     {
       "date": "2023-12-29",
-      "returns": 90.32,
-      "benchmark": 6.75
+      "returns": 91.13,
+      "benchmark": 6.93
     },
     {
       "date": "2024-01-05",
-      "returns": 90.11,
-      "benchmark": 4.38
+      "returns": 90.92,
+      "benchmark": 4.54
     },
     {
       "date": "2024-01-12",
-      "returns": 88.44,
-      "benchmark": 4.34
+      "returns": 89.24,
+      "benchmark": 4.51
     },
     {
       "date": "2024-01-19",
-      "returns": 86.13,
-      "benchmark": 5.34
+      "returns": 86.92,
+      "benchmark": 5.51
     },
     {
       "date": "2024-01-26",
-      "returns": 88.31,
-      "benchmark": 7.21
+      "returns": 89.11,
+      "benchmark": 7.38
     },
     {
       "date": "2024-02-02",
-      "returns": 88.18,
-      "benchmark": 7.6
+      "returns": 88.98,
+      "benchmark": 7.77
     },
     {
       "date": "2024-02-09",
-      "returns": 88.29,
-      "benchmark": 7.81
+      "returns": 89.09,
+      "benchmark": 7.99
     },
     {
       "date": "2024-02-16",
-      "returns": 94.69,
-      "benchmark": 10.86
+      "returns": 95.52,
+      "benchmark": 11.04
     },
     {
       "date": "2024-02-23",
-      "returns": 101.1,
-      "benchmark": 12.54
+      "returns": 101.96,
+      "benchmark": 12.72
     },
     {
       "date": "2024-03-01",
-      "returns": 102.05,
-      "benchmark": 12.82
+      "returns": 102.92,
+      "benchmark": 13.0
     },
     {
       "date": "2024-03-08",
-      "returns": 103.32,
-      "benchmark": 17.88
+      "returns": 104.19,
+      "benchmark": 18.07
     },
     {
       "date": "2024-03-15",
-      "returns": 105.09,
-      "benchmark": 17.27
+      "returns": 105.96,
+      "benchmark": 17.46
     },
     {
       "date": "2024-03-22",
-      "returns": 115.5,
-      "benchmark": 20.72
+      "returns": 116.42,
+      "benchmark": 20.92
     },
     {
       "date": "2024-03-29",
-      "returns": 120.85,
-      "benchmark": 21.17
+      "returns": 121.79,
+      "benchmark": 21.36
     },
     {
       "date": "2024-04-05",
-      "returns": 125.5,
-      "benchmark": 21.43
+      "returns": 126.46,
+      "benchmark": 21.62
     },
     {
       "date": "2024-04-12",
-      "returns": 130.3,
-      "benchmark": 23.89
+      "returns": 131.28,
+      "benchmark": 24.09
     },
     {
       "date": "2024-04-19",
-      "returns": 125.63,
-      "benchmark": 16.67
+      "returns": 126.59,
+      "benchmark": 16.86
     },
     {
       "date": "2024-04-26",
-      "returns": 138.84,
-      "benchmark": 20.22
+      "returns": 139.85,
+      "benchmark": 20.41
     },
     {
       "date": "2024-05-03",
-      "returns": 152.74,
-      "benchmark": 21.47
+      "returns": 153.81,
+      "benchmark": 21.67
     },
     {
       "date": "2024-05-10",
-      "returns": 144.76,
-      "benchmark": 23.73
+      "returns": 145.8,
+      "benchmark": 23.93
     },
     {
       "date": "2024-05-17",
-      "returns": 143.43,
-      "benchmark": 27.02
+      "returns": 144.47,
+      "benchmark": 27.22
     },
     {
       "date": "2024-05-24",
-      "returns": 138.35,
-      "benchmark": 28.85
+      "returns": 139.36,
+      "benchmark": 29.06
     },
     {
       "date": "2024-05-31",
-      "returns": 141.34,
-      "benchmark": 26.52
+      "returns": 142.37,
+      "benchmark": 26.73
     },
     {
       "date": "2024-06-07",
-      "returns": 146.5,
-      "benchmark": 30.64
+      "returns": 147.55,
+      "benchmark": 30.86
     },
     {
       "date": "2024-06-14",
-      "returns": 147.74,
-      "benchmark": 34.73
+      "returns": 148.79,
+      "benchmark": 34.94
     },
     {
       "date": "2024-06-21",
-      "returns": 151.5,
-      "benchmark": 39.36
-    },
-    {
-      "date": "2024-06-28",
-      "returns": 148.7,
-      "benchmark": 38.27
-    },
-    {
-      "date": "2024-07-05",
-      "returns": 155.13,
-      "benchmark": 42.04
-    },
-    {
-      "date": "2024-07-12",
-      "returns": 163.49,
-      "benchmark": 44.49
-    },
-    {
-      "date": "2024-07-19",
-      "returns": 159.68,
-      "benchmark": 38.49
-    },
-    {
-      "date": "2024-07-26",
-      "returns": 157.79,
-      "benchmark": 34.1
-    },
-    {
-      "date": "2024-08-02",
-      "returns": 165.3,
-      "benchmark": 31.3
-    },
-    {
-      "date": "2024-08-09",
-      "returns": 164.23,
-      "benchmark": 30.39
-    },
-    {
-      "date": "2024-08-16",
-      "returns": 169.25,
-      "benchmark": 35.84
-    },
-    {
-      "date": "2024-08-23",
-      "returns": 167.82,
-      "benchmark": 34.72
-    },
-    {
-      "date": "2024-08-30",
-      "returns": 169.81,
-      "benchmark": 35.46
-    },
-    {
-      "date": "2024-09-06",
-      "returns": 165.1,
-      "benchmark": 30.42
-    },
-    {
-      "date": "2024-09-13",
-      "returns": 167.86,
-      "benchmark": 32.61
-    },
-    {
-      "date": "2024-09-20",
-      "returns": 169.66,
-      "benchmark": 35.05
-    },
-    {
-      "date": "2024-09-27",
-      "returns": 173.41,
-      "benchmark": 39.11
-    },
-    {
-      "date": "2024-10-04",
-      "returns": 168.71,
-      "benchmark": 35.94
-    },
-    {
-      "date": "2024-10-11",
-      "returns": 165.7,
+      "returns": 152.57,
       "benchmark": 39.59
     },
     {
+      "date": "2024-06-28",
+      "returns": 149.76,
+      "benchmark": 38.49
+    },
+    {
+      "date": "2024-07-05",
+      "returns": 156.22,
+      "benchmark": 42.27
+    },
+    {
+      "date": "2024-07-12",
+      "returns": 164.61,
+      "benchmark": 44.73
+    },
+    {
+      "date": "2024-07-19",
+      "returns": 160.78,
+      "benchmark": 38.72
+    },
+    {
+      "date": "2024-07-26",
+      "returns": 158.89,
+      "benchmark": 34.31
+    },
+    {
+      "date": "2024-08-02",
+      "returns": 166.43,
+      "benchmark": 31.51
+    },
+    {
+      "date": "2024-08-09",
+      "returns": 165.36,
+      "benchmark": 30.6
+    },
+    {
+      "date": "2024-08-16",
+      "returns": 170.39,
+      "benchmark": 36.06
+    },
+    {
+      "date": "2024-08-23",
+      "returns": 168.96,
+      "benchmark": 34.94
+    },
+    {
+      "date": "2024-08-30",
+      "returns": 170.96,
+      "benchmark": 35.68
+    },
+    {
+      "date": "2024-09-06",
+      "returns": 166.23,
+      "benchmark": 30.63
+    },
+    {
+      "date": "2024-09-13",
+      "returns": 169.01,
+      "benchmark": 32.83
+    },
+    {
+      "date": "2024-09-20",
+      "returns": 170.81,
+      "benchmark": 35.27
+    },
+    {
+      "date": "2024-09-27",
+      "returns": 174.57,
+      "benchmark": 39.34
+    },
+    {
+      "date": "2024-10-04",
+      "returns": 169.86,
+      "benchmark": 36.16
+    },
+    {
+      "date": "2024-10-11",
+      "returns": 166.84,
+      "benchmark": 39.82
+    },
+    {
       "date": "2024-10-18",
-      "returns": 168.03,
-      "benchmark": 43.16
+      "returns": 169.17,
+      "benchmark": 43.4
     },
     {
       "date": "2024-10-25",
-      "returns": 165.26,
-      "benchmark": 42.32
+      "returns": 166.39,
+      "benchmark": 42.55
     },
     {
       "date": "2024-11-01",
-      "returns": 163.19,
-      "benchmark": 38.86
+      "returns": 164.31,
+      "benchmark": 39.08
     },
     {
       "date": "2024-11-08",
-      "returns": 163.89,
-      "benchmark": 43.57
+      "returns": 165.02,
+      "benchmark": 43.8
     },
     {
       "date": "2024-11-15",
-      "returns": 160.77,
-      "benchmark": 38.63
+      "returns": 161.88,
+      "benchmark": 38.85
     },
     {
       "date": "2024-11-22",
-      "returns": 164.61,
-      "benchmark": 39.61
+      "returns": 165.73,
+      "benchmark": 39.84
     },
     {
       "date": "2024-11-29",
-      "returns": 167.28,
-      "benchmark": 35.7
+      "returns": 168.42,
+      "benchmark": 35.92
     },
     {
       "date": "2024-12-06",
-      "returns": 175.43,
-      "benchmark": 41.38
+      "returns": 176.61,
+      "benchmark": 41.61
     },
     {
       "date": "2024-12-13",
-      "returns": 171.99,
-      "benchmark": 40.53
+      "returns": 173.15,
+      "benchmark": 40.76
     },
     {
       "date": "2024-12-20",
-      "returns": 164.79,
-      "benchmark": 37.42
+      "returns": 165.92,
+      "benchmark": 37.65
     },
     {
       "date": "2024-12-27",
-      "returns": 168.52,
-      "benchmark": 42.1
+      "returns": 169.66,
+      "benchmark": 42.33
     },
     {
       "date": "2025-01-03",
-      "returns": 166.98,
-      "benchmark": 39.94
+      "returns": 168.12,
+      "benchmark": 40.17
     },
     {
       "date": "2025-01-10",
-      "returns": 169.01,
-      "benchmark": 40.58
+      "returns": 170.16,
+      "benchmark": 40.8
     },
     {
       "date": "2025-01-17",
-      "returns": 171.58,
-      "benchmark": 41.41
+      "returns": 172.74,
+      "benchmark": 41.64
     },
     {
       "date": "2025-01-24",
-      "returns": 172.87,
-      "benchmark": 43.71
+      "returns": 174.03,
+      "benchmark": 43.95
     },
     {
       "date": "2025-02-07",
-      "returns": 176.98,
-      "benchmark": 43.43
+      "returns": 178.16,
+      "benchmark": 43.66
     },
     {
       "date": "2025-02-14",
-      "returns": 176.97,
-      "benchmark": 41.44
+      "returns": 178.15,
+      "benchmark": 41.66
     },
     {
       "date": "2025-02-21",
-      "returns": 181.78,
-      "benchmark": 44.97
+      "returns": 182.98,
+      "benchmark": 45.2
     },
     {
       "date": "2025-02-28",
-      "returns": 181.85,
-      "benchmark": 40.83
+      "returns": 183.05,
+      "benchmark": 41.06
     },
     {
       "date": "2025-03-07",
-      "returns": 184.2,
-      "benchmark": 37.91
+      "returns": 185.41,
+      "benchmark": 38.14
     },
     {
       "date": "2025-03-14",
-      "returns": 183.38,
-      "benchmark": 34.2
+      "returns": 184.59,
+      "benchmark": 34.42
     },
     {
       "date": "2025-03-21",
-      "returns": 186.22,
-      "benchmark": 35.94
+      "returns": 187.44,
+      "benchmark": 36.16
     },
     {
       "date": "2025-03-28",
-      "returns": 183.17,
-      "benchmark": 32.27
+      "returns": 184.38,
+      "benchmark": 32.48
     },
     {
       "date": "2025-04-04",
-      "returns": 179.19,
-      "benchmark": 30.42
+      "returns": 180.38,
+      "benchmark": 30.63
     },
     {
       "date": "2025-04-11",
-      "returns": 167.4,
-      "benchmark": 19.59
+      "returns": 168.54,
+      "benchmark": 19.78
     },
     {
       "date": "2025-04-18",
-      "returns": 166.86,
-      "benchmark": 18.78
+      "returns": 167.99,
+      "benchmark": 18.97
     },
     {
       "date": "2025-04-25",
-      "returns": 169.98,
-      "benchmark": 21.71
+      "returns": 171.13,
+      "benchmark": 21.91
     },
     {
       "date": "2025-05-02",
-      "returns": 175.37,
-      "benchmark": 27.31
+      "returns": 176.54,
+      "benchmark": 27.52
     },
     {
       "date": "2025-05-09",
-      "returns": 182.31,
-      "benchmark": 28.09
+      "returns": 183.52,
+      "benchmark": 28.3
     },
     {
       "date": "2025-05-16",
-      "returns": 185.02,
-      "benchmark": 33.78
+      "returns": 186.24,
+      "benchmark": 34.0
     },
     {
       "date": "2025-05-23",
-      "returns": 189.75,
-      "benchmark": 32.62
+      "returns": 190.99,
+      "benchmark": 32.84
     },
     {
       "date": "2025-05-30",
-      "returns": 185.9,
-      "benchmark": 30.76
+      "returns": 187.12,
+      "benchmark": 30.98
     },
     {
       "date": "2025-06-06",
-      "returns": 185.49,
-      "benchmark": 32.72
+      "returns": 186.7,
+      "benchmark": 32.94
     },
     {
       "date": "2025-06-13",
-      "returns": 184.51,
-      "benchmark": 35.57
+      "returns": 185.72,
+      "benchmark": 35.78
     },
     {
       "date": "2025-06-20",
-      "returns": 181.13,
-      "benchmark": 35.72
+      "returns": 182.32,
+      "benchmark": 35.94
     },
     {
       "date": "2025-06-27",
-      "returns": 187.35,
-      "benchmark": 39.31
+      "returns": 188.58,
+      "benchmark": 39.54
     },
     {
       "date": "2025-07-04",
-      "returns": 186.9,
-      "benchmark": 40.01
+      "returns": 188.12,
+      "benchmark": 40.23
     },
     {
       "date": "2025-07-11",
-      "returns": 187.98,
-      "benchmark": 41.6
+      "returns": 189.21,
+      "benchmark": 41.83
     },
     {
       "date": "2025-07-18",
-      "returns": 188.03,
-      "benchmark": 45.8
+      "returns": 189.26,
+      "benchmark": 46.03
     },
     {
       "date": "2025-07-25",
-      "returns": 186.72,
-      "benchmark": 45.82
+      "returns": 187.94,
+      "benchmark": 46.06
     },
     {
       "date": "2025-08-01",
-      "returns": 187.81,
-      "benchmark": 46.42
+      "returns": 189.03,
+      "benchmark": 46.65
     },
     {
       "date": "2025-08-08",
-      "returns": 191.32,
-      "benchmark": 50.2
+      "returns": 192.56,
+      "benchmark": 50.44
     },
     {
       "date": "2025-08-15",
-      "returns": 191.55,
-      "benchmark": 52.29
+      "returns": 192.79,
+      "benchmark": 52.53
     },
     {
       "date": "2025-08-22",
-      "returns": 193.08,
-      "benchmark": 48.78
+      "returns": 194.32,
+      "benchmark": 49.02
     },
     {
       "date": "2025-08-29",
-      "returns": 191.69,
-      "benchmark": 51.77
+      "returns": 192.94,
+      "benchmark": 52.02
     },
     {
       "date": "2025-09-05",
-      "returns": 193.66,
-      "benchmark": 53.45
+      "returns": 194.91,
+      "benchmark": 53.7
     },
     {
       "date": "2025-09-12",
-      "returns": 194.69,
-      "benchmark": 59.62
+      "returns": 195.94,
+      "benchmark": 59.88
     },
     {
       "date": "2025-09-19",
-      "returns": 193.96,
-      "benchmark": 60.53
+      "returns": 195.21,
+      "benchmark": 60.79
     },
     {
       "date": "2025-09-26",
-      "returns": 195.31,
-      "benchmark": 60.57
+      "returns": 196.56,
+      "benchmark": 60.83
     },
     {
       "date": "2025-10-03",
-      "returns": 198.07,
-      "benchmark": 67.98
+      "returns": 199.34,
+      "benchmark": 68.25
     },
     {
       "date": "2025-10-10",
-      "returns": 200.82,
-      "benchmark": 71.38
+      "returns": 202.1,
+      "benchmark": 71.65
     },
     {
       "date": "2025-10-17",
-      "returns": 202.67,
-      "benchmark": 71.38
+      "returns": 203.96,
+      "benchmark": 71.66
     },
     {
       "date": "2025-10-24",
-      "returns": 209.57,
-      "benchmark": 72.82
+      "returns": 210.88,
+      "benchmark": 73.1
     },
     {
       "date": "2025-10-31",
-      "returns": 202.77,
-      "benchmark": 77.23
+      "returns": 204.06,
+      "benchmark": 77.51
     },
     {
       "date": "2025-11-07",
-      "returns": 206.88,
-      "benchmark": 73.57
+      "returns": 208.19,
+      "benchmark": 73.85
     },
     {
       "date": "2025-11-14",
-      "returns": 208.63,
-      "benchmark": 71.98
+      "returns": 209.95,
+      "benchmark": 72.26
     },
     {
       "date": "2025-11-21",
-      "returns": 197.92,
-      "benchmark": 65.94
+      "returns": 199.19,
+      "benchmark": 66.21
     },
     {
       "date": "2025-11-28",
-      "returns": 205.98,
-      "benchmark": 73.42
+      "returns": 207.28,
+      "benchmark": 73.7
     },
     {
       "date": "2025-12-05",
-      "returns": 205.61,
-      "benchmark": 75.64
+      "returns": 206.91,
+      "benchmark": 75.93
     },
     {
       "date": "2025-12-12",
-      "returns": 206.3,
-      "benchmark": 77.26
+      "returns": 207.6,
+      "benchmark": 77.54
     },
     {
       "date": "2025-12-19",
-      "returns": 211.68,
-      "benchmark": 74.11
+      "returns": 213.01,
+      "benchmark": 74.39
     },
     {
       "date": "2025-12-26",
-      "returns": 212.25,
-      "benchmark": 79.51
+      "returns": 213.58,
+      "benchmark": 79.8
     },
     {
       "date": "2026-01-02",
-      "returns": 220.24,
-      "benchmark": 84.5
+      "returns": 221.6,
+      "benchmark": 84.8
     },
     {
       "date": "2026-01-09",
-      "returns": 231.31,
-      "benchmark": 90.5
+      "returns": 232.72,
+      "benchmark": 90.81
     },
     {
       "date": "2026-01-16",
-      "returns": 238.56,
-      "benchmark": 97.54
+      "returns": 240.0,
+      "benchmark": 97.86
     },
     {
       "date": "2026-01-23",
-      "returns": 234.86,
-      "benchmark": 101.02
+      "returns": 236.28,
+      "benchmark": 101.34
     },
     {
       "date": "2026-01-30",
-      "returns": 235.53,
-      "benchmark": 101.66
+      "returns": 236.96,
+      "benchmark": 101.99
     },
     {
       "date": "2026-02-06",
-      "returns": 237.69,
-      "benchmark": 99.9
+      "returns": 239.13,
+      "benchmark": 100.22
     },
     {
       "date": "2026-02-13",
-      "returns": 244.4,
-      "benchmark": 111.36
+      "returns": 245.87,
+      "benchmark": 111.7
     },
     {
       "date": "2026-02-27",
-      "returns": 250.35,
-      "benchmark": 122.74
+      "returns": 251.84,
+      "benchmark": 123.1
     },
     {
       "date": "2026-03-06",
-      "returns": 243.73,
-      "benchmark": 111.32
+      "returns": 245.19,
+      "benchmark": 111.66
     },
     {
       "date": "2026-03-13",
-      "returns": 236.62,
-      "benchmark": 110.07
+      "returns": 238.05,
+      "benchmark": 110.41
     },
     {
       "date": "2026-03-20",
-      "returns": 236.32,
-      "benchmark": 111.32
+      "returns": 237.76,
+      "benchmark": 111.66
     },
     {
       "date": "2026-03-27",
-      "returns": 241.19,
-      "benchmark": 108.66
+      "returns": 242.65,
+      "benchmark": 109.0
     },
     {
       "date": "2026-04-03",
-      "returns": 236.99,
-      "benchmark": 105.27
+      "returns": 238.42,
+      "benchmark": 105.6
     },
     {
       "date": "2026-04-10",
-      "returns": 246.68,
-      "benchmark": 123.21
+      "returns": 248.16,
+      "benchmark": 123.57
     },
     {
       "date": "2026-04-17",
-      "returns": 248.18,
-      "benchmark": 131.95
+      "returns": 249.66,
+      "benchmark": 132.33
     },
     {
       "date": "2026-04-24",
-      "returns": 252.79,
-      "benchmark": 145.37
+      "returns": 254.29,
+      "benchmark": 145.77
     },
     {
       "date": "2026-05-01",
-      "returns": 251.91,
-      "benchmark": 145.33
+      "returns": 253.41,
+      "benchmark": 145.73
     },
     {
       "date": "2026-05-08",
-      "returns": 251.37,
-      "benchmark": 162.21
+      "returns": 252.87,
+      "benchmark": 162.63
     },
     {
       "date": "2026-05-15",
-      "returns": 246.35,
-      "benchmark": 159.49
+      "returns": 247.83,
+      "benchmark": 159.91
     },
     {
       "date": "2026-05-22",
-      "returns": 248.95,
-      "benchmark": 166.39
+      "returns": 250.43,
+      "benchmark": 166.82
     },
     {
       "date": "2026-05-29",
-      "returns": 247.79,
-      "benchmark": 181.94
+      "returns": 249.27,
+      "benchmark": 182.39
     },
     {
       "date": "2026-06-05",
-      "returns": 258.22,
-      "benchmark": 184.09
+      "returns": 259.75,
+      "benchmark": 184.55
     },
     {
       "date": "2026-06-12",
-      "returns": 265.59,
-      "benchmark": 178.85
+      "returns": 267.15,
+      "benchmark": 179.3
     },
     {
       "date": "2026-06-19",
-      "returns": 267.54,
-      "benchmark": 193.63
+      "returns": 269.1,
+      "benchmark": 194.1
     },
     {
       "date": "2026-06-26",
-      "returns": 264.29,
-      "benchmark": 181.86
+      "returns": 265.84,
+      "benchmark": 182.31
     },
     {
       "date": "2026-07-03",
-      "returns": 266.17,
-      "benchmark": 196.56
+      "returns": 267.73,
+      "benchmark": 197.04
     },
     {
       "date": "2026-07-10",
-      "returns": 265.02,
-      "benchmark": 187.98
+      "returns": 266.58,
+      "benchmark": 188.45
     },
     {
       "date": "2026-07-17",
-      "returns": 261.67,
-      "benchmark": 171.37
+      "returns": 263.21,
+      "benchmark": 171.81
     },
     {
       "date": "2026-07-24",
-      "returns": 264.7,
-      "benchmark": 177.85
+      "returns": 266.25,
+      "benchmark": 178.3
     },
     {
       "date": "2026-07-31",
-      "returns": 270.82,
-      "benchmark": 174.63
+      "returns": 272.4,
+      "benchmark": 175.07
     },
     {
       "date": "2026-08-07",
-      "returns": 265.94,
-      "benchmark": 181.76
+      "returns": 267.5,
+      "benchmark": 182.22
     },
     {
       "date": "2026-08-14",
-      "returns": 272.12,
-      "benchmark": 192.05
+      "returns": 273.7,
+      "benchmark": 192.52
     },
     {
       "date": "2026-08-21",
-      "returns": 285.83,
-      "benchmark": 188.37
+      "returns": 287.48,
+      "benchmark": 188.84
     },
     {
       "date": "2026-08-28",
-      "returns": 283.88,
-      "benchmark": 195.51
+      "returns": 285.52,
+      "benchmark": 195.99
     },
     {
       "date": "2026-09-04",
-      "returns": 289.35,
-      "benchmark": 196.95
+      "returns": 291.0,
+      "benchmark": 197.43
     },
     {
       "date": "2026-09-11",
-      "returns": 290.97,
-      "benchmark": 194.65
+      "returns": 292.64,
+      "benchmark": 195.13
     },
     {
       "date": "2026-09-18",
-      "returns": 302.18,
-      "benchmark": 201.38
+      "returns": 303.9,
+      "benchmark": 201.87
     },
     {
       "date": "2026-09-25",
-      "returns": 294.85,
-      "benchmark": 206.79
+      "returns": 296.53,
+      "benchmark": 207.29
     },
     {
       "date": "2026-10-02",
-      "returns": 290.97,
-      "benchmark": 209.68
+      "returns": 292.63,
+      "benchmark": 210.18
     },
     {
       "date": "2026-10-09",
-      "returns": 294.3,
-      "benchmark": 215.03
+      "returns": 295.98,
+      "benchmark": 215.54
     },
     {
       "date": "2026-10-16",
-      "returns": 298.92,
-      "benchmark": 200.96
+      "returns": 300.62,
+      "benchmark": 201.45
     },
     {
       "date": "2026-10-23",
-      "returns": 296.33,
-      "benchmark": 194.13
+      "returns": 298.02,
+      "benchmark": 194.6
     },
     {
       "date": "2026-10-30",
-      "returns": 296.74,
-      "benchmark": 188.83
+      "returns": 298.43,
+      "benchmark": 189.3
     },
     {
       "date": "2026-11-06",
-      "returns": 286.21,
-      "benchmark": 153.63
+      "returns": 287.85,
+      "benchmark": 154.04
     },
     {
       "date": "2026-11-13",
-      "returns": 292.49,
-      "benchmark": 179.01
+      "returns": 294.16,
+      "benchmark": 179.46
     },
     {
       "date": "2026-11-20",
-      "returns": 271.37,
-      "benchmark": 130.21
+      "returns": 272.95,
+      "benchmark": 130.58
     },
     {
       "date": "2026-11-27",
-      "returns": 280.21,
-      "benchmark": 151.13
+      "returns": 281.83,
+      "benchmark": 151.54
     },
     {
       "date": "2026-12-04",
-      "returns": 279.27,
-      "benchmark": 161.71
+      "returns": 280.89,
+      "benchmark": 162.13
     },
     {
       "date": "2026-12-11",
-      "returns": 286.96,
-      "benchmark": 135.54
+      "returns": 288.61,
+      "benchmark": 135.92
     },
     {
       "date": "2026-12-18",
-      "returns": 287.49,
-      "benchmark": 145.93
+      "returns": 289.14,
+      "benchmark": 146.33
     },
     {
       "date": "2026-12-25",
-      "returns": 287.46,
-      "benchmark": 143.39
+      "returns": 289.11,
+      "benchmark": 143.78
     },
     {
       "date": "2027-01-01",
-      "returns": 282.74,
-      "benchmark": 142.31
+      "returns": 286.62,
+      "benchmark": 148.49
     }
   ],
   "全部": [
@@ -8058,8 +8063,8 @@
     },
     {
       "date": "2027-01-01",
-      "returns": 6167.62,
-      "benchmark": 794.93
+      "returns": 6204.27,
+      "benchmark": 816.29
     }
   ]
 }
