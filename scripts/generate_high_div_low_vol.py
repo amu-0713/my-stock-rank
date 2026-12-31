@@ -203,22 +203,12 @@ last_day = calendar.monthrange(next_year, next_month)[1]
 next_base_date = pd.Timestamp(next_year, next_month, last_day)
 
 # 在交易日曆中搜尋這個「位移後」的基準日
-next_idx = trading_days.searchsorted(next_base_date)
+next_idx = trading_days.searchsorted(next_base_date, side='right')   # 基準日之後的第一個交易日
 
-# 強制執行 T+1：
-# 如果 searchsorted 找到的日期 <= next_base_date，就加 1，確保執行日是「基準日」的下一個交易日
 if next_idx < len(trading_days):
-    if trading_days[next_idx] <= next_base_date:
-        next_idx += 1
-    
-    # 再次檢查越界
-    if next_idx < len(trading_days):
-        next_rebalance_dt = trading_days[next_idx]
-    else:
-        next_rebalance_dt = trading_days[-1]
+    next_rebalance_dt = trading_days[next_idx]
 else:
-    # Fallback (當資料庫未更新到未來時)
-    # 交易日曆還沒到那麼遠，只能推算：避開週末與固定休市日（元旦 1/1、勞動節 5/1），
+    # 交易日曆還沒到那麼遠（包含基準日當天），只能推算：避開週末與固定休市日（元旦 1/1、勞動節 5/1），
     # 否則像 12/31 季末會顯示成 1/1（休市）而非實際的下個開盤日
     next_rebalance_dt = next_base_date + pd.Timedelta(days=1)
     while next_rebalance_dt.dayofweek >= 5 or (next_rebalance_dt.month, next_rebalance_dt.day) in ((1, 1), (5, 1)):
