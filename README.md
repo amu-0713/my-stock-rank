@@ -66,6 +66,7 @@ scripts/
   generate_dynamic_factor.py    動態多因子：回測、排名、驗證 → public/result.json 等
   generate_high_div_low_vol.py  高息低波：同上 → public/result_2.json 等
   generate_combo.py             兩個台股策略的合併持有模擬 → public/combo.json
+  generate_validation.py        蒙地卡羅驗證 → public/validation*.json（手動執行，策略改動後重跑）
 public/         網站讀取的資料（由排程自動更新）
 .github/workflows/
   update-rank-daily.yml         台股每日更新
