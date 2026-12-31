@@ -747,7 +747,7 @@ rolling_benchmark = calc_rolling_return(benchmark_aligned)
 rolling_combined = pd.DataFrame({"strategy": rolling_strategy, "benchmark": rolling_benchmark}).dropna()
 rolling_weekly = rolling_combined.resample('W-FRI').last().dropna()
 rolling_1y_return = [
-    {"date": str(dt.date()), "strategy": round(float(row["strategy"]), 2), "benchmark": round(float(row["benchmark"]), 2)}
+    {"date": str(min(dt, rolling_combined.index[-1]).date()), "strategy": round(float(row["strategy"]), 2), "benchmark": round(float(row["benchmark"]), 2)}
     for dt, row in rolling_weekly.iterrows()
 ]
 
@@ -859,7 +859,7 @@ def get_pts(series, benchmark_series, start_dt, period=None):
     combined = []
     for d in target.index:
         combined.append({
-            "date": d.strftime('%Y-%m-%d'),
+            "date": min(d, series.index[-1]).strftime('%Y-%m-%d'),  # 週線標籤是週五，不超過最後資料日
             "returns": round(float(norm.loc[d]), 2),
             "benchmark": round(float(norm_bench.loc[d]), 2)
         })

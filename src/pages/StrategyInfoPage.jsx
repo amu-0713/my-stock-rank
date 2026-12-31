@@ -542,7 +542,7 @@ function MonteCarloSection({ strategyId }) {
     <div className="space-y-4">
       <div className="border-l-2 border-brand pl-5">
         <div className="text-[15px] font-medium text-ink">15 年後，策略贏過大盤的機率</div>
-        <div className="mt-1 text-5xl font-semibold tabular-nums text-ink">{mc.win_rate.toFixed(0)}%</div>
+        <div className="mt-1 text-5xl font-semibold tabular-nums text-ink">{mc.win_rate >= 99.95 ? '>99.9' : mc.win_rate.toFixed(1)}%</div>
         <div className="mt-1.5 text-[13px] text-ink-2">{mc.n_simulations.toLocaleString()} 次季度隨機重組模擬</div>
         <div className="mt-1 text-[13px] text-ink-2">（歷史回測的統計驗證，不代表、也不保證未來實際表現）</div>
       </div>
@@ -714,7 +714,7 @@ function StrategyValidationSection({ strategyId }) {
             </div>
 
             <p className="mt-2 text-[13px] text-ink-2">
-              取全期間每個交易日<strong className="font-semibold text-ink-2">通過基本濾網</strong>的個股分數（不含營收為負、流動性不足等根本不會被選進來的股票），對照未來約{scoreForwardDays ?? 60}個交易日後的報酬率，依分數區間{scoreMetric === 'efficiency' ? '計算「風險調整效率」（平均報酬 ÷ 該區間報酬的離散度，避免少數極端值拉高平均報酬造成誤判）' : '取平均報酬'}。分數越高，{scoreMetric === 'efficiency' ? '效率與勝率' : '平均報酬與勝率'}應該要越高，才代表評分邏輯真的有效，不是隨便給分。
+              取全期間每個交易日<strong className="font-semibold text-ink-2">通過基本濾網</strong>的個股分數（不含{strategyId === '2' ? '殖利率不在合理區間、流動性不足、股價未站上年線' : '營收為負、流動性不足'}等根本不會被選進來的股票），對照未來約{scoreForwardDays ?? 60}個交易日後的報酬率，依分數區間{scoreMetric === 'efficiency' ? '計算「風險調整效率」（平均報酬 ÷ 該區間報酬的離散度，避免少數極端值拉高平均報酬造成誤判）' : '取平均報酬'}。分數越高，{scoreMetric === 'efficiency' ? '效率與勝率' : '平均報酬與勝率'}應該要越高，才代表評分邏輯真的有效，不是隨便給分。
             </p>
           </div>
         </div>
