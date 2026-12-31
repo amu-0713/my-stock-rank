@@ -189,25 +189,12 @@ execution_dt = trading_days[idx] if idx < len(trading_days) else trading_days[-1
 next_quarter_end = base_date + pd.offsets.QuarterEnd(1)
 
 # 使用 searchsorted 尋找 next_quarter_end 的位置
-next_idx = trading_days.searchsorted(next_quarter_end)
+next_idx = trading_days.searchsorted(next_quarter_end, side='right')   # 基準日之後的第一個交易日
 
-# --- 核心邏輯 ---
-# 1. 如果搜尋到的位置 < 交易日曆長度
 if next_idx < len(trading_days):
-    # 如果搜尋到的當天就是季末日 (例如 6/30)，強制 +1 指向 7/1
-    # 如果搜尋到的當天不是季末日 (代表 6/30 是假日)，searchsorted 自動指向 7/1，此時不做額外 +1
-    if trading_days[next_idx] == next_quarter_end:
-        next_idx += 1
-    
-    # 再次檢查越界
-    if next_idx < len(trading_days):
-        next_rebalance_dt = trading_days[next_idx]
-    else:
-        next_rebalance_dt = trading_days[-1]
+    next_rebalance_dt = trading_days[next_idx]
 else:
-    # 資料庫還沒到那麼遠 (Fallback)
-    # 此處我們只需數學推算到季末日隔天，並避開六日
-    # 交易日曆還沒到那麼遠，只能推算：避開週末與固定休市日（元旦 1/1、勞動節 5/1），
+    # 交易日曆還沒到那麼遠（包含基準日當天），只能推算：避開週末與固定休市日（元旦 1/1、勞動節 5/1），
     # 否則像 12/31 季末會顯示成 1/1（休市）而非實際的下個開盤日
     next_rebalance_dt = next_quarter_end + pd.Timedelta(days=1)
     while next_rebalance_dt.dayofweek >= 5 or (next_rebalance_dt.month, next_rebalance_dt.day) in ((1, 1), (5, 1)):
