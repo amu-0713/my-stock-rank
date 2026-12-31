@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronDown, HelpCircle } from 'lucide-react'
 import {
@@ -55,14 +56,55 @@ function toneClass(v) {
 
 // 專有名詞 hover 提示：滑鼠移到問號圖示上顯示白話解釋，避免術語看不懂又不想開新視窗
 function TermHint({ text }) {
+  const [pos, setPos] = useState(null)
+  const open = Boolean(pos)
+
+  useEffect(() => {
+    if (!open) return undefined
+    const close = () => setPos(null)
+    window.addEventListener('scroll', close, true)
+    window.addEventListener('resize', close)
+    return () => {
+      window.removeEventListener('scroll', close, true)
+      window.removeEventListener('resize', close)
+    }
+  }, [open])
+
+  const show = (event) => {
+    const icon = event.currentTarget.getBoundingClientRect()
+    const width = 224
+    const left = Math.max(8, Math.min(icon.left, document.documentElement.clientWidth - width - 8))
+    const above = icon.top > 160
+    setPos({
+      above,
+      arrow: icon.left + icon.width / 2 - left - 4,
+      box: { width, left, ...(above ? { bottom: window.innerHeight - icon.top + 6 } : { top: icon.bottom + 6 }) },
+    })
+  }
+  const hide = () => setPos(null)
+
   return (
-    <span className="group/hint relative ml-1 inline-flex align-middle">
-      <HelpCircle size={14} className="cursor-help text-ink-2" role="img" aria-label={text} />
-      <span className="pointer-events-none absolute bottom-full left-0 z-20 mb-1.5 w-56 whitespace-normal rounded bg-ink px-2.5 py-1.5 text-left text-[13px] font-normal leading-relaxed text-white opacity-0 shadow-lg transition-opacity group-hover/hint:opacity-100">
-        {text}
-        <span className="absolute left-1 top-full border-4 border-transparent border-t-ink" />
-      </span>
-    </span>
+    <>
+      <button
+        type="button"
+        aria-label={text}
+        onMouseEnter={show}
+        onMouseLeave={hide}
+        onFocus={show}
+        onBlur={hide}
+        onClick={show}
+        className="ml-1 inline-flex cursor-help text-ink-2"
+      >
+        <HelpCircle size={14} aria-hidden="true" />
+      </button>
+      {pos ? createPortal(
+        <div role="tooltip" style={pos.box} className="font-biz pointer-events-none fixed z-50 rounded bg-ink px-2.5 py-1.5 text-left text-[13px] leading-relaxed text-white shadow-lg">
+          {text}
+          <span style={{ left: pos.arrow }} className={`absolute border-4 border-transparent ${pos.above ? 'top-full border-t-ink' : 'bottom-full border-b-ink'}`} />
+        </div>,
+        document.body,
+      ) : null}
+    </>
   )
 }
 
