@@ -1,6 +1,6 @@
 {
   "latest_date": "2026-12-31",
-  "updated_at": "2026-12-31 18:17",
+  "updated_at": "2027-01-01 18:17",
   "compare_date": "2026-12-24",
   "rebalance_base_date": "2026-11-02",
   "next_rebalance_date": "2027-02-01",
@@ -18,7 +18,7 @@
     "start_date": "2010-03-31",
     "total_return_all": 6276.82,
     "annual_return_all": 27.84,
-    "total_return_ytd": 22.68,
+    "total_return_ytd": 0.0,
     "total_return_1y": 22.68,
     "total_return_3y": 104.6,
     "total_return_5y": 291.06,
@@ -5442,7 +5442,7 @@
         "benchmark": 37.58
       },
       {
-        "date": "2027-01-01",
+        "date": "2026-12-31",
         "strategy": 26.37,
         "benchmark": 41.85
       }
